@@ -17,6 +17,7 @@ import ProblemsBand from '../components/ProblemsBand.astro';
 import PricingFactors from '../components/PricingFactors.astro';
 import TrustProof from '../components/TrustProof.astro';
 import RelatedServices from '../components/RelatedServices.astro';
+import RelatedReading from '../components/RelatedReading.astro';
 import Coverage from '../components/Coverage.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { site } from '../data/site';
@@ -66,7 +67,7 @@ const schema = [
 ];
 ---
 <Base
-  title="Tankless Water Heater Installation Rocklin, CA | Tank Conversions"
+  title="Tankless Water Heater Installation Rocklin, CA | Conversions"
   description="Tankless water heater installation in Rocklin, CA. Tank-to-tankless conversions with gas line, venting, condensate and permit handled properly."
   path="/tankless-water-heater-installation-rocklin"
   schema={schema}
@@ -475,6 +476,8 @@ const schema = [
   <TrustProof />
   <ReviewSlider />
   <Faq items={faqs} heading="Tankless Installation Questions We Get Asked Most" />
+  <RelatedReading slugs={['tank-vs-tankless-water-heater', 'water-heater-permit-california']} />
+
   <RelatedServices exclude="/tankless-water-heater-installation-rocklin" />
   <Coverage service="Tankless water heater installation" />
   <CtaBand

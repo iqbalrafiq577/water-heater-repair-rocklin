@@ -17,6 +17,7 @@ import ProblemsBand from '../components/ProblemsBand.astro';
 import PricingFactors from '../components/PricingFactors.astro';
 import TrustProof from '../components/TrustProof.astro';
 import RelatedServices from '../components/RelatedServices.astro';
+import RelatedReading from '../components/RelatedReading.astro';
 import Coverage from '../components/Coverage.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { site } from '../data/site';
@@ -474,6 +475,8 @@ const schema = [
   <TrustProof />
   <ReviewSlider />
   <Faq items={faqs} heading="Tankless Replacement Questions We Get Asked Most" />
+  <RelatedReading slugs={['tank-vs-tankless-water-heater', 'how-long-do-water-heaters-last']} />
+
   <RelatedServices exclude="/tankless-water-heater-replacement-rocklin" />
   <Coverage service="Tankless water heater replacement" />
   <CtaBand

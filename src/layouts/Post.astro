@@ -17,6 +17,9 @@ import { articleSchema, breadcrumbSchema, faqSchema } from '../data/schema';
 
 export interface Props {
   title: string;
+  /** Overrides the <title> tag only; the visible H1 stays `title`.
+   *  Use when the natural headline is too short to be a good search result. */
+  seoTitle?: string;
   description: string;
   path: string;
   /** ISO date string, e.g. '2026-02-11' */
@@ -41,6 +44,7 @@ export interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   path,
   published,
@@ -79,7 +83,7 @@ const pageSchema = [
   ...schema,
 ];
 ---
-<Base title={title} description={description} path={path} schema={pageSchema}>
+<Base title={seoTitle ?? title} description={description} path={path} schema={pageSchema}>
   <Breadcrumbs items={crumbs} />
 
   <article class="section">

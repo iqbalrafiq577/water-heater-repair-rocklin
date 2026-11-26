@@ -17,6 +17,7 @@ import ProblemsBand from '../components/ProblemsBand.astro';
 import PricingFactors from '../components/PricingFactors.astro';
 import TrustProof from '../components/TrustProof.astro';
 import RelatedServices from '../components/RelatedServices.astro';
+import RelatedReading from '../components/RelatedReading.astro';
 import Coverage from '../components/Coverage.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { site } from '../data/site';
@@ -370,6 +371,8 @@ const schema = [
   <TrustProof />
   <ReviewSlider />
   <Faq items={faqs} heading="Water Heater Replacement Questions Rocklin Homeowners Ask" />
+  <RelatedReading slugs={['repair-or-replace-water-heater', 'how-long-do-water-heaters-last', 'water-heater-permit-california']} />
+
   <RelatedServices exclude="/water-heater-replacement-rocklin" />
   <Coverage service="Water heater replacement" />
   <CtaBand
