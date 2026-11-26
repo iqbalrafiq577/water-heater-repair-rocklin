@@ -7,6 +7,7 @@ import Reviews from '../components/Reviews.astro';
 import CtaBand from '../components/CtaBand.astro';
 import AreasServed from '../components/AreasServed.astro';
 import ServiceLinks from '../components/ServiceLinks.astro';
+import RelatedReading from '../components/RelatedReading.astro';
 import QuickAnswers from '../components/QuickAnswers.astro';
 import IntroAbout from '../components/IntroAbout.astro';
 import TrustStatsBand from '../components/TrustStatsBand.astro';
@@ -26,7 +27,7 @@ const faqs = [
   { q: 'How much does water heater repair cost in Rocklin, CA?',
     a: 'Most water heater repairs in Rocklin land between $150 and $700. A thermocouple or pilot assembly is at the low end, a heating element or thermostat sits in the middle, and a gas control valve is at the top. You get the figure in writing before we pick up a tool, and the diagnostic fee comes off the price if you go ahead.' },
   { q: 'Is it cheaper to repair or replace a water heater?',
-    a: 'It depends on the age of the unit, its condition and what the repair actually costs. As a rough guide: under about eight years old, a repair usually makes sense. Past about twelve years, replacement tends to be the better buy. So does any repair quote worth more than half the price of a new unit. If the tank itself is leaking, repair is not an option — that is a replacement.' },
+    a: 'It depends on the age of the unit, its condition and what the repair actually costs. As a rough guide: under about eight years old, a repair usually makes sense. Past about twelve years, replacement tends to be the better buy. The same is true at any age once the repair quote passes half the price of a new unit. If the tank itself is leaking, repair is not an option — that is a replacement.' },
   { q: 'Why is my water heater not heating water?',
     a: 'On a gas unit it is usually the pilot, thermocouple or gas control valve. On an electric unit it is normally a tripped high-limit switch, a failed upper or lower element, or a dead thermostat. On tankless it is often an ignition or flow-sensor fault that shows as an error code on the display.' },
   { q: 'Is a leaking water heater an emergency?',
@@ -277,6 +278,8 @@ const schema = [
   <ReviewSlider />
 
   <FaqGrid items={faqs} />
+
+  <RelatedReading slugs={['signs-your-water-heater-is-failing', 'repair-or-replace-water-heater', 'water-heater-making-noise']} />
 
   <CtaBand
     heading="Book your free Rocklin water heater estimate today."

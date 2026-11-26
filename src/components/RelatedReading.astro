@@ -18,7 +18,7 @@ const list = slugs
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 ---
 {list.length > 0 && (
-  <section class="section">
+  <section class="section section--alt">
     <div class="wrap">
       <p class="kicker">{kicker}</p>
       <h2>{heading}</h2>

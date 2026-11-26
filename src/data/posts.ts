@@ -13,7 +13,9 @@
 export interface Post {
   /** URL slug — the page must live at src/pages/blog/<slug>.astro */
   slug: string;
-  /** Doubles as the <h1> and the <title>. Keep to 60 characters. */
+  /** The <h1>, the breadcrumb and, by default, the <title>. Keep to 60
+   *  characters. If the natural headline is too short to work as a search
+   *  result, pass `seoTitle` on the Post layout to override the <title> only. */
   title: string;
   /** One-line summary, used on the hub card and under the post h1. */
   excerpt: string;

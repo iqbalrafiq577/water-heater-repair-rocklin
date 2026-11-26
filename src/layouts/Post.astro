@@ -17,7 +17,8 @@ import { articleSchema, breadcrumbSchema, faqSchema } from '../data/schema';
 
 export interface Props {
   title: string;
-  /** Overrides the <title> tag only; the visible H1 stays `title`.
+  /** Overrides the <title> tag and the og:/twitter: titles. The visible H1,
+   *  the breadcrumb and the Article headline all stay `title`.
    *  Use when the natural headline is too short to be a good search result. */
   seoTitle?: string;
   description: string;
