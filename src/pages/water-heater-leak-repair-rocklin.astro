@@ -32,21 +32,21 @@ const faqs = [
   { q: 'Is a leaking water heater an emergency?',
     a: 'It depends where the water is coming from. A slow weep from the T&P valve or a fitting is urgent but not a crisis — shut the cold inlet valve and book a visit. Water pooling under the middle of the tank is an emergency, because that is the inner tank corroded through and there is no way to predict when it will open up completely. A 50 gallon tank emptying across a finished floor is an expensive afternoon.' },
   { q: 'Why is my water heater leaking from the bottom?',
-    a: 'There are three realistic causes. The drain valve at the bottom is weeping past its washer — cheap and repairable. A lower element gasket on an electric unit is seeping — also repairable. Or the glass lining inside the steel tank has failed and the tank is rusting through from the inside, which shows up as clean water appearing under the center of the unit with nothing wet above it. The third one is not repairable at any price. The tank has to be replaced.' },
+    a: 'There are three realistic causes. The drain valve at the bottom is weeping past its washer — cheap and repairable. A lower element gasket on an electric unit is seeping — also repairable. Or the glass lining inside the steel tank has failed and the tank is rusting through from the inside. That shows up as clean water under the center of the unit, with nothing wet above it. The third one is not repairable at any price. The tank has to be replaced.' },
   { q: 'Can a leaking water heater be repaired?',
-    a: 'Usually, yes. Most leaks we are called to in Rocklin turn out to be valves, nipples, flex connectors, unions or a T&P discharge, and all of those are straightforward repairs costing a fraction of a new unit. The one exception is the tank itself. Once the vessel is perforated, welding, epoxy and sealants are all wasted money — the lining cannot be restored and the leak only grows.' },
+    a: 'Usually, yes. Most leaks we are called to in Rocklin turn out to be valves, nipples, flex connectors, unions or a T&P discharge. All of those are simple repairs, and they cost a fraction of a new unit. The one exception is the tank itself. Once the vessel is perforated, welding, epoxy and sealants are all wasted money — the lining cannot be restored and the leak only grows.' },
   { q: 'Why is water coming out of the T&P valve?',
     a: 'The temperature and pressure relief valve is doing its job: a residential T&P valve typically opens when the water temperature approaches 210F or pressure reaches its rated limit, commonly 150 psi. The usual culprits are a thermostat set far too high, a failed gas control valve, a missing or waterlogged thermal expansion tank, or high incoming street pressure. Sometimes the valve itself has scaled up and no longer seats. Never cap or plug a discharging T&P valve — it is the only thing standing between a pressurised tank and a serious failure. Get the cause diagnosed instead.' },
   { q: 'How much does water heater leak repair cost in Rocklin?',
-    a: 'Most leak repairs land between $150 and $650. A drain valve or T&P valve replacement is at the low end, nipples, unions and flex connectors sit in the middle, and an expansion tank or a pressure-reducing valve to fix the underlying pressure problem is at the top. If the tank itself has failed you are looking at replacement instead, typically $1,400 to $3,600 installed and permitted. You get the number in writing before any work starts.' },
+    a: 'Most leak repairs land between $150 and $650. A drain valve or T&P valve replacement is at the low end. Nipples, unions and flex connectors sit in the middle. An expansion tank, or a pressure-reducing valve to fix the pressure problem behind it, is at the top. If the tank itself has failed you are looking at replacement instead, typically $1,400 to $3,600 installed and permitted. You get the number in writing before any work starts.' },
   { q: 'Will my insurance cover the damage from a leaking water heater?',
     a: 'We are plumbers, not adjusters, so treat this as general guidance only. Coverage depends on your individual policy, the cause of the leak and the circumstances of the damage, so confirm it with your provider. Broadly, policies often treat sudden and accidental damage differently from damage that built up slowly from a leak that was already known about. That second exclusion is the reason not to sit on a drip. Photograph everything before anyone mops up, keep our written diagnosis and invoice, and call your carrier the same day.' },
   { q: 'How long can I leave a leaking water heater?',
     a: 'Do not assume a leaking water heater is safe to leave unattended. Shut off the water supply if it is safe to do so, follow the shutdown precautions above, and arrange a prompt inspection. If the leak is from the tank body, treat it as hours rather than days — and do not leave the house with the water on. Corroded tanks fail progressively and then suddenly.' },
   { q: 'Is the water under my water heater condensation or a leak?',
-    a: 'Condensation is common on a cold morning, on a newly refilled tank, and on high-efficiency units, and it shows as beads on the cold piping and the outside of the jacket rather than a trail. The test is simple: dry everything completely, lay dry paper towel under the unit, and check an hour later. Condensation returns as light general dampness. A leak returns as a wet patch in one spot that grows.' },
+    a: 'Condensation is common on a cold morning, on a newly refilled tank, and on high-efficiency units. It shows as beads on the cold piping and the outside of the jacket, not as a trail. The test is simple: dry everything completely, lay dry paper towel under the unit, and check an hour later. Condensation returns as light general dampness. A leak returns as a wet patch in one spot that grows.' },
   { q: 'Why is my electric water heater leaking?',
-    a: 'On an electric unit the extra suspects are the two element gaskets. The fiber gasket behind an element hardens over the years, and a tiny seep turns into a steady trickle that runs down the jacket and appears at the base. It is a cheap fix if caught early, and it is worth catching early — water tracking across a live element and its wiring is an electrical hazard, so switch the breaker off before you investigate.' },
+    a: 'On an electric unit the extra suspects are the two element gaskets. The fiber gasket behind an element hardens over the years, and a tiny seep turns into a steady trickle that runs down the jacket and appears at the base. It is a cheap fix if caught early, and it is worth catching early. Water tracking across a live element and its wiring is an electrical hazard. Switch the breaker off before you go looking.' },
 ];
 
 const schema = [
@@ -78,7 +78,7 @@ const schema = [
   <Hero
     eyebrow="Rocklin, CA · 95677 & 95765 · Leaks answered 24/7"
     h1="Water Heater Leak Repair in Rocklin, CA"
-    lede="Water on the garage floor, a drip from the relief valve, or a damp patch under the tank — we trace exactly where it is coming from, stop it today where it is repairable, and tell you straight when it is not."
+    lede="Water on the garage floor, a drip from the relief valve, or a damp patch under the tank? We trace exactly where it is coming from. Where it is repairable we stop it today, and where it is not we tell you straight."
     points={['Emergency shutdown guidance on the phone','Leak traced, not guessed','Written price before work','Repair or replace — honest answer']}
     bg="/images/water-heater-leak-repair-rocklin-tightening-pipe-fitting.webp"
     bgAlt="Plumber stopping a water heater leak in Rocklin, California"
@@ -143,7 +143,7 @@ const schema = [
     steps={[
       { title: 'Make it safe', text: 'Water off, gas or breaker off, area cleared. If the tank is scalding we let it cool or drain it down safely rather than working around it.' },
       { title: 'Dry everything and start at the top', text: 'We towel the whole unit down, then work from the inlet and outlet nipples, unions and flex lines downward. A dry jacket shows a fresh drip within minutes.' },
-      { title: 'Test the pressure', text: 'A gauge on a hose bibb tells us static street pressure and whether thermal expansion is spiking it. Anything over about 80 psi is above the commonly recommended residential limit and needs investigating — high pressure and thermal expansion can both contribute to T&P discharge, though the actual cause still has to be diagnosed. The fix is usually a pressure-reducing valve rather than another relief valve.' },
+      { title: 'Test the pressure', text: 'A gauge on a hose bibb tells us static street pressure and whether thermal expansion is spiking it. Anything over about 80 psi is above the usual limit for a home and needs looking at. High pressure and thermal expansion can both push the T&P into discharging, but the real cause still has to be diagnosed. The fix is usually a pressure-reducing valve rather than another relief valve.' },
       { title: 'Check the T&P and the expansion tank', text: 'We confirm the relief valve seats, that the discharge pipe is routed to code, and tap-test the expansion tank — a waterlogged one is doing nothing at all.' },
       { title: 'Inspect the pan, the base ring and the flue', text: 'Rust staining on the base, a stained pan and corrosion around the burner skirt tell us how long this has been going on and whether the tank is still sound.' },
       { title: 'Verdict in plain English', text: 'Repairable, repairable but not worth it, or terminal. Written price either way, and the decision is yours.' },
@@ -423,7 +423,7 @@ const schema = [
       {
         title: 'Water running from the relief valve',
         before: 'A T&P valve dribbling into its discharge pipe near the floor — the valve reporting a fault rather than being one. A thermostat set too high, a waterlogged expansion tank or high street pressure behind it.',
-        after: 'Static pressure measured at a hose bibb, the expansion tank tap-tested and the cause fixed — a correctly charged tank, or a pressure-reducing valve where the incoming pressure needed one — rather than another relief valve fitted on top of the same problem.',
+        after: 'Static pressure measured at a hose bibb, and the expansion tank tap-tested. Then the cause is fixed: a correctly charged tank, or a pressure-reducing valve where the incoming pressure needs one. Not another relief valve fitted on top of the same problem.',
         img: '/images/water-heater-maintenance-rocklin-pressure-gauge-valves.webp',
         alt: 'Pressure gauge and valves on water heater pipework in Rocklin, California',
       },
