@@ -30,7 +30,7 @@ const crumbs = [
 
 const faqs = [
   { q: 'How often should a water heater be serviced?',
-    a: 'Once a year for a standard tank, and once a year for a tankless unit too. Water in Rocklin and Placer County is hard enough that once a year is the right interval, not a padded recommendation. We see real sediment in twelve months. If you are on a private well, or you have a 75 gallon or larger tank serving a big household, every six to nine months is better.' },
+    a: 'Annual maintenance is a common starting point for many standard tank and tankless units. The ideal interval depends on water quality, usage and the manufacturer’s maintenance instructions. We can assess your unit and recommend a suitable schedule. We see real sediment in twelve months. Properties using private wells or households with higher hot-water demand may need more frequent inspections or flushing. The appropriate interval depends on water conditions, usage and the unit manufacturer’s guidance.' },
   { q: 'What maintenance does a water heater need?',
     a: 'A full annual service covers six things. A flush to clear sediment. An anode rod inspection, and a new rod where its condition and the manufacturer’s guidance call for it. A temperature and pressure relief valve test. A thermostat check and calibration to 120F. A burner and combustion check on a gas unit, or an element and thermostat resistance check on an electric one. And a look over the earthquake straps, drain pan, expansion tank and venting. A tankless unit gets a descale and a filter screen clean instead of a flush; how often depends on water conditions, usage and the manufacturer’s maintenance schedule.' },
   { q: 'What does a water heater flush cost in Rocklin?',
@@ -70,19 +70,20 @@ const schema = [
 ---
 <Base
   title="Water Heater Maintenance Rocklin CA | Flush & Tune-Up"
-  description="Water heater maintenance in Rocklin, CA — annual flush, anode rod check, T&P test and tankless descale. Hard-water service that adds years to your unit."
+  description="Water heater maintenance in Rocklin, CA — annual flush, anode rod check, T&P test and tankless descale. Regular service that helps limit sediment and corrosion wear."
   path="/water-heater-maintenance-rocklin"
   schema={schema}
 >
   <Hero
     eyebrow="Rocklin, CA · 95677 & 95765 · Annual service & flush"
     h1="Water Heater Maintenance in Rocklin, CA"
-    lede="Water hardness varies with your supply, and mineral build-up is what shortens a tank's life. A flush, anode rod check and T&P inspection costs a fraction of a replacement and can help your water heater reach the life it was built for."
+    lede="Water hardness varies with your supply, and mineral build-up is what shortens a tank's life. A flush, anode rod check and T&P inspection typically cost far less than a replacement and can help reduce sediment buildup and corrosion-related wear, supporting a longer service life."
     points={['Full tune-up, not just a flush','Anode rod inspected every visit','Tankless descaling','Written service record left behind']}
     bg="/images/water-heater-maintenance-rocklin-pressure-gauge-valves.webp"
     bgAlt="Water heater valves and gauge checked during a Rocklin, CA service"
     form={false}
     center
+    feeLine="Annual maintenance quotes · Written service price before work"
   />
 
   <Breadcrumbs items={crumbs} />
@@ -100,26 +101,25 @@ const schema = [
     ctaLabel="Book an annual service →"
     ctaHref="/contact-us"
   >
-    <p>Water heater maintenance has a reputation as an optional upsell. In a genuinely soft-water area, fair enough. Water hardness varies depending on your provider and household supply, though — we can check your conditions and recommend a schedule that suits them. Where minerals are present, every gallon through the tank leaves a little behind, and over a year that becomes a measurable layer on the bottom of the vessel.</p>
-    <p class="note">An annual flush and anode check is the cheapest way to delay a replacement.</p>
+    <p>Water heater maintenance has a reputation as an optional upsell. In a genuinely soft-water area, fair enough. Water hardness can vary by water source and household supply. We can assess the conditions at your property and recommend a maintenance schedule accordingly. Where minerals are present, every gallon through the tank leaves a little behind, and over a year that becomes a measurable layer on the bottom of the vessel.</p>
+    <p class="note">An annual flush and anode check can be a cost-effective way to reduce sediment buildup and monitor tank corrosion before it leads to more serious problems.</p>
     <p>
-      That layer does three things, all bad. It insulates the water from the burner, so the burner runs
-      longer and your gas bill creeps up. It traps heat against the steel, which stresses the glass
+      That layer does three things, all bad. Sediment can reduce heat-transfer efficiency, causing the burner
+      to run longer to heat the water and potentially increasing energy use. It traps heat against the steel, which stresses the glass
       lining and accelerates corrosion from the inside. And it creates the popping and rumbling you can
       hear from the hallway, which is water flashing to steam trapped underneath the sediment. None of
-      that is dramatic on any single day. All of it is why a tank that should have reached fifteen years
-      leaks at nine.
+      that is dramatic on any single day. Over time, these conditions can contribute to premature wear and
+      may shorten the tank's service life.
     </p>
     <p>
-      We open up a lot of failed tanks in Whitney Ranch, Stanford Ranch and Sunset Whitney, and the
-      pattern is boringly consistent. The ones that failed early were never flushed and nobody ever
-      looked at the anode rod. A water heater tune-up in Rocklin is the cheapest insurance in the house. One visit a year, about the cost of a small repair, against a $1,400 to $3,600 replacement.
+      When a tank is inspected after failure, sediment buildup and anode condition can help explain
+      how corrosion progressed and whether maintenance may have reduced the wear. A water heater tune-up in Rocklin is the cheapest insurance in the house. One visit a year, about the cost of a small repair, against a $1,400 to $3,600 replacement.
     </p>
   </SvcAbout>
 
   <NumCards
     kicker="Our standard"
-    heading="How we work a maintenance visit"
+    heading="Why Rocklin Homeowners Book Our Annual Service"
     intro="A service visit is an inspection with a report at the end of it, not a sales call."
     items={[
       { title: 'Licensed & insured', text: `Licensed and fully insured, and water heaters are the only thing we work on.` },
@@ -136,9 +136,9 @@ const schema = [
     steps={[
       { title: 'Isolate and let the tank cool', text: 'Gas control to OFF, or the breaker off. Cold inlet valve closed. Then the tank is left to cool properly before anything is opened up.' },
       { title: 'Flush and draw the sediment off', text: 'Drained through a hose routed somewhere safe, with the sediment agitated loose rather than just letting clear water run, then refilled and purged before the heat goes back on.' },
-      { title: 'Anode rod and relief valve', text: 'The rod is pulled and inspected for corrosion and material loss, and replaced according to its condition and the manufacturer’s guidance. The T&P valve is inspected, and tested where the manufacturer’s instructions allow.' },
+      { title: 'Anode rod and relief valve', text: 'The rod is pulled and inspected for corrosion and material loss, and replaced according to its condition and the manufacturer’s guidance. The T&P valve is inspected for condition and proper discharge-pipe routing. It is tested only when the manufacturer’s instructions and the valve’s condition permit safe testing.' },
       { title: 'Burner and combustion, or elements', text: 'On gas units: burner and flame pattern inspected, burner compartment and air inlet screen cleaned, flue draft confirmed, flammable-vapour sensor and thermocouple checked. On electric units: both elements resistance tested, thermostats checked, terminals and wiring inspected for heat damage or corrosion.' },
-      { title: 'Straps, pan and expansion tank', text: 'California requires water heaters to be properly anchored or strapped against earthquake movement, with strap count and placement set by the applicable code. We check the straps, the drain pan and line, and tap-test the expansion tank — a waterlogged one has stopped protecting your plumbing.' },
+      { title: 'Straps, pan and expansion tank', text: 'California code requirements include water-heater bracing or strapping where applicable. We inspect the existing installation against the requirements that apply to the property and work being performed. We check the straps, the drain pan and line, and tap-test the expansion tank — a waterlogged one has stopped protecting your plumbing.' },
       { title: 'Tankless descale where it applies', text: 'Isolation valves, pump and descaling solution circulated through the heat exchanger, inlet filter screen and air intake cleaned, flame rod inspected, error history read off the board.' },
       { title: 'Written service record', text: 'Anode condition, sediment volume, measured temperature, static pressure and anything we are watching, left with you in writing. Useful for warranty claims and for knowing when to budget for a replacement.' },
     ]}
@@ -214,7 +214,7 @@ const schema = [
         </article>
         <article class="card">
           <h3>When it runs out</h3>
-          <p>Corrosion then has nowhere to go but the tank wall — in hard water often inside four or five years, well inside the warranty period.</p>
+          <p>Once the anode rod is significantly depleted, the tank's protective lining becomes more vulnerable to corrosion. The time this takes depends on water chemistry, usage and the manufacturer's recommendations.</p>
         </article>
         <article class="card">
           <h3>Why it gets missed</h3>
@@ -273,7 +273,7 @@ const schema = [
           <ul class="ticks ticks--dark">
             <li>Gas control to OFF or breaker off, cold inlet closed, tank left to cool</li>
             <li>Hose onto the drain valve, routed somewhere safe; open a hot tap to break the vacuum</li>
-            <li>Drain, agitate by briefly opening the cold inlet, then refill fully</li>
+            <li>Follow the manufacturer's flushing instructions to remove sediment. If the procedure requires briefly reopening the cold inlet, do so only as directed and with the drain hose securely positioned.</li>
             <li><strong>Never restore the heat until a hot tap is running steadily</strong></li>
             <li>A dry-fired element is dead in seconds</li>
           </ul>
@@ -309,8 +309,8 @@ const schema = [
           <h2 id="lifespan" style="margin:0">How Maintenance Extends the Life of Your Water Heater</h2>
         </div>
         <p class="sec-head__intro">
-          A standard tank in the Rocklin area averages about 10 to 13 years. Corrosion decides where in
-          that range you land.
+          Many conventional tank water heaters have an expected service life of roughly 10 to 13 years,
+          although actual lifespan varies with water quality, usage, installation and maintenance.
         </p>
       </div>
 
@@ -373,7 +373,7 @@ const schema = [
   />
 
   <ProblemsBand
-    heading="What this service actually fixes"
+    heading="Common Water Heater Maintenance Issues We Address"
     intro="The situations an annual service puts right, and what each one normally involves."
     ctaLabel="Ask a technician →"
     items={[
@@ -384,8 +384,8 @@ const schema = [
   />
 
   <PricingFactors
-    heading="Water Heater Maintenance Pricing in Rocklin"
-    range="$120 – $500 depending on the service, the unit and access"
+    heading="What Affects Water Heater Maintenance Cost?"
+    range="$120–$500 for listed maintenance services, depending on unit type, service scope and access"
     factors={[
       { title: 'Basic flush or full tune-up', text: 'A flush and sediment removal on its own sits at the bottom of the range. A full tune-up adds the anode inspection, the T&P inspection, thermostat calibration and the applicable safety checks.' },
       { title: 'Tank or tankless', text: 'A tankless descale takes longer than a tank flush because descaling solution has to be circulated through the heat exchanger, so it sits higher. Isolation valves, where the unit does not already have them, are priced separately.' },
@@ -396,7 +396,7 @@ const schema = [
       <div class="table-wrap">
         <table>
           <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
-            Our estimated service prices, not verified market averages — they vary by model, accessibility, parts required and site conditions. The basic flush covers tank draining and sediment removal; the full tune-up adds anode inspection, T&P inspection and the applicable safety checks. Parts and any additional repairs are quoted separately, in writing, before work begins.
+            Our estimated service prices, not verified market averages — they vary by model, accessibility, parts required and site conditions. The basic flush covers tank draining and sediment removal; the full tune-up includes the tank flush, anode rod inspection, T&P valve inspection and applicable safety checks. Anode rod replacement, T&P valve replacement and other parts are additional only when required. Your written estimate identifies what is included before work begins.
           </caption>
           <thead><tr><th scope="col">Maintenance service</th><th scope="col">Typical range</th></tr></thead>
           <tbody>

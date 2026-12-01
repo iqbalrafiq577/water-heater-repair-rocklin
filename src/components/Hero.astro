@@ -17,6 +17,10 @@ export interface Props {
   form?: boolean;
   /** Center the text column (used when there is no form beside it). */
   center?: boolean;
+  /** What the free quote covers in the line under the buttons (e.g. 'replacement', 'installation'). */
+  quoteType?: string;
+  /** Replaces the whole offer line under the buttons. */
+  feeLine?: string;
 }
 
 const {
@@ -26,7 +30,7 @@ const {
   points = [
     'Same-day appointments across Rocklin',
     'Written price before any work starts',
-    'Licensed, bonded and insured',
+    'Licensed and insured',
     'Tank, tankless and heat pump units',
   ],
   bg = '/images/water-heater-repair-rocklin-plumbing-pipework.webp',
@@ -37,12 +41,21 @@ const {
   formFine = 'No obligation. We only use this to contact you about your water heater.',
   form = true,
   center = false,
+  quoteType = 'replacement',
+  feeLine,
 } = Astro.props;
+
+// Every hero image has an 800px copy (`-800w.webp`) so phones skip the full-size file.
+const wide: Record<string, [number, number]> = {
+  '/images/water-heater-repair-rocklin-technician-servicing-unit.webp': [1920, 1080],
+};
+const [bgW, bgH] = wide[bg] ?? [1500, 1000];
+const bgSmall = bg.replace(/\.webp$/, '-800w.webp');
 ---
 <section class:list={['hero', { 'hero--center': center }]}>
   {/* Decorative background: the H1 beside it already carries the meaning,
       so alt is empty — but the file name stays descriptive for image search. */}
-  <img class="hero__bg" src={bg} alt="" role="presentation" fetchpriority="high" decoding="async" data-desc={bgAlt} />
+  <img class="hero__bg" src={bg} srcset={`${bgSmall} 800w, ${bg} ${bgW}w`} sizes="100vw" width={bgW} height={bgH} alt="" role="presentation" fetchpriority="high" decoding="async" data-desc={bgAlt} />
   <div class="hero__veil"></div>
 
   <div class="wrap">
@@ -54,7 +67,7 @@ const {
         <a class="btn" href={site.phoneHref}>Call {site.phone}</a>
         <a class="btn btn--ghost" href="/contact-us">Request a quote</a>
       </div>
-      <p class="hero__fee">Free replacement quotes · {site.diagnosticFee} diagnostic credited toward the repair</p>
+      <p class="hero__fee">{feeLine ?? `Free ${quoteType} quotes · ${site.diagnosticFee} diagnostic credited toward the repair`}</p>
       <ul class="trust">{points.map((p) => <li>{p}</li>)}</ul>
     </div>
 

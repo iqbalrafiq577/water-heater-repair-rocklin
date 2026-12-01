@@ -14,7 +14,7 @@ const contactPage = {
   '@type': 'ContactPage',
   '@id': `${site.url}/contact-us#webpage`,
   url: `${site.url}/contact-us`,
-  name: `Contact ${site.name} — Water Heater Repair in Rocklin, CA`,
+  name: `Contact ${site.name} — Rocklin, CA`,
   description: `Call, email or message ${site.name} for water heater repair, replacement, installation and maintenance in Rocklin, California. Open 24/7 for emergencies.`,
   inLanguage: 'en-US',
   isPartOf: { '@id': `${site.url}/#website` },
@@ -37,7 +37,7 @@ const unitTypes = [
 ];
 ---
 <Base
-  title="Contact Us | Water Heater Repair in Rocklin, CA"
+  title={`Contact ${site.name} | Rocklin, CA`}
   description="Contact our Rocklin, CA water heater team — phone, email, address and hours, plus a booking form for repairs, replacements and installs. Open 24/7 for emergencies."
   path="/contact-us"
   schema={schema}

@@ -52,7 +52,7 @@ const schema = [
     path: '/tankless-water-heater-repair-rocklin',
     serviceType: 'Tankless water heater repair',
     offers: [
-      { name: 'Tankless diagnostic and error code reading', low: '90', high: '180' },
+      { name: 'Tankless diagnostic and error code reading', low: '80', high: '160' },
       { name: 'Descale and full service', low: '200', high: '450' },
       { name: 'Flame rod or igniter replacement', low: '220', high: '500' },
       { name: 'Flow sensor replacement', low: '250', high: '550' },
@@ -80,6 +80,7 @@ const schema = [
     bgAlt="Tankless water heater control panel being checked in Rocklin, CA"
     form={false}
     center
+    quoteType="repair"
   />
 
   <Breadcrumbs items={crumbs} />
@@ -97,8 +98,8 @@ const schema = [
     ctaLabel="Get a written price →"
     ctaHref="/contact-us"
   >
-    <p>Has the tankless water heater on your wall stopped behaving? An error code, no hot water, lukewarm water, a unit firing on and off — you are in the right place. This is our <strong>tankless water heater repair Rocklin</strong> page, and everything below is about diagnosing and fixing a unit that is already installed.</p>
-    <p class="note">Tankless units are repaired on site wherever the fault is not a failed heat exchanger.</p>
+    <p>Has the tankless water heater on your wall stopped behaving? An error code, no hot water, lukewarm water, a unit firing on and off — you are in the right place. This page covers tankless water heater repair in Rocklin, focusing on diagnosing and fixing units that are already installed.</p>
+    <p class="note">Most tankless faults can be diagnosed and repaired on site. A failed heat exchanger may make replacement the more practical option, depending on the unit's age, warranty, parts availability and repair cost.</p>
     <p class="note">
       Two other situations have their own pages, because the work and the price
       are very different. Still have a <strong>tank</strong> heater and want to
@@ -107,7 +108,7 @@ const schema = [
       That job needs gas line sizing, new venting and a condensate drain.
       Already have tankless and the unit is finished? Read
       <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement in Rocklin</a>.
-      That one is a straight swap, and the cheapest of the three.
+      That one covers replacing an existing tankless unit with a new one, rather than repairing the current unit or installing tankless for the first time.
     </p>
     <p>
       Not sure which one you are? Call and describe what the unit is doing. Tell us the symptoms and the error code. That helps us narrow the cause down to a descale, a part, or a heater at the end of its life before anyone drives out.
@@ -116,7 +117,7 @@ const schema = [
 
   <NumCards
     kicker="Our standard"
-    heading="How we work a tankless call"
+    heading="Why Rocklin Homeowners Call Us for Tankless Repairs"
     intro="A code tells you which safety check the unit failed — it narrows the search, it does not finish it. So the diagnosis comes before the price, and the price comes before the work."
     items={[
       { title: 'Licensed & insured', text: `Licensed and fully insured, and every gas appliance left tested rather than assumed.` },
@@ -338,7 +339,7 @@ const schema = [
   />
 
   <ProblemsBand
-    heading="What this service actually fixes"
+    heading="Common Tankless Water Heater Problems We Repair"
     intro="Every brand numbers its faults differently, so what matters is the family of fault it belongs to. These are the three we are called out to most."
     ctaLabel="Ask a technician →"
     items={[
@@ -349,7 +350,7 @@ const schema = [
   />
 
   <PricingFactors
-    heading="Tankless Water Heater Repair Pricing in Rocklin"
+    heading="What Affects Tankless Water Heater Repair Cost?"
     range="$180 – $950 for most repairs, plus an $80 – $160 diagnostic; a heat exchanger runs $900 – $1,800"
     factors={[
       { title: 'What the diagnostic finds', text: 'A flame rod clean, igniter or flow sensor sits at the low end. A fan motor, gas valve or control board sits in the middle. A straight descale and service is typically $200 to $450.' },

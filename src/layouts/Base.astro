@@ -55,7 +55,7 @@ const localBusiness = {
     telephone: site.phone,
     contactType: 'customer service',
     areaServed: 'US-CA',
-    availableLanguage: ['English', 'Spanish'],
+    availableLanguage: ['English'],
   },
   ...(site.social.gbp ? { sameAs: [site.social.gbp, site.social.facebook, site.social.yelp].filter(Boolean) } : {}),
   // aggregateRating is intentionally omitted until real, verifiable reviews

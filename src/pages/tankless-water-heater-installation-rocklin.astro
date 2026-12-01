@@ -30,7 +30,7 @@ const crumbs = [
 
 const faqs = [
   { q: 'Are tankless water heaters worth it?',
-    a: 'For most Rocklin households, yes — but for the right reasons. You get endless hot water, you free up the floor space a tank took, and a well maintained unit lasts fifteen to twenty years instead of ten to thirteen. What you should not expect is a fast payback on energy savings alone. The gas savings are real but modest, and the conversion costs more up front than another tank. If you want endless hot water, space back, and a longer service life, it is worth it. If you only want the cheapest hot water for the next five years, a tank is still hard to beat.' },
+    a: 'For most Rocklin households, yes — but for the right reasons. You get endless hot water, you free up the floor space a tank took, and a well-maintained tankless unit can have a longer service life than a conventional tank heater, although actual lifespan depends on the model, water quality, usage and maintenance. What you should not expect is a fast payback on energy savings alone. The gas savings are real but modest, and the conversion costs more up front than another tank. If you want endless hot water, space back, and a longer service life, it is worth it. If you only want the cheapest hot water for the next five years, a tank is still hard to beat.' },
   { q: 'How much does tankless installation cost in Rocklin?',
     a: 'A first-time tank-to-tankless conversion in Rocklin typically runs $3,800 to $7,500 all in — unit, gas line work, venting, condensate, permit and labor. A straightforward garage conversion on an already adequate gas line sits near the bottom. Add gas line upsizing from the meter, a long vent run, or a recirculation loop and you move up the range. We quote your actual house, not an average.' },
   { q: 'Do I need a bigger gas line?',
@@ -52,7 +52,7 @@ const schema = [
     path: '/tankless-water-heater-installation-rocklin',
     serviceType: 'Tankless water heater installation',
     offers: [
-      { name: 'In-home tankless assessment and sizing', low: '0', high: '150' },
+      { name: 'In-home tankless assessment and sizing', low: '0', high: '0' },
       { name: 'Tank-to-tankless conversion, non-condensing', low: '3800', high: '5800' },
       { name: 'Tank-to-tankless conversion, condensing', low: '4500', high: '7500' },
       { name: 'Gas line upsizing', low: '600', high: '2200' },
@@ -81,6 +81,7 @@ const schema = [
     bgAlt="Wall-mounted tankless water heater installed in a Rocklin, CA home"
     form={false}
     center
+    feeLine="Free in-home sizing · Written installation quote before work starts"
   />
 
   <Breadcrumbs items={crumbs} />
@@ -101,9 +102,9 @@ const schema = [
     <p>
       If your house has a tank water heater today and you are considering switching — or you are
       building, adding a unit, or plumbing hot water somewhere there has never been any — this is
-      the page you want. Everything below covers <strong>tankless water heater installation
-      Rocklin</strong> homeowners actually face: gas line sizing, new venting, condensate, sizing
-      by flow rate, and what install day looks like.
+      the page you want. This page covers the main considerations for tankless water heater
+      installation in Rocklin, including gas line sizing, new venting, condensate drainage,
+      flow-rate sizing, and what to expect on installation day.
     </p>
     <p class="note">Going tankless frees floor space, but the gas line and venting have to be sized for it.</p>
     <p>
@@ -209,7 +210,7 @@ const schema = [
       <div class="sec-head" style="margin-top:56px">
         <div>
           <p class="kicker">Sizing</p>
-          <h2 id="sizing" style="margin:0">Sizing: Flow Rate and Rocklin Groundwater Temperature</h2>
+          <h2 id="sizing" style="margin:0">Sizing: Flow Rate and Winter Incoming Water Temperature</h2>
         </div>
         <p class="sec-head__intro">
           Forget gallons. A tankless unit is rated in gallons per minute at a given temperature
@@ -238,7 +239,7 @@ const schema = [
         </article>
         <article class="card">
           <h3>Winter design temperature</h3>
-          <p>Incoming water varies by season and by supply, and is far cooler in winter. We measure or establish the winter design figure before sizing.</p>
+          <p>Incoming water temperature varies by season and supply conditions. We establish the expected winter incoming-water temperature before sizing the unit.</p>
         </article>
         <article class="card">
           <h3>One unit or two</h3>
@@ -350,7 +351,7 @@ const schema = [
           <h3>Worth it for</h3>
           <ul class="ticks ticks--dark">
             <li><strong>Endless hot water — no one gets the cold shower</strong></li>
-            <li>Fifteen to twenty years of life, not ten to thirteen</li>
+            <li>A tankless unit can provide a longer service life than a conventional tank heater, depending on water quality, usage, maintenance and the model installed.</li>
             <li>A garage corner or closet handed back</li>
             <li>Lower standby gas use — nothing kept hot overnight</li>
             <li>No large tank waiting to fail onto your floor</li>
@@ -423,18 +424,18 @@ const schema = [
   />
 
   <ProblemsBand
-    heading="What this service actually fixes"
+    heading="When Tankless Water Heater Installation Makes Sense"
     intro="The situations a first-time tankless conversion solves, and what each one normally involves."
     ctaLabel="Ask a technician →"
     items={[
       { title: 'A household that keeps running out of hot water', text: 'A tankless unit heats on demand, so no one gets the cold shower. We size it on the fixtures you genuinely expect to run at once and the temperature rise your incoming water actually needs in winter.' },
       { title: 'A tank taking up floor space you want back', text: 'The unit mounts on a wall, indoors or outdoors, and the garage corner or closet the old cylinder occupied is handed back.' },
-      { title: 'A tank you would rather not wait to fail', text: 'Fifteen to twenty years of service life instead of ten to thirteen. Lower standby gas use, because nothing is kept hot overnight. And no large tank of water waiting to empty onto your floor.' },
+      { title: 'A tank you would rather not wait to fail', text: 'A tankless unit can provide a longer service life than a conventional tank heater, depending on water quality, usage, maintenance and the model installed. Lower standby gas use, because nothing is kept hot overnight. And no large tank of water waiting to empty onto your floor.' },
     ]}
   />
 
   <PricingFactors
-    heading="Tankless Water Heater Installation Pricing in Rocklin"
+    heading="What Affects Tankless Water Heater Installation Cost?"
     range="$3,800 – $7,500 depending on condensing type, gas line work and venting"
     factors={[
       { title: 'Condensing or non-condensing unit', text: 'A non-condensing conversion sits at the lower end. Condensing units are the efficient ones, and the trade-off is the vent material plus a condensate drain and neutraliser.' },
@@ -467,9 +468,10 @@ const schema = [
       </div>
       <p class="note">
         Ranges reflect Rocklin and Placer County labor and material rates for 2026.
-        The conversion lines already include unit, labor, permit and standard
-        venting — the items below them are the variables that move your number within
-        the range.
+        The conversion ranges include the tankless unit, labor, permit and standard
+        installation components. Separately listed items are additional only when the
+        property requires work beyond the included scope. Your written estimate identifies
+        exactly what is included and which upgrades, if any, affect the final price.
       </p>
   </PricingFactors>
 

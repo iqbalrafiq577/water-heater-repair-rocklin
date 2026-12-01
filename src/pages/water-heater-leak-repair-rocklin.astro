@@ -78,12 +78,13 @@ const schema = [
   <Hero
     eyebrow="Rocklin, CA · 95677 & 95765 · Leaks answered 24/7"
     h1="Water Heater Leak Repair in Rocklin, CA"
-    lede="Water on the garage floor, a drip from the relief valve, or a damp patch under the tank? We trace exactly where it is coming from. Where it is repairable we stop it today, and where it is not we tell you straight."
+    lede="Water on the garage floor, a drip from the relief valve, or a damp patch under the tank? We trace exactly where it is coming from. Where it is repairable, we aim to stop the leak as soon as possible. Where it is not, we explain the replacement options clearly."
     points={['Emergency shutdown guidance on the phone','Leak traced, not guessed','Written price before work','Repair or replace — honest answer']}
     bg="/images/water-heater-leak-repair-rocklin-tightening-pipe-fitting.webp"
     bgAlt="Plumber stopping a water heater leak in Rocklin, California"
     form={false}
     center
+    feeLine="Free leak repair quotes · $80–$160 diagnosis credited toward approved repair"
   />
 
   <Breadcrumbs items={crumbs} />
@@ -102,11 +103,12 @@ const schema = [
     ctaHref="/contact-us"
   >
     <p>
-      A water heater leak is one of those faults that gets more expensive every hour you leave it.
+      A water heater leak can cause additional water damage the longer it goes unaddressed.
       Almost every call starts the same way: someone walks into the garage, finds a puddle, and
       assumes the worst. In fairness that is the right instinct — but it is wrong more often than
-      it is right. The majority of the leaks we are called to in Rocklin are valves and fittings,
-      and those are cheap, quick, permanent repairs. Only a minority are the tank itself.
+      it is right. Many water heater leaks come from valves and fittings rather than the tank itself.
+      These issues may be repairable without replacing the entire unit. A leak from the tank
+      body, however, usually means replacement is necessary.
     </p>
     <p>
       The difference between those two outcomes is a few hundred dollars versus a few thousand, so
@@ -126,7 +128,7 @@ const schema = [
 
   <NumCards
     kicker="Our standard"
-    heading="How we work a leak call"
+    heading="Why Rocklin Homeowners Call Us About Leaks"
     intro="Gravity makes every leak look like a bottom-of-tank leak if you start at the floor, so the diagnosis comes before the price and the price comes before the work."
     items={[
       { title: 'Licensed & insured', text: `Licensed and fully insured, and every replacement permitted through the City of Rocklin.` },
@@ -143,7 +145,7 @@ const schema = [
     steps={[
       { title: 'Make it safe', text: 'Water off, gas or breaker off, area cleared. If the tank is scalding we let it cool or drain it down safely rather than working around it.' },
       { title: 'Dry everything and start at the top', text: 'We towel the whole unit down, then work from the inlet and outlet nipples, unions and flex lines downward. A dry jacket shows a fresh drip within minutes.' },
-      { title: 'Test the pressure', text: 'A gauge on a hose bibb tells us static street pressure and whether thermal expansion is spiking it. Anything over about 80 psi is above the commonly recommended residential limit and needs looking at. High pressure and thermal expansion can both push the T&P into discharging, but the real cause still has to be diagnosed. The fix is usually a pressure-reducing valve rather than another relief valve.' },
+      { title: 'Test the pressure', text: 'A gauge on a hose bibb tells us static street pressure and whether thermal expansion is spiking it. Anything over about 80 psi is above the commonly recommended residential limit and needs looking at. High pressure and thermal expansion can both cause T&P discharge. The pressure, expansion tank and relief valve must be checked to identify the actual cause. Depending on the diagnosis, the fix may involve a pressure-reducing valve, expansion tank correction or relief valve replacement.' },
       { title: 'Check the T&P and the expansion tank', text: 'We confirm the relief valve seats, that the discharge pipe is routed to code, and tap-test the expansion tank — a waterlogged one is doing nothing at all.' },
       { title: 'Inspect the pan, the base ring and the flue', text: 'Rust staining on the base, a stained pan and corrosion around the burner skirt tell us how long this has been going on and whether the tank is still sound.' },
       { title: 'Verdict in plain English', text: 'Repairable, repairable but not worth it, or terminal. Written price either way, and the decision is yours.' },
@@ -175,7 +177,7 @@ const schema = [
         </p>
         <ol class="steps" style="margin-top:14px">
           <li><strong>Close the cold inlet valve</strong> It is the handle or lever on the cold pipe entering the top of the heater. Turn it clockwise until it stops, or a quarter turn if it is a lever. That cuts the supply feeding the leak. If you cannot find it, shut the main house valve instead.</li>
-          <li><strong>Turn the heat off</strong> Gas unit: turn the gas control dial on the front to OFF, not PILOT. Electric unit: switch off the water heater breaker in the panel. Never let a tank keep firing while it is emptying — a dry-fired burner or element is a damaged unit at best.</li>
+          <li><strong>Turn the heat off</strong> Gas unit: if it is safe to reach and operate, turn the gas control dial to OFF. Do not attempt this if you smell gas; leave the property and call your gas utility or 911 from a safe location. Electric unit: switch off the water heater breaker in the panel. Never let a tank keep firing while it is emptying — a dry-fired burner or element is a damaged unit at best.</li>
           <li><strong>Leave the T&amp;P valve alone</strong> If the water is hot or steaming, do not lift the test lever on the relief valve and do not try to open the drain valve. You will get scalded. Let it cool, keep people and pets clear, and call us.</li>
         </ol>
         <p style="margin:16px 0 0"><a class="btn" href={site.phoneHref}>Active leak? Call {site.phone} now</a></p>
@@ -203,8 +205,9 @@ const schema = [
         <article class="card">
           <h3>T&amp;P valve discharge</h3>
           <p>
-            The valve is not the fault — it is reporting one. Excess temperature or pressure, no
-            working expansion tank, or a valve too scaled to re-seat.
+            A T&amp;P valve may discharge because of excessive temperature or pressure, thermal
+            expansion, or a faulty or scaled valve that cannot reseat properly. The underlying
+            cause needs to be identified before replacing the valve.
           </p>
         </article>
         <article class="card">
@@ -445,7 +448,7 @@ const schema = [
   />
 
   <ProblemsBand
-    heading="What this service actually fixes"
+    heading="Common Water Heater Leak Problems We Repair"
     intro="Where the water is coming from decides whether this is a valve or a new heater, so that is the first thing we establish."
     ctaLabel="Ask a technician →"
     items={[
@@ -456,8 +459,8 @@ const schema = [
   />
 
   <PricingFactors
-    heading="Water Heater Leak Repair Pricing in Rocklin"
-    range="$150 – $650 for most leak repairs, plus an $80 – $160 diagnosis; more if the tank itself has failed"
+    heading="What Affects Water Heater Leak Repair Cost?"
+    range="$150–$650 for most leak repairs, with an $80–$160 diagnosis fee credited toward an approved repair; tank replacement costs more."
     factors={[
       { title: 'Which component is leaking', text: 'A drain valve or relief valve replacement sits at the low end. Nipples, unions, flex connectors and electric element gaskets sit in the middle.' },
       { title: 'Whether the underlying cause needs fixing too', text: 'A relief valve that keeps opening usually points at pressure. An expansion tank, or a pressure-reducing valve to bring static pressure down, sits at the top of the repair range.' },
@@ -472,7 +475,7 @@ const schema = [
           </caption>
           <thead><tr><th scope="col">Leak repair job</th><th scope="col">Typical range</th></tr></thead>
           <tbody>
-            <tr><td>Leak diagnosis &amp; pressure test (credited against repair)</td><td>$80 – $160</td></tr>
+            <tr><td>On-site leak diagnosis &amp; pressure test (credited toward approved repair)</td><td>$80 – $160</td></tr>
             <tr><td>Drain valve replacement</td><td>$150 – $300</td></tr>
             <tr><td>T&amp;P relief valve replacement</td><td>$150 – $300</td></tr>
             <tr><td>Flex connector / supply line replacement</td><td>$150 – $350</td></tr>
@@ -482,7 +485,7 @@ const schema = [
             <tr><td>Pressure-reducing valve fitted</td><td>$350 – $650</td></tr>
             <tr><td>Drain pan &amp; drain line installed</td><td>$250 – $600</td></tr>
             <tr><td>Emergency shutdown &amp; drain-down</td><td>$150 – $400</td></tr>
-            <tr><td>Tank replacement (unit + labor + permit)</td><td>$1,400 – $3,600</td></tr>
+            <tr><td>Typical tank replacement (unit + labor + permit)</td><td>$1,400 – $3,600</td></tr>
           </tbody>
         </table>
       </div>
