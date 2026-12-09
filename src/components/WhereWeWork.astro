@@ -1,12 +1,14 @@
 ---
 import { site } from '../data/site';
-export interface Props { kicker?: string; heading?: string; intro?: string; img?: string; alt?: string }
+export interface Props { kicker?: string; heading?: string; intro?: string; img?: string; alt?: string; showNearby?: boolean; nearbyNote?: string }
 const {
   kicker = 'Where we work',
   heading = `Serving ${site.address.city}, CA & Local Neighborhoods`,
   intro = 'We cover the whole city and the neighborhoods around it, including:',
   img = '/images/water-heater-installation-rocklin-utility-room.webp',
   alt = 'Water heater and laundry appliances in a Rocklin, California utility room',
+  showNearby = true,
+  nearbyNote,
 } = Astro.props;
 ---
 <section class="section section--alt">
@@ -21,7 +23,7 @@ const {
             <li><span class="pin" aria-hidden="true">◉</span><span>{n}</span></li>
           ))}
         </ul>
-        <p style="margin-top:18px">ZIP codes {site.zips.join(' and ')}, plus nearby {site.nearbyCities.slice(0, 4).map((c) => c.name).join(', ')}.</p>
+        {showNearby && <p style="margin-top:18px">{nearbyNote ?? `ZIP codes ${site.zips.join(' and ')}, plus nearby ${site.nearbyCities.slice(0, 4).map((c) => c.name).join(', ')}.`}</p>}
       </div>
       <div class="wwork__media">
         <img src={img} alt={alt} width="1500" height="1000" loading="lazy" decoding="async" />

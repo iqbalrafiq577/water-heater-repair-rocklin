@@ -1,14 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Figure from '../components/Figure.astro';
-import Split from '../components/Split.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import ReviewSlider from '../components/ReviewSlider.astro';
 import CtaBand from '../components/CtaBand.astro';
-import AreasServed from '../components/AreasServed.astro';
-import ServiceLinks from '../components/ServiceLinks.astro';
 import SvcAbout from '../components/SvcAbout.astro';
 import NumCards from '../components/NumCards.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
@@ -28,30 +24,53 @@ const crumbs = [
   { name: 'Tankless Water Heater Repair', href: '/tankless-water-heater-repair-rocklin' },
 ];
 
+const ownerPreview = import.meta.env.DEV
+  && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname)
+  && process.env.ROCKLIN_HOMEPAGE_RECOVERY_PREVIEW === '1';
+const brands = ['Rinnai', 'Navien', 'Noritz', 'Takagi', 'Rheem', 'Bosch'];
+const brandNames = 'Rinnai, Navien, Noritz, Takagi, Rheem, and Bosch';
+
 const faqs = [
-  { q: 'How much does tankless water heater repair cost?',
-    a: 'Most tankless repairs in Rocklin fall between $180 and $950. A flame rod clean, igniter or flow sensor sits at the low end. A fan motor, gas valve or control board sits in the middle. A leaking or cracked heat exchanger often makes replacement the more economical option, particularly on an older unit — we assess the model, warranty, parts availability and repair cost before recommending either. A straight descale and service is typically $200 to $450. You get the figure in writing before any work starts, and the diagnostic fee comes off the price if you go ahead.' },
-  { q: 'Why does my tankless unit show an error code?',
-    a: 'An error code tells you which safety check the unit failed — it is a direction, not a diagnosis. Ignition and flame codes point at gas supply, the igniter or a dirty flame rod. Overheat codes usually mean scale inside the heat exchanger or restricted flow. Flow sensor codes mean the unit cannot confirm water is moving. Venting codes mean the exhaust or the air intake is blocked. We read the code, then test the part it is pointing at.' },
+  { q: 'How much does tankless water heater repair cost in Rocklin, CA?',
+    a: ownerPreview
+      ? 'Common tankless repairs range from $180 to $950, descaling and service from $200 to $450, and diagnosis from $80 to $160, credited toward approved repairs. Model, equipment condition, required parts, labor, and access affect the estimate.'
+      : 'Cost depends on the model, equipment condition, the fault, parts, labor, and access. Confirm the diagnostic charge when booking and request a written repair estimate before approving work.' },
+  { q: 'Why does my tankless water heater show an error code?',
+    a: 'The meaning depends on the manufacturer and model. Codes can point to ignition, water flow, overheating, or venting conditions, but testing is needed to identify the cause.' },
   { q: 'How often should a tankless water heater be descaled?',
-    a: 'It depends on water hardness, household usage and what the manufacturer specifies. Annually is a sensible default; a hard-working family unit on harder water may want it more often, and a softener or dedicated scale filter can stretch the interval. Some manufacturers make maintenance part of their warranty conditions, so check your model’s warranty documentation for the schedule that applies.' },
-  { q: 'Why does my hot water go cold for a few seconds?',
-    a: 'That is the cold-water sandwich. The water already sitting in the pipe arrives hot, the cooled slug behind it arrives next, and the burner needs a moment to fire and catch up. A short burst of this is normal tankless behavior. A long cold gap, or one that keeps repeating through a shower, usually means a slow igniter, a failing flow sensor, or scale slowing the heat transfer.' },
+    a: 'Follow the manufacturer’s service and warranty guidance. Annual service may be a starting point for many units. Water hardness, usage, and equipment condition affect the appropriate interval.' },
+  { q: 'Why does my tankless hot water go cold for a few seconds?',
+    a: 'When demand stops and restarts, previously heated water can arrive before a cooler section of water still in the piping. A short gap may reflect the system layout or start-up delay. Repeated or lengthy drops during continuous demand warrant diagnosis.' },
   { q: 'How long do tankless water heaters last?',
-    a: 'Tankless water heaters commonly last around fifteen to twenty years, depending on installation quality, water conditions, usage and maintenance. The heat exchanger usually sets the limit, and a neglected unit on harder water can fall well short of that.' },
-  { q: 'Can you repair any brand?',
-    a: 'We service popular tankless water heater brands, including Rinnai, Navien, Noritz, Takagi, Rheem and Bosch. Condensing and non-condensing, indoor and outdoor, natural gas and propane. The casings and code tables differ between brands but the failure points and the diagnostic logic are the same. We are an independent repair company, not a brand dealer.' },
-  { q: 'Is tankless repair worth it or should I replace?',
-    a: 'Under twelve years old with a sound heat exchanger, repair almost always wins — the parts are a fraction of the cost of a new unit. Past fifteen years, with a cracked or leaking heat exchanger, or when the repair quote passes about half the price of new, replacement is the better value. We give you both numbers and let you choose.' },
+    a: 'Equipment quality, installation, water conditions, maintenance, and usage affect service life. Heat exchanger condition, warranty coverage, and parts availability are useful when deciding whether an older unit is worth repairing.' },
+  { q: 'Which tankless water heater brands do you repair?',
+    a: ownerPreview
+      ? `We service supported models from ${brandNames}. Parts and model support vary.`
+      : `Call with your model number to confirm repair options for ${brandNames} equipment. Parts and serviceability vary by model.` },
+  { q: 'Is it better to repair or replace a tankless water heater?',
+    a: 'A single failed part may be worth repairing when the heat exchanger and other components are sound. Compare repair cost, warranty, parts availability, equipment age, and any sizing or installation limitations with the cost of a suitable replacement.' },
+  { q: 'Why is my tankless water heater not producing hot water?',
+    a: 'Insufficient water flow, ignition problems, a gas supply or electrical fault, and a safety shutdown can all prevent heating. The displayed code, model, and symptoms help narrow the cause.' },
+  { q: 'Can you provide same-day tankless water heater repair in Rocklin?',
+    a: 'Call to check same-day diagnostic availability. Repair timing depends on technician schedules, the condition of the equipment, and access to compatible parts.' },
+  { q: 'Can a leaking tankless heat exchanger be repaired?',
+    a: 'An inspection can distinguish a leaking fitting or seal from a failed exchanger. A damaged exchanger may need replacement. Compare the price of the part and labor with the unit’s age, warranty, and overall condition.' },
+  { q: 'Why does my tankless water heater keep shutting off?',
+    a: 'Flow restrictions, ignition faults, overheating, venting issues, or recirculation settings can cause repeated shutdowns. A technician can check the unit under load and review fault history where supported.' },
+  { q: 'Do you provide emergency tankless water heater repair?',
+    a: ownerPreview
+      ? 'The emergency phone line is available 24/7. Technician availability and repair timing depend on scheduling and parts. For suspected gas or carbon monoxide, follow the emergency safety guidance above.'
+      : 'Call to check availability for active water leaks, persistent fault codes, or a sudden loss of hot water. For suspected gas or carbon monoxide, follow the emergency safety guidance above.' },
 ];
 
 const schema = [
   serviceSchema({
     name: 'Tankless Water Heater Repair in Rocklin, CA',
-    description: 'Tankless water heater repair in Rocklin, California. Error codes, ignition and flame faults, flow sensors, venting alarms and scale build-up diagnosed and fixed on Rinnai, Navien, Noritz, Takagi, Rheem and Bosch units.',
+    description: 'Diagnostics, component repair, and descaling for existing tankless water heaters in Rocklin, California.',
     path: '/tankless-water-heater-repair-rocklin',
     serviceType: 'Tankless water heater repair',
-    offers: [
+    includeNearbyCities: ownerPreview,
+    offers: ownerPreview ? [
       { name: 'Tankless diagnostic and error code reading', low: '80', high: '160' },
       { name: 'Descale and full service', low: '200', high: '450' },
       { name: 'Flame rod or igniter replacement', low: '220', high: '500' },
@@ -59,343 +78,363 @@ const schema = [
       { name: 'Fan or blower motor replacement', low: '400', high: '800' },
       { name: 'Control board replacement', low: '450', high: '950' },
       { name: 'Heat exchanger replacement', low: '900', high: '1800' },
-    ],
+    ] : undefined,
   }),
   breadcrumbSchema(crumbs),
   faqSchema(faqs),
 ];
 ---
 <Base
-  title="Tankless Water Heater Repair Rocklin, CA | Error Codes Fixed"
-  description={`Tankless water heater repair in Rocklin, CA. Error codes, ignition faults, scale and flow sensor problems fixed same day. Call ${site.phone}.`}
+  title="Tankless Water Heater Repair in Rocklin, CA"
+  description="Need tankless water heater repair in Rocklin, CA? Get help with error codes, ignition failures, no hot water, and descaling. Request a written estimate."
   path="/tankless-water-heater-repair-rocklin"
   schema={schema}
+  noindex={ownerPreview}
 >
   <Hero
-    eyebrow="Rocklin, CA · 95677 & 95765 · Open 24/7"
+    class="tankless-repair-hero"
+    eyebrow={ownerPreview ? 'Rocklin, CA · 95677 & 95765 · Open 24/7' : 'Rocklin, CA · 95677 & 95765'}
     h1="Tankless Water Heater Repair in Rocklin, CA"
-    lede="Error code on the display, no hot water, or a shower that keeps going cold? We repair tankless units on every major brand across Rocklin — diagnosed properly, priced in writing, and usually finished on the first visit."
-    points={['Same-day callouts subject to availability', 'All major brands serviced', 'Descale and repair on the van', 'Written price before we start']}
+    lede="Rocklin Water Heater Pros provides professional tankless water heater repair in Rocklin, CA, for units experiencing error codes, no hot water, ignition failures, and inconsistent temperatures."
+    ledeFollowup={ownerPreview
+      ? `We diagnose and service major tankless brands, including ${brandNames}. Get a written repair estimate before work begins and call to check same-day availability.`
+      : 'Get a written repair estimate before work begins. Call with your model number and error code to discuss repair options and check same-day diagnostic availability.'}
+    points={ownerPreview
+      ? ['Same-day callouts subject to availability', 'All major brands serviced', 'Descale and repair equipment on the van', 'Written price before work begins']
+      : ['Call to check same-day availability', 'Model-specific diagnostics', 'Descaling and component repair', 'Written estimate before repairs']}
     bg="/images/tankless-water-heater-repair-rocklin-control-panel.webp"
-    bgAlt="Tankless water heater control panel being checked in Rocklin, CA"
+    bgAlt="Tankless water heater control panel"
+    secondaryLabel="Schedule Tankless Repair"
+    feeLine={ownerPreview ? 'Free repair quotes · $80–$160 diagnostic credited toward approved repairs' : 'Ask about the diagnostic fee when booking.'}
     form={false}
     center
-    quoteType="repair"
   />
 
   <Breadcrumbs items={crumbs} />
 
   <SvcAbout
-    heading="What tankless water heater repair actually covers"
+    heading="Professional Tankless Water Heater Repair Services in Rocklin, CA"
     img="/images/tankless-water-heater-rocklin-wall-mounted-unit.webp"
-    alt="Wall-mounted tankless style water heater in a Rocklin, CA home ready for servicing"
+    alt="Wall-mounted tankless water heater"
     ticks={[
-      'The error code read and the stored fault log pulled, not simply cleared',
-      'Rinnai, Navien, Noritz, Takagi, Rheem and Bosch — condensing and non-condensing',
-      'Descale gear, flow sensors, igniters and flame rods carried on the van',
-      'Written price before any work starts, diagnostic credited against the repair',
+      'Error code and stored fault history reviewed where supported',
+      ownerPreview ? `${brandNames} · condensing and non-condensing models` : 'Model compatibility and parts availability assessed',
+      ownerPreview ? 'Descaling equipment, flow sensors, igniters, and flame rods carried on the van' : 'Descaling and component repair options',
+      ownerPreview ? 'Written estimate before work and diagnostic fee credited toward approved repairs' : 'Written estimate before repairs',
     ]}
     ctaLabel="Get a written price →"
     ctaHref="/contact-us"
   >
-    <p>Has the tankless water heater on your wall stopped behaving? An error code, no hot water, lukewarm water, a unit firing on and off — you are in the right place. This page covers tankless water heater repair in Rocklin, focusing on diagnosing and fixing units that are already installed.</p>
-    <p class="note">Most tankless faults can be diagnosed and repaired on site. A failed heat exchanger may make replacement the more practical option, depending on the unit's age, warranty, parts availability and repair cost.</p>
-    <p class="note">
-      Two other situations have their own pages, because the work and the price
-      are very different. Still have a <strong>tank</strong> heater and want to
-      switch to tankless? Read
-      <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation in Rocklin</a>.
-      That job needs gas line sizing, new venting and a condensate drain.
-      Already have tankless and the unit is finished? Read
-      <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement in Rocklin</a>.
-      That one covers replacing an existing tankless unit with a new one, rather than repairing the current unit or installing tankless for the first time.
-    </p>
-    <p>
-      Not sure which one you are? Call and describe what the unit is doing. Tell us the symptoms and the error code. That helps us narrow the cause down to a descale, a part, or a heater at the end of its life before anyone drives out.
-    </p>
+    <p>Rocklin Water Heater Pros provides residential tankless water heater repair throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers diagnose performance problems and component failures in existing tankless systems.</p>
+    <p>Ignition failures, flame loss, faulty flow sensors, restricted water flow, scale, overheating, and venting problems can cause similar symptoms. Model-specific troubleshooting helps identify the fault before recommending descaling, repair, or replacement.</p>
+    <p>Share the manufacturer, model, displayed error code, and symptoms when you call. A diagnostic visit can identify what the equipment needs so you can review a written estimate before approving work.</p>
+    <p>For a conversion from a storage tank, see <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation services</a>. For an existing tankless unit beyond economical repair, see <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement services</a>.</p>
   </SvcAbout>
 
-  <NumCards
-    kicker="Our standard"
-    heading="Why Rocklin Homeowners Call Us for Tankless Repairs"
-    intro="A code tells you which safety check the unit failed — it narrows the search, it does not finish it. So the diagnosis comes before the price, and the price comes before the work."
+  <ProblemsBand
+    heading="Common Tankless Water Heater Problems We Repair"
+    intro="Displayed codes, weaker hot water, and repeated shutdowns provide clues about where to begin testing."
+    ctaLabel="Ask a technician →"
     items={[
-      { title: 'Licensed & insured', text: `Licensed and fully insured, and every gas appliance left tested rather than assumed.` },
-      { title: 'Tankless is not a sideline', text: 'We service these units every week, which is why descale gear, flow sensors and flame rods live on the van.' },
-      { title: 'Price before work', text: 'A written number you approve first. The invoice matches it. No extra line items appearing later.' },
-      { title: 'Straight answers', text: 'If a descale is all your unit needs, that is what we will sell you, even though it is the smaller job.' },
+      { title: 'Tankless Water Heater Error Codes', text: 'A code can point to ignition, flame loss, overheating, restricted flow, or venting. We review the model-specific fault information and test the relevant components before recommending a repair.' },
+      { title: 'Reduced Hot Water Performance', text: 'Scale, a restricted inlet filter, component faults, or a change in household demand can reduce flow or heating performance. The cause determines whether descaling, maintenance, or repair is appropriate.' },
+      { title: 'Short-Cycling and Inconsistent Hot Water', text: 'Rapid starts and stops or temperature swings can result from restricted flow, sensor problems, or cold water crossing into the hot line. Diagnosis helps distinguish these causes.' },
     ]}
   />
 
-  <ProcessSteps
-    heading="How a tankless repair visit goes"
-    img="/images/water-heater-repair-rocklin-plumber-diagnosing-unit.webp"
-    alt="Technician diagnosing a wall-mounted water heater in a Rocklin, California home"
-    steps={[
-      { title: 'You call, we book', text: 'Tell us the brand and the code on the display if there is one. We quote the diagnostic fee on the phone and give you a real arrival window.' },
-      { title: 'Read the history, not just the code', text: 'Most units store a fault log. We pull it, because a code that has fired forty times tells a very different story to one that fired once.' },
-      { title: 'Test the components', text: 'Gas pressure static and under load, flame signal, flow readings, fan operation, intake and exhaust. We test rather than swapping parts and hoping.' },
-      { title: 'Written price, your decision', text: 'Descale, repair or replace, with both numbers if it is close. Nothing starts until you say yes.' },
-      { title: 'Fix it, then prove it', text: 'Part replaced or exchanger descaled, then we run the unit through real demand, check the temperature rise across it, confirm clean combustion and venting, and clear the fault log.' },
-      { title: 'Walkthrough', text: 'We show you the failed part, tell you honestly how long the heater has left, and set a service interval that suits your water.' },
+  <section class="section">
+    <div class="wrap prose prose--wide">
+      <h2>Tankless Water Heater Error Codes and Troubleshooting</h2>
+      <p>Tankless water heater error codes can flag operating conditions or safety checks that need attention. Because code meanings vary by manufacturer and model, the displayed code, stored fault history where available, and equipment condition guide the diagnosis.</p>
+      <div class="grid grid--3">
+        <article class="card"><h3>Ignition Failure</h3><p>Possible causes include inadequate gas supply, ignition component faults, or grounding problems. Supply pressure can change when other appliances run.</p></article>
+        <article class="card"><h3>Flame Loss</h3><p>When the unit lights and loses its flame signal, check for issues with flame sensing, grounding, gas supply, combustion air, or condensate on applicable models.</p></article>
+        <article class="card"><h3>Overheating and High-Limit Faults</h3><p>Mineral buildup, restricted flow, temperature sensor faults, and other operating conditions can trigger high-temperature protection.</p></article>
+        <article class="card"><h3>Flow Sensor Faults</h3><p>A restricted inlet filter, debris, insufficient flow, or a sensor fault can prevent the unit from detecting demand correctly.</p></article>
+        <article class="card"><h3>Venting and Exhaust Faults</h3><p>Intake or exhaust restrictions, fan problems, or vent defects can trigger a shutdown. These faults require professional assessment.</p></article>
+        <article class="card"><h3>Scale and Maintenance Reminders</h3><p>Some reminders indicate scheduled service. Mineral buildup can also reduce heat transfer and contribute to overheating. The model and symptoms guide the next step.</p></article>
+      </div>
+      <p class="note">Save the code and describe when it occurs. Clearing the display does not resolve the underlying fault.</p>
+    </div>
+  </section>
+
+  <PricingFactors
+    heading="How Much Does Tankless Water Heater Repair Cost in Rocklin, CA?"
+    range={ownerPreview ? '$180 – $950 for common repairs' : 'Request a diagnostic and written repair estimate'}
+    factors={[
+      { title: 'What the diagnostic finds', text: 'A flame rod clean, igniter or flow sensor sits at the low end. A fan motor, gas valve or control board sits in the middle. Descaling may be appropriate when mineral deposits, rather than a failed part, are affecting performance.' },
+      { title: 'The part, brand, and model', text: 'Parts cost and availability vary by manufacturer and model. Discontinued components may have few suitable, warranted replacements.' + (ownerPreview ? ' We do not install unsuitable or unwarranted used components in gas appliances.' : '') },
+      { title: 'Access and isolation valves', text: 'A unit with working isolation valves and reasonable access is the straightforward case. Heaters buried in a tight closet or mounted high in an attic sit at the upper end.' },
     ]}
-  />
+  >
+      <p slot="intro">{ownerPreview ? 'Common repairs range from $180 to $950, descaling and routine service from $200 to $450, and heat exchanger work from $900 to $1,800. Repair quotes are free. A diagnostic visit is a separate paid service at $80 to $160, credited toward approved repairs.' : 'Pricing depends on the model, failed component, parts availability, and access. Request a written estimate with diagnostic and repair charges listed separately.'}</p>
+      <h3>Tankless Water Heater Repair Costs in Rocklin, CA</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
+            {ownerPreview && 'These are estimated service ranges. Request a written quote for the actual job. '}
+            The final estimate depends on equipment condition, model, parts, labor, access, and the approved scope of work.
+          </caption>
+          <thead><tr><th scope="col">Tankless job</th><th scope="col">{ownerPreview ? 'Typical range' : 'Service estimate'}</th></tr></thead>
+          <tbody>
+            <tr><td>Diagnostic and error code reading{ownerPreview ? ' (credited against repair)' : ''}</td><td>{ownerPreview ? '$80 – $160' : 'Request an estimate'}</td></tr>
+            <tr><td>Descale &amp; full service</td><td>{ownerPreview ? '$200 – $450' : 'Request an estimate'}</td></tr>
+            <tr><td>Flame rod or igniter</td><td>{ownerPreview ? '$220 – $500' : 'Request an estimate'}</td></tr>
+            <tr><td>Flow sensor</td><td>{ownerPreview ? '$250 – $550' : 'Request an estimate'}</td></tr>
+            <tr><td>Inlet filter, isolation valves, minor plumbing</td><td>{ownerPreview ? '$180 – $420' : 'Request an estimate'}</td></tr>
+            <tr><td>Fan or blower motor</td><td>{ownerPreview ? '$400 – $800' : 'Request an estimate'}</td></tr>
+            <tr><td>Gas valve assembly</td><td>{ownerPreview ? '$400 – $850' : 'Request an estimate'}</td></tr>
+            <tr><td>Control board</td><td>{ownerPreview ? '$450 – $950' : 'Request an estimate'}</td></tr>
+            <tr><td>Heat exchanger</td><td>{ownerPreview ? '$900 – $1,800' : 'Request an estimate'}</td></tr>
+            <tr><td>Emergency / after-hours callout</td><td>{ownerPreview ? '$150 – $400' : 'Request an estimate'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Ask whether an after-hours callout includes the diagnostic visit. Working isolation valves and access can affect labor, especially in tight closets and attics.
+      </p>
+  </PricingFactors>
 
   <NumCards
     kicker="What is included"
-    heading="What we can put right on the first visit"
-    intro="Flame rods, flow sensors, igniters, fan motors, gas valves and heat exchangers fail for the same reasons in every brand. Most of them are a part we carry on the van."
+    heading="Tankless Water Heater Components We Repair"
+    intro={ownerPreview
+      ? 'Commonly used equipment includes descaling gear, flow sensors, igniters, and flame rods. First-visit completion depends on the fault, model, parts, and scheduling.'
+      : 'First-visit completion depends on the fault, model, parts availability, and technician scheduling.'}
     items={[
-      { title: 'Ignition and flame parts', text: 'A worn igniter, a flame rod coated in deposits, a poor ground, or combustion air starved by a blocked intake screen. The low end of the price list, and a common reason a unit will not light or keeps losing flame.' },
-      { title: 'Flow sensors and inlet filters', text: 'A sticking turbine, grit from the street main, a clogged inlet filter screen or a genuinely dead sensor, so the unit cannot confirm water is moving. We see these a lot after any work on the water main.' },
-      { title: 'Fans, gas valves and control boards', text: 'On a unit under about twelve years old with a healthy exchanger these are all worth replacing — the parts are a fraction of the cost of a new heater.' },
-      { title: 'A proper descale, and valves if you need them', text: 'The exchanger circulated with a descaling solution long enough to genuinely dissolve the deposits rather than just rinse them, then the inlet filter screen and combustion air intake cleaned. If your unit has no isolation valves, we can add them.' },
+      { title: 'Ignition and Flame Sensor Repairs', text: 'A worn igniter, deposits on a flame rod, poor grounding, or restricted combustion air can cause a unit to fail to light or lose flame.' },
+      { title: 'Flow Sensor and Inlet Filter Repairs', text: 'Debris, a clogged inlet screen, a sticking turbine, or a failed sensor can interfere with demand detection. Restricted flow may also cause temperature swings.' },
+      { title: 'Fan Motors, Gas Valves and Control Boards', text: 'We test the relevant components and assess parts availability, warranty coverage, and heat exchanger condition before recommending a repair.' },
+      { title: 'Tankless Water Heater Descaling and Isolation Valves', text: ownerPreview
+        ? 'Our tankless service includes model-appropriate descaling, inlet filter cleaning, and combustion air intake inspection where applicable. We can install compatible isolation valves when needed to simplify future maintenance.'
+        : 'A service visit can include descaling, inlet filter cleaning, and combustion air intake inspection. If service isolation valves are missing, we can assess whether compatible valves can be added.' },
     ]}
     alt_bg={true}
   />
 
   <section class="section">
-    <div class="wrap prose">
-      <h2>What Tankless Error Codes Actually Mean</h2>
-      <p>
-        Every brand numbers its faults differently, so the code itself is not worth
-        memorising. What matters is the family of fault it belongs to. A code tells
-        you which safety check the unit failed — it narrows the search, it does not
-        finish it. Here is what each family really points at.
-      </p>
-      <div class="grid grid--3" style="margin-top:22px">
-        <article class="card">
-          <h3>Ignition failure</h3>
-          <p>The unit called for flame and never got one. Causes run from a partly closed gas valve or an undersized gas supply, to a worn igniter, to a pressure drop when another appliance fires. On propane it is often a supply problem rather than a unit problem.</p>
-        </article>
-        <article class="card">
-          <h3>Flame loss</h3>
-          <p>It lit, then lost the flame signal. Usually a flame rod coated in deposits, a poor ground, condensate sitting where it should not be, or combustion air starved by a blocked intake screen.</p>
-        </article>
-        <article class="card">
-          <h3>Overheat / high limit</h3>
-          <p>The unit measured a temperature it is not allowed to reach. Scale lining the heat exchanger is the usual cause — it insulates the water from the copper, so the metal runs hot while your shower runs cool. Restricted flow does the same thing.</p>
-        </article>
-        <article class="card">
-          <h3>Flow sensor fault</h3>
-          <p>The unit cannot confirm water is moving through it. A sticking turbine, grit from the street main, a clogged inlet filter screen, or a genuinely dead sensor. We see these a lot after any work on the water main.</p>
-        </article>
-        <article class="card">
-          <h3>Venting or exhaust blockage</h3>
-          <p>Air pressure readings are out of range. A blocked exhaust termination, a bird or wasp nest in the intake, a vent joint that has pulled apart, a tiring fan motor, or debris drifted against an outdoor unit. Treat these as real safety codes.</p>
-        </article>
-        <article class="card">
-          <h3>Scale / service reminder</h3>
-          <p>Some units simply count operating hours and ask to be serviced. Others stay quiet until performance has already dropped. Either way the answer is a proper descale, not clearing the code.</p>
-        </article>
-      </div>
-      <p>
-        One thing we will not do is reset a code and leave. A reset makes the display
-        look healthy for a day or two and then the same fault returns, usually at a
-        worse moment. We find the reason the check failed first.
-      </p>
+    <div class="wrap prose prose--wide">
+      <h2>Tankless Water Heater Brands We Repair in Rocklin, CA</h2>
+      <p>{ownerPreview
+        ? `Rocklin Water Heater Pros provides independent tankless water heater repair for supported models from ${brandNames}. We assess manufacturer-specific error codes, component requirements, and equipment condition before recommending repair or replacement.`
+        : 'Share the brand and model number when scheduling. Manufacturer-specific fault information, compatible parts, and the unit’s condition affect which repair options are available.'}</p>
+      <ul>{brands.map((brand) => <li>{ownerPreview ? `${brand} tankless water heater repair` : brand}</li>)}</ul>
+      <p>{ownerPreview
+        ? `We service supported indoor and outdoor tankless water heaters, including condensing and non-condensing models powered by natural gas or propane. Our independent repair services cover ${brandNames} systems, subject to model and parts availability.`
+        : 'Confirm coverage for your model, including whether it is condensing or non-condensing, indoor or outdoor, and uses natural gas or propane.'}</p>
 
-      <h2>Hard Water in Placer County, and Why Descaling Matters</h2>
-      <p>
-        Minerals in the local water can build up as scale inside a tankless heater. How fast depends on how hard your water is, how much work the unit does, and when it was last serviced. Water in this part of Placer County often leaves marks on fixtures and glass. A tankless heat exchanger is the harshest place in the house for that water to end up. It gets pushed through narrow copper
-        passages and heated hard and fast, which is exactly the condition that drops
-        minerals out of solution onto hot metal.
-      </p>
-      <p>
-        A scaled exchanger then produces a set of symptoms that look like separate
-        problems. Flow through the unit drops, so the burner modulates strangely. Heat
-        transfer worsens, so the copper runs hotter than the water and the overheat
-        sensor trips. Gas consumption climbs for the same amount of hot water. The
-        unit gets noisier. And eventually the exchanger itself fails, which is the one
-        repair that normally ends the heater.
-      </p>
-      <p>
-        A descale is a service, not a repair. We close the service valves and pump a descaling solution through the exchanger. We run it long enough to dissolve the scale, not just rinse it. Then we flush it clean and clear the inlet filter screen and the combustion air intake while we are in there. Descaling frequency depends on water hardness, household usage and the manufacturer's recommendations; annual service is a sensible starting point, and some units need it more often. If your unit is more than three or four years old and has never been descaled, that is where we start. A surprising number of heaters booked in as broken need nothing else.
-      </p>
-      <p>
-        If your unit does not have isolation valves fitted, we can add them. It is a
-        small job that makes every future service faster and cheaper, and on a unit
-        you intend to keep it pays for itself.
-      </p>
+      <h2>Tankless Water Heater Descaling and Hard Water in Rocklin</h2>
+      <p>Minerals in water can deposit as scale inside the heat exchanger. The rate depends on water hardness at the property, household use, exchanger design and materials, and maintenance history. Scale can narrow passages, restrict flow, and reduce heat transfer. A unit may struggle under higher demand or reach its high-temperature limit even when another component is still working.</p>
+      <p>A descaling service addresses deposits using a procedure and solution compatible with the model. Service can include cleaning the inlet filter, inspecting the combustion air intake, and testing performance afterward. If your tankless water heater does not have suitable isolation valves, we can assess the installation and add compatible valves where appropriate to simplify future descaling and maintenance.</p>
+      <p>Annual service may be a starting point. Follow the manufacturer’s maintenance and warranty guidance, and adjust for water quality, usage, and equipment condition. See our <a href="/water-heater-maintenance-rocklin">water heater maintenance services</a>.</p>
 
-      <h2>Cold-Water Sandwich: Normal, or a Fault?</h2>
-      <p>
-        You open the hot tap, get a few seconds of hot, then a slug of cold, then hot
-        again. That is the cold-water sandwich. The water already sitting in the pipe
-        reaches you first, the cooled water behind it arrives next, and the burner
-        needs a moment to fire and catch up with the demand.
-      </p>
-      <p>
-        A brief version of this is ordinary tankless behavior and no repair removes
-        it completely — only a recirculation loop or a small buffer tank really
-        softens it. A brief cold interruption can be perfectly normal; pipe distance, plumbing layout, flow rate
-        and recirculation design all affect how long it lasts. If the gaps get longer or happen more often, it is worth a look. The usual causes are a slow igniter, a flow sensor misreading low demand, a scaled exchanger that cannot heat up fast enough, or taps that barely reach the flow the unit needs to fire. All of those are repairable.
-      </p>
+      <h2>Why Does My Tankless Water Heater Go Cold During a Shower?</h2>
+      <p>When someone stops and restarts hot water demand, water already heated in the line can reach the fixture first. Cooler water behind it can arrive before newly heated water catches up. This brief interruption is often called the cold-water sandwich. Pipe length, flow, plumbing layout, and the unit’s start-up response affect how noticeable it is.</p>
+      <p>Cold water that returns during sustained demand or interruptions that become more frequent can point to ignition delays, a flow sensor issue, scale, low activation flow, plumbing crossover, or equipment sizing. A compatible recirculation setup or buffer tank may reduce some temperature swings, depending on their cause.</p>
 
-      <h2>Short-Cycling and Other Odd Behavior</h2>
-      <p>
-        Short-cycling is a unit that fires, shuts down, and fires again within
-        seconds, often with an audible thump from the burner. The usual causes are these. The flow is too low to switch the unit on, which happens with a trickling tap or a very water-efficient shower head. A thermostatic mixing valve is letting cold water into the hot line. Scale is restricting the flow. Or the flow sensor is reading noise instead of real movement. A recirculation pump left on an aggressive timer will also
-        drive a unit into constant short bursts and shorten its life for no benefit.
-      </p>
-      <p>
-        Other signs worth a call: hot water that is strong at one tap and weak at another. A unit that copes on its own but quits the moment the dishwasher starts. A rumble that is getting louder. Or water that runs too hot, then goes cold. One symptom is an emergency, not a repair call. If you smell gas or suspect carbon monoxide, leave the property straight away. Do not touch electrical switches and do not use a flame. Call 911 or your gas utility from a safe location. Call us afterwards, once you are safe.
-      </p>
+      <h2>Tankless Water Heater Short-Cycling and Performance Problems</h2>
+      <p>Short-cycling occurs when the heater starts, stops, and starts again repeatedly. A low-flow tap or showerhead can bring demand near the model’s activation threshold. A thermostatic mixing valve or another crossover can introduce cold water into the hot line. Restricted filters, scale, flow sensor faults, and recirculation settings can also contribute.</p>
+      <p>Note whether the problem happens at one fixture or several, when another appliance runs, or only under light demand. A burner thump, worsening rumble, or inconsistent temperatures can help guide diagnosis.</p>
 
-      <p>
-        If the diagnosis points to replacement instead of repair, water heater replacement in Rocklin needs a plumbing permit. We confirm the permit requirements before any replacement work starts.
-      </p>
+      <h2 id="emergency-tankless-repair">Emergency Tankless Water Heater Repair in Rocklin, CA</h2>
+      <p>Unexpected loss of hot water, repeated shutdowns, active water leaks, and persistent error codes may need prompt attention. Call with the symptoms to check same-day diagnostic availability. Repair timing depends on technician schedules, equipment condition, and parts availability.</p>
+      {ownerPreview && <p>The emergency phone line is available 24/7. Call to confirm when a technician is available.</p>}
+      <p><strong>If you smell gas or suspect carbon monoxide, leave immediately.</strong> Avoid electrical switches and open flames. Call 911 from a safe location. If you suspect a gas leak, also notify your gas utility. Contact us after responders say it is safe.</p>
+      <p><a class="btn btn--navy" href={site.phoneHref}>Call {site.phone}</a></p>
 
-      <h2>Brands We Service in Rocklin</h2>
-      <p>
-        We work on <strong>Rinnai, Navien, Noritz, Takagi, Rheem and Bosch</strong>,
-        the brands we see most often in Rocklin homes — from the early non-condensing heaters
-        still running in Sunset Whitney garages to the condensing units going into Whitney Ranch
-        builds. We are
-        independent. No brand pays us and no brand decides what we recommend. Indoor
-        and outdoor, natural gas and propane. The code tables differ, but flame rods,
-        flow sensors, igniters, fan motors, gas valves and heat exchangers fail for
-        the same reasons in all of them.
-      </p>
-
-      <h2>Descale, Repair or Replace?</h2>
-      <p>
-        Three different answers, and the honest one depends on three things: the age
-        of the unit, whether the heat exchanger is sound, and what the repair costs
-        against a new heater.
-      </p>
-      <div class="grid grid--3" style="margin-top:22px">
-        <article class="card">
-          <h3>Descale</h3>
-          <p>Performance has faded, overheat codes show up under heavy use, gas use has crept upward, but no part has actually failed. The cheapest fix there is, and often the only one needed.</p>
-        </article>
-        <article class="card">
-          <h3>Repair</h3>
-          <p>A specific component has failed on a unit under about twelve years old with a healthy exchanger. Igniters, flame rods, flow sensors, fans, gas valves and boards are all worth replacing at that age.</p>
-        </article>
-        <article class="card">
-          <h3>Replace</h3>
-          <p>Heat exchanger cracked or leaking, unit past fifteen years, parts no longer made, or a repair quote above half the price of new. <a href="/tankless-water-heater-replacement-rocklin">Tankless replacement →</a></p>
-        </article>
+      <h2>Should You Descale, Repair or Replace Your Tankless Water Heater?</h2>
+      <div class="grid grid--3">
+        <article class="card"><h3>Tankless Water Heater Descaling</h3><p>Descaling may help when deposits reduce water flow or heat transfer and testing has found no failed component.</p></article>
+        <article class="card"><h3>Tankless Water Heater Repair</h3><p>Repair can make sense when a specific part has failed and the rest of the unit is sound. Compare part availability, cost, and warranty coverage.</p></article>
+        <article class="card"><h3>Tankless Water Heater Replacement</h3><p>A damaged exchanger, several failing parts, or unavailable components can make <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement</a> more economical.</p></article>
       </div>
 
-      <h2>When a Tankless Repair Is Not Worth It</h2>
-      <p>
-        We would rather sell you a repair — it is the easier job and the smaller
-        disruption. But there are four situations where we will tell you to stop
-        spending money on the unit you have.
-      </p>
-      <p>
-        <strong>A failed heat exchanger.</strong> It is the most expensive part in the heater. On an older unit, the labor to fit one gets close to the price of a new heater with a fresh warranty. If it is leaking internally,
-        that is normally the end of the road.
-      </p>
-      <p>
-        <strong>Several parts failing in sequence.</strong> A board in the spring, a
-        fan in the summer, a gas valve now. That is a unit telling you its service
-        life is over, not a run of bad luck.
-      </p>
-      <p>
-        <strong>Parts no longer stocked.</strong> Discontinued models eventually hit a
-        wall where the only boards available are used and unwarranted. We will not fit
-        those into a gas appliance.
-      </p>
-      <p>
-        <strong>It was never the right unit.</strong> Now and then we find an
-        undersized heater that has spent its entire life flat out, or one fitted to an
-        undersized gas line it never had a chance on. No repair fixes a specification
-        problem — in that case what you want is the
-        <a href="/tankless-water-heater-replacement-rocklin">replacement</a> page, and
-        a unit sized properly this time.
-      </p>
+      <h2>When Should You Replace Instead of Repairing a Tankless Water Heater?</h2>
+      <p>Start with the condition of the unit and the scope of the repair. Comparing a repair around half the installed cost of replacement can help frame the decision. Equipment age, including the 12- and 15-year marks, is one consideration alongside warranty, maintenance history, and likely remaining service life.</p>
+      <ul>
+        <li><strong>Damaged or leaking heat exchanger.</strong> Identify the leak source and compare exchanger cost and labor with an installed replacement. Check whether the exchanger is still under warranty.</li>
+        <li><strong>Repeated component failures.</strong> A history of board, fan, or gas valve problems may change the economics of another repair. Review fault history and installation conditions.</li>
+        <li><strong>Unavailable replacement parts.</strong> Discontinued equipment may have limited access to compatible, warranted parts.</li>
+        <li><strong>Sizing or installation limitations.</strong> Compare peak demand and the existing utilities and venting. If the equipment was undersized, review <a href="/tankless-water-heater-replacement-rocklin">properly sized replacement options</a>.</li>
+      </ul>
+      <p>When tankless water heater replacement is recommended, we confirm the applicable permit and inspection requirements with the <a href="https://www.rocklin.ca.gov/257/Building-Services">City of Rocklin Building Division</a> before work begins.{ownerPreview && ' We handle the applicable permit and inspection arrangements for approved replacement work.'}</p>
     </div>
   </section>
 
+  <NumCards
+    kicker="Our standard"
+    heading="Why Choose Rocklin Water Heater Pros for Tankless Water Heater Repair?"
+    intro="We use the symptoms, fault history, and equipment condition to explain the options before you approve work."
+    items={[
+      { title: ownerPreview ? 'Licensed and Insured Tankless Repair Services' : 'Operational and Safety Checks', text: ownerPreview
+        ? 'Our licensed and insured specialists perform applicable operational and safety checks before completing the work.'
+        : 'The applicable operating and safety checks depend on the model and the approved repair.' },
+      { title: 'Tankless Water Heater Specialists', text: 'We diagnose ignition faults, flow sensor problems, recurring error codes, and mineral buildup in existing tankless systems.' },
+      { title: 'Written Estimates Before Work', text: 'We explain the recommended repair and applicable costs in writing before you approve the service.' },
+      { title: 'Repair-First Recommendations', text: 'We recommend descaling, component repair, or replacement based on the condition of the equipment and your household’s needs.' },
+    ]}
+  />
+
+  <ProcessSteps
+    heading="Our Tankless Water Heater Repair Process"
+    img="/images/water-heater-repair-rocklin-plumber-diagnosing-unit.webp"
+    alt="Technician checking a water heater"
+    steps={[
+      { title: 'Schedule Your Diagnostic Visit', text: 'Tell us the manufacturer, model, symptoms, and any displayed error code. We explain the applicable diagnostic fee and confirm appointment availability and an arrival window.' },
+      { title: 'Review Error Codes and Fault History', text: 'We review model-specific fault information and stored history where supported, including when and how often the condition appears.' },
+      { title: 'Diagnose the Underlying Problem', text: 'We assess water flow, ignition, flame sensing, gas supply, fan operation, and venting as applicable to the model and symptoms.' },
+      { title: 'Provide a Written Repair Estimate', text: ownerPreview
+        ? 'We explain the options and provide a written estimate before work begins. The diagnostic fee is credited toward approved repairs.'
+        : 'We explain what we found and provide a written estimate for the recommended descaling, repair, or replacement before work begins.' },
+      { title: 'Complete the Approved Repair and Testing', text: 'We perform the approved work and verify operation under appropriate hot water demand. Combustion, venting, temperature, and safety checks depend on the equipment and repair scope.' },
+      { title: 'Customer Walkthrough and Maintenance Recommendations', text: 'We explain the completed repair, show the failed component where practical, discuss equipment condition, and recommend a maintenance schedule based on the model, usage, and water conditions.' },
+    ]}
+  />
+
   <BeforeAfter
     serviceLabel="Tankless water heater repair"
-    heading="Typical jobs, before and after."
+    kicker="Illustrative examples"
+    heading="Common Tankless Water Heater Repair Scenarios"
+    outcomeLabel="Diagnostic approach"
     items={[
       {
-        title: 'An overheat code under heavy use',
-        before: 'A unit tripping its high limit during long showers, with gas consumption crept upward and the heater getting noisier — performance faded, but no part actually failed.',
-        after: 'Isolated at its service valves and descaled properly, the inlet filter screen and combustion air intake cleaned, then run through real demand with the temperature rise checked and the fault log cleared.',
+        title: 'Tankless Water Heater Overheating During Heavy Use',
+        before: 'Long showers trigger a high-limit code and hot water performance has declined.',
+        after: 'Check flow, the inlet filter, and operating temperature. If scale is restricting heat transfer, descaling and testing under appropriate demand may restore performance.',
         img: '/images/tankless-water-heater-repair-rocklin-control-panel.webp',
-        alt: 'Tankless water heater control panel being checked during a repair visit in Rocklin, California',
+        alt: 'Tankless water heater control panel',
       },
       {
-        title: 'Ignition failure, no hot water',
-        before: 'The unit calling for flame and never getting one — anything from a partly closed gas valve or an undersized supply, to a worn igniter, to a pressure drop when another appliance fires.',
-        after: 'Gas pressure measured static and under load, the flame signal and ground checked, the failed part replaced rather than guessed at, and clean combustion and venting confirmed before we left.',
+        title: 'Ignition Failure and No Hot Water',
+        before: 'The appliance calls for heat but fails to ignite.',
+        after: 'Check the gas supply under load, ignition components, flame sensing, and venting as appropriate to the model. Testing helps distinguish a supply issue from a failed part.',
         img: '/images/tankless-water-heater-rocklin-wall-mounted-unit.webp',
-        alt: 'Wall-mounted tankless style water heater in a Rocklin, California home',
+        alt: 'Wall-mounted tankless water heating system',
       },
       {
-        title: 'Hot water going cold mid-shower',
-        before: 'Cold interruptions repeating through a shower rather than the brief slug at the start. The brief version is ordinary tankless behavior; a longer gap, or one that keeps repeating is worth investigating.',
-        after: 'Flow readings, igniter timing and scale all checked — the usual causes are a slow igniter, a flow sensor misreading low demand or a scaled exchanger — with the normal tankless behavior explained rather than sold against.',
+        title: 'Hot Water Going Cold During a Shower',
+        before: 'Cold interruptions recur through a shower after hot water has already started flowing.',
+        after: 'Review fixture flow, flow sensor readings, ignition, and scale. Compare the pattern with a short start-up delay and check for crossover or sizing limitations where relevant.',
         img: '/images/water-heater-repair-rocklin-plumber-diagnosing-unit.webp',
-        alt: 'Technician diagnosing a water heater fault in a Rocklin, California home',
+        alt: 'Technician inspecting a water heater',
       },
     ]}
   />
 
-  <ProblemsBand
-    heading="Common Tankless Water Heater Problems We Repair"
-    intro="Every brand numbers its faults differently, so what matters is the family of fault it belongs to. These are the three we are called out to most."
-    ctaLabel="Ask a technician →"
+  <TrustProof
+    heading="Our Tankless Water Heater Repair Standards"
+    kicker="Repair standards"
     items={[
-      { title: 'An error code on the display', text: 'Ignition and flame codes point at gas supply, the igniter or a dirty flame rod. Venting codes mean the exhaust or air intake is blocked. We read the code, then test the part it is pointing at — one thing we will not do is reset it and leave.' },
-      { title: 'Performance that has quietly faded', text: 'Flow through the unit drops, heat transfer worsens, gas consumption climbs for the same amount of hot water and the heater gets noisier. Scale lining the heat exchanger is the usual cause, and a proper descale is the answer rather than clearing the code.' },
-      { title: 'Short-cycling and odd behavior', text: 'A unit that fires, shuts down and fires again within seconds, often with a thump from the burner — demand below the minimum activation flow, a mixing valve bleeding cold into the hot line, scale restricting flow, or a flow sensor reporting noise rather than real movement.' },
+      ownerPreview ? 'Our contractors are licensed by the California Contractors State License Board' : 'California contractor license status can be checked through the CSLB',
+      ownerPreview ? 'We carry general liability and workers’ compensation insurance' : 'Insurance documentation can be checked before work',
+      'Water heater specialization, including tankless diagnostics and descaling',
+      'Written repair estimate before you approve work',
+      ownerPreview ? 'We coordinate applicable permits and inspections when the work requires them' : 'We confirm applicable permit and inspection requirements before replacement work',
+      'Local Rocklin service across ZIP codes 95677 and 95765',
     ]}
   />
 
-  <PricingFactors
-    heading="What Affects Tankless Water Heater Repair Cost?"
-    range="$180 – $950 for most repairs, plus an $80 – $160 diagnostic; a heat exchanger runs $900 – $1,800"
-    factors={[
-      { title: 'What the diagnostic finds', text: 'A flame rod clean, igniter or flow sensor sits at the low end. A fan motor, gas valve or control board sits in the middle. A straight descale and service is typically $200 to $450.' },
-      { title: 'The part, the brand and the model', text: 'Parts cost differs between brands and models, and discontinued units eventually reach a point where the only boards available are used and unwarranted — we will not fit those into a gas appliance.' },
-      { title: 'Access and isolation valves', text: 'A unit with working isolation valves and reasonable access is the straightforward case. Heaters buried in a tight closet or mounted high in an attic sit at the upper end.' },
-    ]}
-  >
-      <h2>What Tankless Water Heater Repair Costs in Rocklin, CA</h2>
-      <div class="table-wrap">
-        <table>
-          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
-            These are our estimated service price ranges, not guaranteed market averages. Final pricing depends on the heater model, parts, labor, accessibility and what the diagnostic finds. Your written estimate is confirmed on site and specifies what is included before any work starts.
-          </caption>
-          <thead><tr><th scope="col">Tankless job</th><th scope="col">Typical range</th></tr></thead>
-          <tbody>
-            <tr><td>Diagnostic and error code reading (credited against repair)</td><td>$80 – $160</td></tr>
-            <tr><td>Descale &amp; full service</td><td>$200 – $450</td></tr>
-            <tr><td>Flame rod or igniter</td><td>$220 – $500</td></tr>
-            <tr><td>Flow sensor</td><td>$250 – $550</td></tr>
-            <tr><td>Inlet filter, isolation valves, minor plumbing</td><td>$180 – $420</td></tr>
-            <tr><td>Fan or blower motor</td><td>$400 – $800</td></tr>
-            <tr><td>Gas valve assembly</td><td>$400 – $850</td></tr>
-            <tr><td>Control board</td><td>$450 – $950</td></tr>
-            <tr><td>Heat exchanger</td><td>$900 – $1,800</td></tr>
-            <tr><td>Emergency / after-hours callout</td><td>$150 – $400</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">
-        Ranges reflect Rocklin and Placer County labor rates for 2026 and assume a
-        unit with working isolation valves and reasonable access. Heaters buried in a
-        tight closet or mounted high in an attic sit at the upper end.
-      </p>
-  </PricingFactors>
+  <Coverage
+    heading="Tankless Water Heater Repair in Rocklin and Nearby Communities"
+    intro="Rocklin Water Heater Pros provides tankless water heater repair throughout Rocklin, California, including ZIP codes 95677 and 95765. We serve homeowners, landlords, and property managers in Whitney Ranch, Stanford Ranch, Sunset Whitney, Springfield at Whitney Oaks, Clover Valley, and the Sierra College and Rocklin Commons areas."
+    nearbyNote={ownerPreview ? 'Tankless water heater repair appointments are also available in Roseville, Loomis, Lincoln, Granite Bay, Citrus Heights, and Auburn. Contact us to confirm availability at your address.' : undefined}
+  />
+  {ownerPreview && <ReviewSlider kicker="Sample reviews for owner review" />}
 
-  <TrustProof />
-  <ReviewSlider />
-  <Faq items={faqs} heading="Tankless Repair Questions We Get Asked Most" />
+  <Faq items={faqs} heading="Frequently Asked Questions About Tankless Water Heater Repair in Rocklin, CA" />
   <RelatedReading slugs={['water-heater-making-noise', 'signs-your-water-heater-is-failing']} />
-
-  <RelatedServices exclude="/tankless-water-heater-repair-rocklin" />
-  <Coverage service="Tankless water heater repair" />
-  <CtaBand
-    heading="Error Code on Your Tankless Unit? Let us read it properly."
-    text="Call to check same-day diagnostic availability in Rocklin, or send a message and we will come back to you with a time. Repair timing depends on the fault, parts availability and technician scheduling."
+  <RelatedServices
+    exclude="/tankless-water-heater-repair-rocklin"
+    linkLabels={{
+      '/': 'Explore water heater repair services',
+      '/water-heater-replacement-rocklin': 'Explore water heater replacement services',
+      '/water-heater-installation-rocklin': 'Explore water heater installation services',
+      '/tankless-water-heater-installation-rocklin': 'Explore tankless water heater installation',
+    }}
+    descriptions={{
+      '/water-heater-replacement-rocklin': 'Compare equipment and sizing for replacement of an aging or failed storage tank.',
+      '/water-heater-installation-rocklin': 'Plan water heating equipment for a new location, conversion, or relocation.',
+    }}
   />
-  <ContactSection />
+
+  <CtaBand
+    heading="Schedule Your Tankless Water Heater Repair in Rocklin, CA"
+    text="Experiencing tankless error codes, no hot water, ignition failures, or inconsistent temperatures? Contact Rocklin Water Heater Pros to discuss your equipment symptoms, diagnostic options, and appointment availability. Request a written estimate for your tankless water heater repair in Rocklin, CA."
+    secondaryLabel="Schedule Tankless Repair"
+  />
+  <ContactSection
+    heading="Request Your Tankless Water Heater Repair"
+    intro="Tell us your tankless water heater brand, model, displayed error code, and the symptoms you are experiencing. We will contact you to discuss diagnostic options and appointment availability."
+    steps={[
+      'Discuss your tankless water heater symptoms and error codes.',
+      'Confirm diagnostic fees, appointment availability, and an arrival window.',
+      'Receive a written repair estimate before approving work.',
+    ]}
+    messageLabel="Tell us about your tankless water heater problem"
+    messagePlaceholder="Example: Navien tankless water heater in the garage, showing an error code and losing hot water during showers."
+    submitLabel="Request My Tankless Repair"
+    showUnverifiedContactDetails={ownerPreview}
+  />
 </Base>
+
+<style is:global>
+  .hero.tankless-repair-hero .wrap {
+    padding-block: clamp(32px, 5vw, 52px);
+  }
+
+  .tankless-repair-hero .wrap > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tankless-repair-hero h1 {
+    margin: 0 0 12px;
+  }
+
+  .tankless-repair-hero .eyebrow {
+    margin: 0 0 8px;
+  }
+
+  .hero.tankless-repair-hero .lede {
+    max-width: 62ch;
+    margin: 0 auto;
+  }
+
+  .hero.tankless-repair-hero .lede + .lede {
+    margin-top: 8px;
+  }
+
+  .hero.tankless-repair-hero .cta {
+    margin-top: 18px;
+    gap: 10px 14px;
+  }
+
+  .tankless-repair-hero .hero__fee {
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px auto 0;
+    text-align: center;
+  }
+
+  .hero.tankless-repair-hero .trust {
+    max-width: 35rem;
+    margin: 16px auto 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    text-align: left;
+  }
+
+  @media (max-width: 480px) {
+    .hero.tankless-repair-hero .cta {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 18rem;
+      margin-inline: auto;
+    }
+
+    .hero.tankless-repair-hero .trust {
+      width: fit-content;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
-export interface Props { heading?: string; img: string; alt: string; items: string[] }
-const { heading = 'What People Usually Want to Know', img, alt, items } = Astro.props;
+export interface Props { heading?: string; img: string; alt: string }
+const { heading = 'What People Usually Want to Know', img, alt } = Astro.props;
 ---
 <section class="section section--alt">
   <div class="wrap">

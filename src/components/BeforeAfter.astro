@@ -1,10 +1,10 @@
 ---
 import SecHead from './SecHead.astro';
 export interface Props {
-  kicker?: string; heading?: string; serviceLabel: string;
+  kicker?: string; heading?: string; serviceLabel: string; outcomeLabel?: string;
   items: { title: string; before: string; after: string; img: string; alt: string; href?: string }[];
 }
-const { kicker = 'Real results', heading = 'Before and after.', serviceLabel, items } = Astro.props;
+const { kicker = 'Real results', heading = 'Before and after.', serviceLabel, items, outcomeLabel = 'After:' } = Astro.props;
 ---
 <section class="section" id="service-details">
   <div class="wrap">
@@ -18,7 +18,7 @@ const { kicker = 'Real results', heading = 'Before and after.', serviceLabel, it
           <p class="kicker">{serviceLabel}</p>
           <h3>{it.title}</h3>
           <p>{it.before}</p>
-          <p><strong>After:</strong> {it.after}</p>
+          <p><strong>{outcomeLabel}</strong> {it.after}</p>
           <a class="ba-link" href={it.href || '/contact-us'}>Book this service →</a>
         </div>
       </div>

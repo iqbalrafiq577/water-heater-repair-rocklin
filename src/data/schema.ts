@@ -27,6 +27,7 @@ export const serviceSchema = (opts: {
   description: string;
   path: string;
   serviceType: string;
+  includeNearbyCities?: boolean;
   offers?: { name: string; low?: string; high?: string }[];
 }) => ({
   '@type': 'Service',
@@ -38,7 +39,7 @@ export const serviceSchema = (opts: {
   provider: { '@id': `${site.url}/#business` },
   areaServed: [
     { '@type': 'City', name: 'Rocklin', address: { '@type': 'PostalAddress', addressRegion: 'CA', addressCountry: 'US' } },
-    ...site.nearbyCities.map((c) => ({ '@type': 'City', name: c.name })),
+    ...(opts.includeNearbyCities === false ? [] : site.nearbyCities.map((c) => ({ '@type': 'City', name: c.name }))),
   ],
   ...(opts.offers?.length
     ? {

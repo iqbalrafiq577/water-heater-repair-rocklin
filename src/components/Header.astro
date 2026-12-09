@@ -2,16 +2,25 @@
 import { site } from '../data/site';
 import { services } from '../data/nav';
 import Icon from './Icon.astro';
+import type { HomepageClaims } from '../data/homepage-recovery';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const inServices = services.some((s) => s.href === path && s.href !== '/');
+interface Props { showBusinessClaims?: boolean; homepageClaims?: HomepageClaims }
+const { showBusinessClaims = true, homepageClaims } = Astro.props;
+const showEmergencyHours = homepageClaims?.emergencyHours ?? showBusinessClaims;
+const showInsurance = homepageClaims?.licensedAndInsured ?? showBusinessClaims;
 ---
 <div class="topbar">
   <div class="wrap">
     <span>📞 <a href={site.phoneHref}>{site.phone}</a></span>
     <span class="sep">|</span>
-    <span>Open 24/7 — emergency water heater service</span>
-    <span class="sep">|</span>
-    <span>Licensed &amp; insured</span>
+    {showEmergencyHours ? (
+      <>
+        <span>Open 24/7 — emergency water heater service</span>
+        {showInsurance && <span class="sep">|</span>}
+      </>
+    ) : !showInsurance && <span>Water heater service in Rocklin, CA</span>}
+    {showInsurance && <span>Licensed &amp; insured</span>}
   </div>
 </div>
 

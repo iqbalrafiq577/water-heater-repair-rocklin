@@ -1,17 +1,21 @@
 ---
 import { site } from '../data/site';
 import { services, company } from '../data/nav';
+import type { HomepageClaims } from '../data/homepage-recovery';
 const year = 2026;
+interface Props { showBusinessClaims?: boolean; homepageClaims?: HomepageClaims }
+const { showBusinessClaims = true, homepageClaims } = Astro.props;
+const showHeatPumps = homepageClaims
+  ? homepageClaims.heatPumpRepair && homepageClaims.heatPumpInstallation
+  : showBusinessClaims;
 ---
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
       <div>
         <h3>{site.name}</h3>
-        <p>{site.name} provides residential water heater services in Rocklin, California, including repair, replacement and installation for tank, tankless and heat pump systems.</p>
-        <p>
-          Licensed &amp; insured
-        </p>
+        <p>{site.name} provides residential water heater services in Rocklin, California, including repair, replacement and installation for {showHeatPumps ? 'tank, tankless and heat pump systems' : 'tank and tankless systems'}.</p>
+        {(homepageClaims?.licensedAndInsured ?? showBusinessClaims) && <p>Licensed &amp; insured</p>}
       </div>
       <div>
         <h3>Services</h3>
@@ -29,12 +33,12 @@ const year = 2026;
         <h3>Contact</h3>
         <ul>
           <li><a href={site.phoneHref}>{site.phone}</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</li>
-          <li>{site.hours}</li>
+          {(homepageClaims?.email ?? showBusinessClaims) && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
+          {(homepageClaims?.address ?? showBusinessClaims) && <li>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</li>}
+          {(homepageClaims?.emergencyHours ?? showBusinessClaims) && <li>{site.hours}</li>}
         </ul>
         <h3 style="margin-top:18px">Areas Covered</h3>
-        <p style="margin:0">Rocklin ({site.zips.join(', ')}), {site.nearbyCities.map((c) => c.name).join(', ')}.</p>
+        <p style="margin:0">Rocklin ({site.zips.join(', ')}){(homepageClaims?.nearbyCities ?? showBusinessClaims) && `, ${site.nearbyCities.map((c) => c.name).join(', ')}`}.</p>
       </div>
     </div>
     <div class="legal">

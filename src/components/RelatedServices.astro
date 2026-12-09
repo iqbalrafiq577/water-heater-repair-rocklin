@@ -1,7 +1,7 @@
 ---
 import { services } from '../data/nav';
-export interface Props { exclude?: string; kicker?: string; heading?: string; limit?: number }
-const { exclude = '', kicker = 'More services', heading = 'Related Services', limit = 4 } = Astro.props;
+export interface Props { exclude?: string; kicker?: string; heading?: string; limit?: number; linkLabels?: Record<string, string>; descriptions?: Record<string, string> }
+const { exclude = '', kicker = 'More services', heading = 'Related Services', limit = 4, linkLabels = {}, descriptions = {} } = Astro.props;
 const list = services.filter((s) => s.href !== exclude).slice(0, limit);
 ---
 <section class="section">
@@ -13,8 +13,8 @@ const list = services.filter((s) => s.href !== exclude).slice(0, limit);
         <li style="border-bottom-color:var(--line)">
           <span class="n">{String(i + 1).padStart(2, '0')}</span>
           <div>
-            <h3 style="color:var(--navy)"><a href={s.href} style="text-decoration:none;color:inherit">{s.label}</a></h3>
-            <p style="color:var(--muted)">{s.short}</p>
+            <h3 style="color:var(--navy)"><a href={s.href} style="text-decoration:none;color:inherit">{linkLabels[s.href] ?? s.label}</a></h3>
+            <p style="color:var(--muted)">{descriptions[s.href] ?? s.short}</p>
           </div>
           <a class="arr" href={s.href} aria-label={s.label}>↗</a>
         </li>

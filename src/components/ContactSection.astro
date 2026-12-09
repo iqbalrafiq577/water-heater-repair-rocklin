@@ -1,18 +1,25 @@
 ---
 import { site } from '../data/site';
 import { services } from '../data/nav';
-export interface Props { kicker?: string; heading?: string; intro?: string }
+export interface Props {
+  kicker?: string; heading?: string; intro?: string; steps?: string[];
+  messageLabel?: string; messagePlaceholder?: string; submitLabel?: string;
+  showUnverifiedContactDetails?: boolean;
+}
 const {
   kicker = 'Request an appointment',
   heading = 'Get in Touch with Us',
   intro = 'Tell us what the water heater is doing and where it lives. We come back with an arrival window and a price range before anyone drives out.',
+  steps = [
+    'We call back to confirm the symptom and the access',
+    'You get a real arrival window, not a nine-hour span',
+    'Written price on site, before any work starts',
+  ],
+  messageLabel = 'What is it doing?',
+  messagePlaceholder = 'No hot water since last night, 50 gallon gas unit in the garage…',
+  submitLabel = 'Request my appointment →',
+  showUnverifiedContactDetails = true,
 } = Astro.props;
-
-const steps = [
-  'We call back to confirm the symptom and the access',
-  'You get a real arrival window, not a nine-hour span',
-  'Written price on site, before any work starts',
-];
 ---
 <section class="section section--alt" id="contact">
   <div class="wrap">
@@ -25,9 +32,9 @@ const steps = [
         <ul class="ticks ticks--dark">{steps.map((s) => <li>{s}</li>)}</ul>
 
         <div class="contactsec__lines">
-          <a href={site.phoneHref}><strong>Call anytime</strong><span>{site.phone}</span></a>
-          <a href={`mailto:${site.email}`}><strong>Email the office</strong><span>{site.email}</span></a>
-          <div><strong>Office hours</strong><span>{site.hours}</span></div>
+          <a href={site.phoneHref}><strong>{showUnverifiedContactDetails ? 'Call anytime' : 'Call us'}</strong><span>{site.phone}</span></a>
+          {showUnverifiedContactDetails && <a href={`mailto:${site.email}`}><strong>Email the office</strong><span>{site.email}</span></a>}
+          {showUnverifiedContactDetails && <div><strong>Office hours</strong><span>{site.hours}</span></div>}
         </div>
       </div>
 
@@ -60,10 +67,10 @@ const steps = [
             </div>
           </div>
           <div class="field">
-            <label for="cf-msg">What is it doing? <span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0">(optional)</span></label>
-            <textarea id="cf-msg" name="message" rows="2" placeholder="No hot water since last night, 50 gallon gas unit in the garage…"></textarea>
+            <label for="cf-msg">{messageLabel} <span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0">(optional)</span></label>
+            <textarea id="cf-msg" name="message" rows="2" placeholder={messagePlaceholder}></textarea>
           </div>
-          <button class="btn" type="submit">Request my appointment →</button>
+          <button class="btn" type="submit">{submitLabel}</button>
           <p class="fineprint">No spam, no obligation. Used only to respond to this request — see our <a href="/privacy-policy">privacy policy</a>.</p>
         </form>
       </div>

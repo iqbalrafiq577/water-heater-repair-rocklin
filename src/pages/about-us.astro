@@ -9,7 +9,6 @@ import TrustStrip from '../components/TrustStrip.astro';
 import SvcAbout from '../components/SvcAbout.astro';
 import TrustProof from '../components/TrustProof.astro';
 import NumCards from '../components/NumCards.astro';
-import ReviewSlider from '../components/ReviewSlider.astro';
 import Coverage from '../components/Coverage.astro';
 import { site } from '../data/site';
 import { breadcrumbSchema } from '../data/schema';
@@ -93,7 +92,7 @@ const schema = [breadcrumbSchema(crumbs)];
     alt_bg={true}
   />
 
-  <ReviewSlider heading="What Rocklin Homeowners Say" />
+  <Reviews heading="What Rocklin Homeowners Say" />
 
   <Coverage service="Our water heater service" />
 

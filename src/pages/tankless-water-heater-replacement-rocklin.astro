@@ -1,14 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Figure from '../components/Figure.astro';
-import Split from '../components/Split.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import ReviewSlider from '../components/ReviewSlider.astro';
 import CtaBand from '../components/CtaBand.astro';
-import AreasServed from '../components/AreasServed.astro';
-import ServiceLinks from '../components/ServiceLinks.astro';
 import SvcAbout from '../components/SvcAbout.astro';
 import NumCards from '../components/NumCards.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
@@ -28,28 +24,55 @@ const crumbs = [
   { name: 'Tankless Water Heater Replacement', href: '/tankless-water-heater-replacement-rocklin' },
 ];
 
+const ownerPreview = import.meta.env.DEV
+  && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname)
+  && process.env.ROCKLIN_HOMEPAGE_RECOVERY_PREVIEW === '1';
+
 const faqs = [
   { q: 'How long do tankless water heaters last?',
-    a: 'Fifteen to twenty years is normal, and the heat exchanger is what sets the limit. A unit descaled every year on Rocklin water can realistically reach twenty. A unit that has never been serviced can develop scale-related problems earlier, particularly where the water is harder. Age alone is not the trigger for replacement — the condition of the exchanger and the cost of the next repair are.' },
-  { q: 'When should a tankless unit be replaced rather than repaired?',
-    a: 'Replace it in four cases. The heat exchanger has cracked or is leaking inside. The unit is past about fifteen years and parts are failing one after another. The model is discontinued and boards are no longer made. Or the repair quote passes roughly half the cost of a new installed unit. Below those thresholds, a repair on a sound exchanger is almost always the better value, and we will tell you so.' },
-  { q: 'Is replacing a tankless cheaper than the first install?',
-    a: 'Yes, usually by a wide margin. The expensive parts of going tankless the first time are the gas line upsizing, the new venting, the condensate drain and the electrical supply. On a replacement all of that already exists, so you are mostly paying for the unit, the labor to swap it, and the permit. Expect a replacement to be meaningfully less than the same house would have paid for its original conversion.' },
+    a: 'Many tankless water heaters can last around 15–20 years. Actual service life depends on the model, the installation, water conditions, usage, and maintenance. Age alone does not determine whether replacement is needed.' },
+  { q: 'When should a tankless water heater be replaced rather than repaired?',
+    a: 'Compare heat exchanger condition, repeated failures, parts availability, warranty coverage, and repair cost against the installed cost and expected service life of a replacement. A single serviceable part may still be worth repairing.' },
+  { q: 'Is replacing a tankless water heater cheaper than the first installation?',
+    a: 'It often costs less when the existing gas supply, venting, drainage, electrical supply, and mounting support are compatible. Required upgrades or a new location can change that comparison.' },
   { q: 'Can you reuse my existing venting and gas line?',
-    a: 'Most of the time, yes — that is what makes a replacement the easy job. We verify rather than assume. The gas line has to be the right size for the new unit and hold pressure under full load. The vent has to be the right material, diameter and layout for that heater. Like-for-like swaps almost always reuse both. Moving from a non-condensing to a condensing unit usually means new vent material and a condensate drain, because the two types vent differently.' },
-  { q: 'How much does tankless replacement cost?',
-    a: 'A like-for-like tankless replacement in Rocklin typically runs $2,400 to $4,800 all in, including the unit, labor, permit, isolation valves and removal of the old heater. Upgrading from non-condensing to condensing adds venting and condensate work and lands roughly $3,400 to $6,200. Your written price is confirmed on site before anything is disconnected.' },
-  { q: 'Do you take the old unit away?',
-    a: 'Yes. Removal, haul-away and recycling of the old heater are included in the quoted price, and we take the old vent sections and brackets with us if they are being replaced. You are not left with a gas appliance in the driveway and a trip to the transfer station.' },
+    a: 'We verify vent material, size, condition, and termination against the replacement model’s requirements. We also assess the existing gas supply and available pressure for the connected load before approving reuse.' },
+  { q: 'How much does tankless water heater replacement cost in Rocklin, CA?',
+    a: ownerPreview
+      ? 'Replacement ranges from $2,400 to $6,200. Like-for-like non-condensing replacements range from $2,400 to $4,200, condensing replacements from $3,000 to $4,800, and condensing upgrades from $3,400 to $6,200. Site-specific upgrades affect the final estimate.'
+      : 'Replacing an existing unit depends on equipment type, required flow, gas supply and vent compatibility, access, and any additional work. The written estimate lists the equipment and installation scope.' },
+  { q: 'Do you take the old tankless water heater away?',
+    a: ownerPreview
+      ? 'Removal, haul-away, and recycling of the old tankless unit are included. Obsolete vent sections and brackets are removed where included in the agreed scope.'
+      : 'We plan for removal of the existing unit and address obsolete connections in the approved scope. The written estimate specifies haul-away and recycling arrangements.' },
+  { q: 'How long does tankless water heater replacement take?',
+    a: ownerPreview
+      ? 'A straightforward like-for-like swap may take half a day to one day on site. Equipment availability, utility changes, access, or inspection requirements can extend the schedule.'
+      : 'Timing depends on equipment availability, access, inspection requirements, and whether gas, venting, electrical, or drainage work is needed.' },
+  { q: 'Can I upgrade from a non-condensing to a condensing tankless water heater?',
+    a: 'A condensing upgrade may be possible and can improve thermal efficiency. We check the model’s venting and condensate requirements, gas capacity, and total installed cost before recommending an option.' },
+  { q: 'Can I replace my tankless water heater with a higher GPM model?',
+    a: 'A higher-flow model may be appropriate if simultaneous fixture demand exceeds the existing unit’s capacity at the required temperature rise. We check gas capacity, venting, and other equipment requirements before recommending a larger unit.' },
+  { q: 'Do I need a permit to replace a tankless water heater in Rocklin?',
+    a: ownerPreview
+      ? 'Rocklin requires a plumbing permit for residential water heater replacement. We coordinate the applicable permit and inspection for the approved work.'
+      : 'Rocklin requires a plumbing permit for residential water heater replacement. Additional requirements depend on the model and any changes to gas, venting, electrical, or drainage systems.' },
+  { q: 'Can you provide same-day tankless water heater replacement in Rocklin?',
+    a: 'Call to check availability. A compatible unit, technician schedule, site conditions, and permit requirements all affect whether a same-day replacement is possible.' },
+  { q: 'What warranty comes with a replacement tankless water heater?',
+    a: ownerPreview
+      ? 'Heat exchanger and parts coverage vary by model. We handle applicable manufacturer registration. Our separate labor warranty is documented on your invoice.'
+      : 'Manufacturer heat exchanger and parts coverage vary by model and installation conditions. Review the registration requirements, ownership terms, and any separate labor coverage in the written estimate.' },
 ];
 
 const schema = [
   serviceSchema({
     name: 'Tankless Water Heater Replacement in Rocklin, CA',
-    description: 'Tankless water heater replacement in Rocklin, California. Failed, leaking or aged-out tankless units swapped like-for-like or upgraded to condensing, reusing existing gas line, venting and mounting where code allows. Permit, removal and disposal included.',
+    description: 'Replacement of existing tankless water heaters in Rocklin, California, including equipment sizing and compatibility checks for like-for-like swaps and condensing upgrades.',
     path: '/tankless-water-heater-replacement-rocklin',
     serviceType: 'Tankless water heater replacement',
-    offers: [
+    includeNearbyCities: ownerPreview,
+    offers: ownerPreview ? [
       { name: 'Replacement assessment and written quote', low: '0', high: '0' },
       { name: 'Like-for-like tankless replacement, non-condensing', low: '2400', high: '4200' },
       { name: 'Like-for-like tankless replacement, condensing', low: '3000', high: '4800' },
@@ -57,104 +80,266 @@ const schema = [
       { name: 'New venting where existing cannot be reused', low: '400', high: '1200' },
       { name: 'Isolation and service valve kit', low: '180', high: '420' },
       { name: 'Old unit removal, haul-away and recycling', low: '0', high: '0' },
-    ],
+    ] : undefined,
   }),
   breadcrumbSchema(crumbs),
   faqSchema(faqs),
 ];
 ---
 <Base
-  title="Tankless Water Heater Replacement Rocklin, CA | Same Day"
-  description={`Tankless water heater replacement in Rocklin, CA. Failed unit swapped like-for-like, reusing venting and gas line where code allows. ${site.phone}.`}
+  title="Tankless Water Heater Replacement in Rocklin, CA"
+  description="Need tankless water heater replacement in Rocklin, CA? Get equipment sizing, venting checks, old unit removal, and a written replacement estimate."
   path="/tankless-water-heater-replacement-rocklin"
   schema={schema}
+  noindex={ownerPreview}
 >
   <Hero
-    eyebrow="Rocklin, CA · 95677 & 95765 · Open 24/7"
+    class="tankless-replacement-hero"
+    eyebrow={ownerPreview ? 'Rocklin, CA · 95677 & 95765 · Open 24/7' : 'Rocklin, CA · 95677 & 95765'}
     h1="Tankless Water Heater Replacement in Rocklin, CA"
-    lede="Already have tankless and the unit is finished? This is the easy one. The gas line, venting and mounting are usually already there. That can make a like-for-like replacement a same-day swap, at a fraction of the cost of the original conversion. Permit, removal and disposal are included."
-    points={['Same-day swap often possible', 'Existing gas and venting reused', 'Permit and disposal included', 'Written price before we start']}
+    lede="Rocklin Water Heater Pros provides professional tankless water heater replacement in Rocklin, CA, for aging, leaking, and failed tankless systems. We help homeowners choose a compatible replacement based on household demand and existing utility connections."
+    ledeFollowup="From equipment sizing and venting checks to permits and old unit removal, get a written replacement estimate before work begins. Call to check same-day availability."
+    points={ownerPreview
+      ? ['Same-day replacement when available', 'Existing gas and venting reused where compatible', 'Permit and disposal included', 'Written price before work begins']
+      : ['Call to check same-day availability', 'Existing gas and venting checked for compatibility', 'Permit and disposal scope reviewed', 'Written price before work begins']}
     bg="/images/water-heater-installation-rocklin-utility-room.webp"
-    bgAlt="Water heater and laundry appliances in a Rocklin, California utility room"
+    bgAlt="Water heater beside laundry appliances in a utility room"
+    secondaryLabel="Get a Tankless Replacement Estimate"
+    feeLine={ownerPreview ? 'Free tankless replacement quotes · Written estimate before work' : 'Request a written tankless replacement estimate.'}
     form={false}
     center
-    feeLine="Free tankless replacement quotes · Written estimate before work"
   />
 
   <Breadcrumbs items={crumbs} />
 
   <SvcAbout
-    heading="What Tankless Water Heater Replacement Includes"
+    heading="Professional Tankless Water Heater Replacement Services in Rocklin, CA"
     img="/images/water-heater-replacement-rocklin-wall-mounted-tank.webp"
-    alt="Replacement wall-mounted water heater fitted in the same position as the old unit in Rocklin, CA"
+    alt="Wall-mounted water heater and its piping connections"
     ticks={[
-      'Like-for-like swap on the existing bracket wherever the setup allows it',
-      'Existing gas line and venting verified before reuse, never simply assumed',
-      'Fresh isolation and service valves fitted as standard',
-      'Permit pulled, old unit removed, hauled away and recycled',
+      'Like-for-like replacement using existing mounting support where compatible',
+      'Existing gas supply and venting verified before reuse',
+      'Isolation and service valve requirements identified in the estimate',
+      ownerPreview ? 'Applicable permits, removal, haul-away, and recycling included' : 'Permit, removal, and disposal scope outlined before work',
     ]}
     ctaLabel="Get a written price →"
     ctaHref="/contact-us"
   >
-    <p>
-      If there is a tankless unit on your wall and it has failed, is leaking, or has simply
-      reached the end of a long life, this is the page you want. Everything below is about
-      <strong>tankless water heater replacement Rocklin</strong> homeowners actually deal with.
-      Swapping a dead or aging unit for a new one on the same wall, reusing what is already in
-      place.
-    </p>
-    <p class="note">A like-for-like swap reuses the existing bracket, gas line and venting wherever code allows.</p>
-    <p class="note">
-      Two related jobs are covered elsewhere, and the difference matters to your
-      price. If your unit is throwing an error code or heating poorly but has not
-      actually failed, start with
-      <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair in Rocklin</a>
-      — a descale or a single part is often all it needs. If you still have a
-      <strong>tank</strong> heater and want to switch to tankless for the first
-      time, read
-      <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation in Rocklin</a>
-      — that job includes gas line sizing, new venting and a condensate drain, and
-      costs considerably more than what is on this page.
-    </p>
+    <p>Rocklin Water Heater Pros provides residential tankless water heater replacement services throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers replace aging, leaking, unreliable, or failed tankless water heaters.</p>
+    <p>A replacement can be more straightforward than a first-time conversion because gas connections, venting, power, drainage, and mounting may already be in place. We verify what the new equipment can safely reuse.</p>
+    <p class="note">A like-for-like swap can reuse compatible mounting support, gas piping, and venting where the replacement model and applicable requirements allow.</p>
+    <p>We size and install the replacement, check compatibility, remove the old equipment, and test operation. The written estimate outlines equipment, applicable permit arrangements, and the agreed work.</p>
+    <p>For a faulty unit that may still be repairable, see <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair services</a>. To switch from a storage tank, see <a href="/tankless-water-heater-installation-rocklin">first-time tankless water heater installation</a>.</p>
   </SvcAbout>
 
   <NumCards
     kicker="Our standard"
-    heading="When Tankless Water Heater Replacement Is the Right Choice"
-    intro="Age alone is not the trigger. These are the checks that decide whether your unit is worth another part or is genuinely finished."
+    heading="Signs You May Need to Replace Your Tankless Water Heater"
+    intro="Age alone does not determine whether to replace a unit. We look at equipment condition, heat exchanger integrity, repair cost, warranty coverage, and parts availability."
     items={[
-      { title: 'Is there water inside the casing?', text: 'Open the cover and find rust streaks, mineral trails or standing water around the exchanger and you are usually looking at an internal leak. That is a replacement, not a repair.' },
-      { title: 'Do overheat codes survive a descale?', text: 'If a proper descale does not clear the overheat behavior, the exchanger is likely scaled beyond recovery or already damaged internally.' },
-      { title: 'Are the parts still available?', text: 'Discontinued models reach a point where boards and gas valves only exist used and unwarranted. We will not fit those into a gas appliance in your home.' },
-      { title: 'Are repairs stacking up?', text: 'A board one year, a fan the next, a gas valve now. Once the repair quote passes roughly half the cost of a new installed unit, replacement wins. Below that, a repair on a sound exchanger is the better value, and we will tell you so.' },
+      { title: 'Internal Leaks and Heat Exchanger Damage', text: 'Internal water, mineral trails, or corrosion may point to a leak. We identify the source and check repair and warranty options before recommending replacement.' },
+      { title: 'Persistent Overheating and Error Codes', text: 'Recurring overheating after appropriate maintenance can point to restricted flow, scale, sensor faults, or exchanger damage. Testing helps determine whether to repair or replace.' },
+      { title: 'Unavailable Replacement Parts', text: 'Compatible, manufacturer-approved parts may be difficult to source on older models. We check availability and warranty options.' + (ownerPreview ? ' We do not install unsuitable used or unwarranted components in gas appliances.' : '') },
+      { title: 'Repeated Repairs and Rising Costs', text: 'Repeated control board, fan, or gas valve failures can change the economics. Compare a repair near half the installed replacement cost alongside condition, warranty, and expected remaining life.' },
     ]}
   />
 
+  <PricingFactors
+    heading="How Much Does Tankless Water Heater Replacement Cost in Rocklin, CA?"
+    range={ownerPreview ? '$2,400 – $6,200 depending on equipment and scope' : 'Request a written replacement estimate'}
+    factors={[
+      { title: 'Like-for-Like Replacement or Condensing Upgrade', text: 'Equipment cost and efficiency depend on the model. A condensing upgrade can require compatible vent material and a condensate drain with a neutralizer where applicable.' },
+      { title: 'Existing Gas Supply and Venting Compatibility', text: 'We assess gas capacity and pressure, verify model-specific vent requirements, and itemize any needed gas or venting work in the estimate.' },
+      { title: 'Access to the Existing Water Heater', text: 'Ranges assume reasonable access to the heater. Units in tight closets or mounted high take longer and sit at the upper end.' },
+    ]}
+  >
+      <p slot="intro">{ownerPreview ? 'Replacement typically ranges from $2,400 to $6,200. Like-for-like non-condensing replacements range from $2,400 to $4,200, condensing replacements from $3,000 to $4,800, and condensing upgrades from $3,400 to $6,200. A free assessment and written estimate identify the agreed equipment, labor, permits, and infrastructure work.' : 'Equipment type, rated capacity, gas and venting compatibility, and installation access affect the cost. The estimate identifies the equipment, labor, permit arrangements, and any site-specific upgrades.'}</p>
+      <h3 id="cost">Tankless Water Heater Replacement Costs in Rocklin, CA</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
+            Final pricing depends on equipment selection, site conditions, applicable permit fees, and required upgrades. The written estimate lists included components and any additional work before replacement begins.
+          </caption>
+          <thead><tr><th scope="col">Replacement scenario</th><th scope="col">{ownerPreview ? 'Typical range' : 'Replacement estimate'}</th></tr></thead>
+          <tbody>
+            <tr><td>Assessment &amp; written quote</td><td>{ownerPreview ? 'Free' : 'See written estimate'}</td></tr>
+            <tr><td>Like-for-like, non-condensing (unit, labor, permit)</td><td>{ownerPreview ? '$2,400 – $4,200' : 'See written estimate'}</td></tr>
+            <tr><td>Like-for-like, condensing (unit, labor, permit)</td><td>{ownerPreview ? '$3,000 – $4,800' : 'See written estimate'}</td></tr>
+            <tr><td>Upgrade non-condensing to condensing (incl. vent &amp; condensate)</td><td>{ownerPreview ? '$3,400 – $6,200' : 'See written estimate'}</td></tr>
+            <tr><td>Sizing up to a higher GPM unit</td><td>{ownerPreview ? 'Add $300 – $900' : 'See written estimate'}</td></tr>
+            <tr><td>New venting where existing cannot be reused</td><td>{ownerPreview ? '$400 – $1,200' : 'See written estimate'}</td></tr>
+            <tr><td>Gas line correction or upsizing (uncommon on replacements)</td><td>{ownerPreview ? '$600 – $2,200' : 'See written estimate'}</td></tr>
+            <tr><td>Isolation &amp; service valve kit</td><td>{ownerPreview ? '$180 – $420' : 'See written estimate'}</td></tr>
+            <tr><td>Scale filter or inline treatment</td><td>{ownerPreview ? '$250 – $900' : 'See written estimate'}</td></tr>
+            <tr><td>Permit &amp; inspection</td><td>{ownerPreview ? 'Included' : 'See written estimate'}</td></tr>
+            <tr><td>Old unit removal, haul-away &amp; recycling</td><td>{ownerPreview ? 'Included' : 'See written estimate'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        {ownerPreview && 'These are preliminary price ranges, not guaranteed quotes. '}The written estimate distinguishes included valve work from any separately quoted valve work. Access can affect labor, especially in tight closets or at high mounting points. Compare the scope with a <a href="/tankless-water-heater-installation-rocklin">first-time conversion</a>.
+      </p>
+  </PricingFactors>
+
+  <section class="section">
+    <div class="wrap prose prose--wide">
+      <div class="sec-head">
+        <div><p class="kicker">Replacement vs conversion</p><h2 id="why-cheaper" style="margin:0">Tankless Water Heater Replacement vs. First-Time Installation</h2></div>
+        <p class="sec-head__intro">An existing tankless unit may already have compatible infrastructure. We inspect the connections and verify the new model’s requirements before deciding what can be reused.</p>
+      </div>
+      <div class="twoup">
+        <article>
+          <h3>Existing Infrastructure That May Be Reused</h3>
+          <ul class="ticks ticks--dark">
+            <li>Appropriately sized gas supply for the unit and other connected equipment</li>
+            <li>Compatible venting and combustion air connections</li>
+            <li>Condensate drainage and neutralizer where applicable</li>
+            <li>Suitable electrical supply</li>
+            <li><strong>Compatible mounting support and water connections</strong></li>
+          </ul>
+        </article>
+        <article>
+          <h3>What a Tankless Replacement Includes</h3>
+          <ul class="ticks ticks--dark">
+            <li>Replacement equipment and installation labor</li>
+            <li>Applicable City of Rocklin permits</li>
+            <li>Fresh isolation and service valves as specified in the estimate</li>
+            <li><strong>Removal, haul-away, and recycling as agreed in the scope</strong></li>
+            <li>{ownerPreview ? 'A straightforward swap may take half a day to one day, depending on equipment, access, and inspections.' : 'Timing depends on compatible equipment, access, and inspection requirements.'}</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout"><p>Reuse can reduce the work compared with a <a href="/tankless-water-heater-installation-rocklin">first-time tankless installation</a>. Additional gas, venting, electrical, or drainage work can change the cost and schedule.</p></div>
+
+      <div class="sec-head" style="margin-top:56px">
+        <div><p class="kicker">Heat exchanger</p><h2 id="heat-exchanger" style="margin:0">Tankless Water Heater Heat Exchanger Failure: Repair or Replace?</h2></div>
+        <p class="sec-head__intro">The heat exchanger transfers heat to water as it flows through the unit. Scale, corrosion, thermal stress, freezing, and other operating conditions can reduce performance or damage the exchanger.</p>
+      </div>
+      <div class="twoup">
+        <article>
+          <h3>Common Causes of Heat Exchanger Problems</h3>
+          <ul class="ticks ticks--dark">
+            <li>Mineral buildup can restrict water flow and reduce heat transfer</li>
+            <li>Restricted flow or scale can raise operating temperatures</li>
+            <li><strong>Thermal stress, corrosion, or other damage can cause leaks</strong></li>
+            <li>Water conditions vary by source, service area, and property</li>
+          </ul>
+        </article>
+        <article>
+          <h3>When Replacement May Be More Economical</h3>
+          <ul class="ticks ticks--dark">
+            <li>Replacing an exchanger can involve substantial parts and labor costs</li>
+            <li>Repair costs on older equipment may approach the cost of a new unit</li>
+            <li><strong>New equipment includes applicable manufacturer warranty coverage</strong></li>
+            <li>Older fans, gas valves, or control boards can affect repair value</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout"><p>Before recommending replacement, we check the brand, model, registration information, and available exchanger warranty coverage. A covered component may reduce the repair cost. Labor and other charges depend on the warranty terms.</p></div>
+
+      <div class="sec-head" style="margin-top:56px">
+        <div><p class="kicker">Your choice</p><h2 id="condensing" style="margin:0">Like-for-Like Tankless Replacement or Condensing Upgrade?</h2></div>
+        <p class="sec-head__intro">Compare equipment needs, installation costs, household demand, and existing infrastructure.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card"><h3>Like-for-Like Tankless Water Heater Replacement</h3><p>Compatible equipment can reduce infrastructure changes. We check gas supply, venting, power, mounting, and model specifications before approving reuse.</p></article>
+        <article class="card"><h3>Upgrade to a Condensing Tankless Water Heater</h3><p>A condensing model may offer higher thermal efficiency. Its venting and drainage requirements can differ and may call for a condensate neutralizer.</p></article>
+        <article class="card"><h3>Correcting Equipment Size and Hot Water Capacity</h3><p>We compare simultaneous fixture demand and winter incoming water temperature with the equipment’s rated flow at the required temperature rise.{ownerPreview && ' The sizing assessment is free.'}</p></article>
+      </div>
+      <div class="callout"><p>The best option depends on existing infrastructure, household use, installed cost, equipment efficiency, and expected ownership period. We compare compatible options and explain their requirements before you approve work.</p></div>
+
+      <div class="sec-head" style="margin-top:56px">
+        <div><p class="kicker">Venting</p><h2 id="venting" style="margin:0">Can Existing Gas Lines and Venting Be Reused?</h2></div>
+        <p class="sec-head__intro">Reusing compatible gas supply and venting can reduce cost. We assess these safety-critical components against the new model’s specifications and applicable requirements.</p>
+      </div>
+      <div class="twoup">
+        <article>
+          <h3>What We Check Before Reusing Venting</h3>
+          <ul class="ticks ticks--dark">
+            <li>Vent material approved for the replacement model</li>
+            <li>Required vent diameter</li>
+            <li>Permitted vent length and fitting configuration</li>
+            <li><strong>Vent condition, joints, and termination clearances</strong></li>
+          </ul>
+        </article>
+        <article>
+          <h3>When Venting May Need Replacement</h3>
+          <ul class="ticks ticks--dark">
+            <li>Switching to equipment with incompatible venting requirements</li>
+            <li>A replacement model that requires a different vent diameter</li>
+            <li>Corroded, damaged, disconnected, or unsupported piping</li>
+            <li><strong>Termination that fails applicable clearance requirements</strong></li>
+            <li>Non-approved or incompatible sections concealed in walls or ceilings</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout"><p>{ownerPreview
+        ? 'We assess gas line size, connected appliance demand, and available gas pressure under appropriate full-load operating conditions.'
+        : 'We assess gas line size, connected appliance demand, and available gas pressure under the operating conditions appropriate to the model.'} Required gas supply and venting work is identified separately in the written estimate.</p></div>
+
+      <div class="sec-head" style="margin-top:56px">
+        <div><p class="kicker">Warranty</p><h2 id="warranty" style="margin:0">Tankless Water Heater Replacement Warranty and Maintenance</h2></div>
+        <p class="sec-head__intro">Warranty terms vary by manufacturer, model, installation, and ownership. Heat exchanger, parts, and labor coverage may have different terms and durations.</p>
+      </div>
+      <div class="twoup">
+        <article>
+          <h3>Warranty Registration and Ownership</h3>
+          <ul class="ticks ticks--dark">
+            <li><strong>Registration requirements vary by manufacturer and model</strong></li>
+            <li>{ownerPreview ? 'We handle applicable manufacturer warranty registration in your name and provide the equipment and warranty documentation.' : 'We review registration instructions and equipment documentation at handover.'}</li>
+            <li>Check ownership and transferability terms for the model</li>
+            <li>Review original documentation for equipment inherited with a property</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Documented Maintenance and Servicing</h3>
+          <ul class="ticks ticks--dark">
+            <li>Check manufacturer maintenance and recordkeeping requirements</li>
+            <li>We explain model-specific maintenance and descaling intervals</li>
+            <li><span>We help homeowners arrange ongoing <a href="/water-heater-maintenance-rocklin">water heater maintenance</a>.{ownerPreview && ' We can schedule annual descaling where the model and water conditions call for it.'}</span></li>
+            <li><strong>{ownerPreview ? 'Our applicable labor warranty is separate from the manufacturer warranty and documented on your invoice.' : 'The estimate identifies any separate installation labor warranty terms.'}</strong></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="sec-head" style="margin-top:56px">
+        <div><p class="kicker">Right now</p><h2 id="urgent" style="margin:0">Emergency Tankless Water Heater Replacement in Rocklin, CA</h2></div>
+        <p class="sec-head__intro">A failed tankless heater can leave your household without hot water. Call to discuss symptoms, replacement options, and appointment availability.</p>
+      </div>
+      <p>Same-day replacement may be possible for a straightforward swap when compatible equipment, technician schedules, site conditions, and applicable permit requirements allow.</p>
+      {ownerPreview && <p>Our emergency phone line is available 24/7. Call to confirm technician availability and replacement timing.</p>}
+      <div class="callout"><p>If the unit is leaking water, avoid electrical equipment and shut off the water supply only if it is safe to do so. If you smell gas or suspect carbon monoxide, leave immediately. Avoid switches and flames. Call 911 from a safe location and notify your gas utility if you suspect a leak. Contact us after responders confirm it is safe.</p></div>
+      <p><a class="btn btn--navy" href={site.phoneHref}>Call {site.phone}</a></p>
+    </div>
+  </section>
+
   <ProcessSteps
-    heading="How a tankless replacement goes"
+    heading="Our Tankless Water Heater Replacement Process"
     img="/images/water-heater-repair-rocklin-technician-servicing-unit.webp"
-    alt="Technician fitting a replacement wall-mounted water heater in a Rocklin, California home"
+    alt="Technician servicing a water heater"
     steps={[
-      { title: 'You call, we assess', text: 'Tell us the brand, model and roughly how old it is. We check whether anything is still under warranty before quoting you a replacement.' },
-      { title: 'Verify the existing setup', text: 'Gas line size and pressure under load, vent material, diameter, length and termination clearances, electrical supply, mounting. This is what tells us whether the swap is a simple one.' },
-      { title: 'Written price, your decision', text: 'Like-for-like and condensing-upgrade numbers side by side where it is a real choice, with any vent or gas work shown separately. Nothing starts until you approve it.' },
-      { title: 'Permit pulled', text: 'Filed with the City of Rocklin before the work, as California requires for water heater replacement.' },
-      { title: 'Old unit out', text: 'Gas, water and power isolated, unit drained and unmounted, vent disconnected, heater removed and taken away for recycling.' },
-      { title: 'New unit in', text: 'Mounted to solid structure, plumbed with fresh isolation and service valves as standard, vent connected or renewed, condensate handled if condensing, scale protection fitted if you want it.' },
-      { title: 'Commission and test', text: 'Gas pressure static and under full load, combustion and venting verified, temperature rise measured at the fixtures, every joint leak-checked, controller configured.' },
-      { title: 'Inspection and handover', text: 'We meet the inspector, register the warranty in your name, walk you through the controller and the isolation valves, and set your annual descale date.' },
+      { title: 'Equipment Assessment and Warranty Check', text: 'We review the brand, model, age, symptoms, and available warranty coverage before recommending replacement.' + (ownerPreview ? ' The assessment is free.' : '') },
+      { title: 'Verify Existing Installation Infrastructure', text: 'We assess gas capacity and pressure, vent material, diameter, length and termination, electrical supply, drainage, and mounting support.' },
+      { title: 'Written Replacement Estimate', text: 'We compare compatible like-for-like and condensing options and identify any required gas, venting, drainage, or other infrastructure work before you approve it.' },
+      { title: 'Permit Arrangements', text: ownerPreview ? 'We coordinate applicable permits with the City of Rocklin before replacement begins.' : 'We review the applicable Rocklin permit requirements before replacement begins.' },
+      { title: 'Existing Tankless Water Heater Removal', text: 'We safely disconnect and remove the old unit, address obsolete venting or connections as required, and prepare the installation location.' + (ownerPreview ? ' Haul-away and recycling are included.' : '') },
+      { title: 'Replacement Unit Installation', text: 'We mount the replacement to suitable structural support and complete the water connections, service valves, venting, and drainage specified in the estimate. Compatible scale protection can be added where appropriate.' },
+      { title: 'Operational Testing and Commissioning', text: 'We perform applicable gas pressure' + (ownerPreview ? ' checks at rest and under appropriate full load' : ' checks') + ', combustion, venting, temperature, flow, and leak checks. We configure the controller and verify operation.' },
+      { title: 'Inspection and Customer Handover', text: ownerPreview
+        ? 'We coordinate the inspection, handle applicable manufacturer warranty registration, explain the controls and isolation valves, provide documentation, and recommend a model-appropriate maintenance and descaling schedule.'
+        : 'We review applicable inspection requirements, explain the controls and isolation valves, and provide warranty information and a model-appropriate maintenance and descaling schedule.' },
     ]}
   />
 
   <NumCards
     kicker="What is included"
-    heading="Included in Every Tankless Replacement"
-    intro="One written number covers these. They are not line items discovered halfway through the job."
+    heading="What Is Included in Our Tankless Water Heater Replacement?"
+    intro="Your written replacement estimate explains the equipment, labor, applicable permits, and agreed installation components before work begins."
     items={[
-      { title: 'Permit and inspection', text: 'A plumbing permit is required for residential water heater replacement in Rocklin. We file it with the City before the work and handle the inspection process through to sign-off.' },
-      { title: 'Fresh isolation and service valves', text: 'New isolation and service valves are fitted as standard, so the new unit can be descaled and serviced later without draining the house.' },
-      { title: 'Old unit removal and recycling', text: 'Removal, haul-away and recycling of the old heater are included in the quoted price, and we take the old vent sections and brackets with us if they are being replaced.' },
-      { title: 'Warranty registered in your name', text: 'We register the unit in your name on the day of the install, so the cover really exists when you need it. We leave the paperwork with you and set your annual descale date.' },
+      { title: 'Permit and Inspection Coordination', text: ownerPreview ? 'We arrange applicable permits and inspections through the City of Rocklin and include them in the agreed replacement quote.' : 'We confirm the applicable Rocklin permit and inspection requirements and identify them in the written estimate.' },
+      { title: 'Fresh Isolation and Service Valves', text: 'We specify the valve work in the written estimate. Compatible isolation and service valves support future maintenance and descaling.' },
+      { title: 'Old Unit Removal and Recycling', text: ownerPreview ? 'We remove, haul away, and recycle the existing heater. Obsolete vent sections and mounting components are removed where included in the scope.' : 'We remove the existing unit and address obsolete venting and mounting components according to the agreed scope. The estimate specifies haul-away and recycling arrangements.' },
+      { title: 'Manufacturer Warranty Registration', text: ownerPreview ? 'We handle applicable manufacturer registration, provide available documentation, explain warranty terms, and recommend the model’s maintenance and descaling schedule.' : 'We provide manufacturer warranty information and explain registration requirements and model-specific maintenance.' },
     ]}
     alt_bg={true}
   />
@@ -162,327 +347,178 @@ const schema = [
   <section class="section">
     <div class="wrap prose prose--wide">
       <div class="sec-head">
-        <div>
-          <p class="kicker">Replacement vs conversion</p>
-          <h2 id="why-cheaper" style="margin:0">Why a Replacement Costs Far Less Than the First Conversion</h2>
-        </div>
-        <p class="sec-head__intro">
-          The expensive parts of going tankless are bought once. Your house already has them.
-        </p>
-      </div>
-
-      <div class="twoup">
-        <article>
-          <h3>Paid for once, already there</h3>
-          <ul class="ticks ticks--dark">
-            <li>Gas line upsized for the heater's BTU demand and the home's other gas loads</li>
-            <li>Sealed vent and air intake, routed and terminated to code</li>
-            <li>Condensate drain and neutraliser on condensing units</li>
-            <li>Dedicated electrical supply for the control board</li>
-            <li><strong>Bracket into solid structure, connections up at the wall</strong></li>
-          </ul>
-        </article>
-        <article>
-          <h3>What you pay for now</h3>
-          <ul class="ticks ticks--dark">
-            <li>The new unit and the labor to swap it over</li>
-            <li>The City of Rocklin permit</li>
-            <li>Fresh isolation and service valves</li>
-            <li><strong>Removal, haul-away and recycling of the old heater</strong></li>
-            <li>Half a day to a day on site, not a day plus gas and vent work</li>
-          </ul>
-        </article>
-      </div>
-      <div class="callout">
-        <p>
-          A like-for-like replacement generally costs less than a first-time conversion, because
-          that infrastructure can often be reused. How much less depends on your setup.
-        </p>
-      </div>
-
-
-      <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Heat exchanger</p>
-          <h2 id="heat-exchanger" style="margin:0">Heat Exchanger Failure, and What It Usually Means</h2>
-        </div>
-        <p class="sec-head__intro">
-          The copper or stainless core your water runs through while the burner fires at it.
-          Mineral build-up is what finishes it.
-        </p>
-      </div>
-
-      <div class="twoup">
-        <article>
-          <h3>Why they fail</h3>
-          <ul class="ticks ticks--dark">
-            <li>Scale coats the internal surfaces, insulating water from metal</li>
-            <li>The metal then runs hotter than designed, cycle after cycle</li>
-            <li><strong>Thermal stress cracks it, or opens a pinhole</strong></li>
-            <li>Water hardness varies by source and service area</li>
-          </ul>
-        </article>
-        <article>
-          <h3>Why replacement beats repair</h3>
-          <ul class="ticks ticks--dark">
-            <li>The most expensive part, and a heavy strip-down to fit</li>
-            <li>On an older unit, parts and labor approach a new heater</li>
-            <li><strong>A new heater arrives with a full fresh warranty</strong></li>
-            <li>Fan, gas valve and board have seen the same years and heat</li>
-          </ul>
-        </article>
-      </div>
-      <div class="callout">
-        <p>
-          One exception we always check: still inside the heat exchanger warranty and the part may
-          be covered, even where the labor is not. We look up your model and registration first.
-        </p>
-      </div>
-
-
-      <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Your choice</p>
-          <h2 id="condensing" style="margin:0">Like-for-Like, or Upgrade to Condensing?</h2>
-        </div>
-        <p class="sec-head__intro">
-          If the unit coming off the wall is non-condensing, both answers are defensible.
-        </p>
+        <div><p class="kicker">Why us</p><h2 id="why-us" style="margin:0">Why Choose Rocklin Water Heater Pros for Tankless Replacement?</h2></div>
+        <p class="sec-head__intro">We specialize in water heaters and assess your existing tankless system before recommending a replacement.</p>
       </div>
       <div class="grid grid--3">
-        <article class="card">
-          <h3>Like-for-like swap</h3>
-          <p>Non-condensing out, non-condensing in. Venting and gas line are often reused where they are approved for the replacement model and meet current code. Lowest cost, fastest job.</p>
-        </article>
-        <article class="card">
-          <h3>Upgrade to condensing</h3>
-          <p>Can offer higher thermal efficiency and lower fuel consumption, depending on the unit and household demand. The trade-off is compatible vent material and a condensate drain with a neutraliser.</p>
-        </article>
-        <article class="card">
-          <h3>Size it right this time</h3>
-          <p>A free chance to correct an undersized unit. We size on your real fixture use and Rocklin's winter groundwater temperature, not the old model number.</p>
-        </article>
+        <article class="card"><h3>{ownerPreview ? 'Licensed and Insured Tankless Replacement Services' : 'Planning for Applicable Replacement Requirements'}</h3><p>{ownerPreview ? 'Our licensed and insured water heater specialists complete replacements according to applicable California code, local requirements, and manufacturer specifications.' : 'We plan replacements around applicable California and local requirements and manufacturer specifications.'}</p></article>
+        <article class="card"><h3>Warranty Checks Before Replacement</h3><p>We check existing manufacturer coverage. A covered exchanger or component can change the cost of repair and help inform the decision.</p></article>
+        <article class="card"><h3>Written Replacement Pricing</h3><p>We provide a written estimate detailing the replacement equipment, labor, applicable permits, valve work, and removal scope before you approve work.{ownerPreview && ' Your quote is fixed for the agreed scope.'}</p></article>
+        <article class="card"><h3>Equipment Sized for Your Household</h3><p>We assess simultaneous fixture use, incoming water temperature, existing utilities, and equipment requirements.{ownerPreview && ' The sizing assessment is free.'}</p></article>
       </div>
-      <div class="callout">
-        <p>
-          An undersized unit, venting that needs work anyway, or another ten years in the house all
-          favor condensing. Otherwise swap like-for-like without apology.
-        </p>
-      </div>
-
-
-      <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Venting</p>
-          <h2 id="venting" style="margin:0">Reusing Your Existing Venting — and When You Cannot</h2>
-        </div>
-        <p class="sec-head__intro">
-          Reusing the vent keeps a replacement cheap. We verify rather than assume — it is a
-          combustion safety component.
-        </p>
-      </div>
-
-      <div class="twoup">
-        <article>
-          <h3>Four things that must line up</h3>
-          <ul class="ticks ticks--dark">
-            <li>Material approved for the new unit</li>
-            <li>Diameter matching what the new heater requires</li>
-            <li>Length and elbow count inside the unit's allowance</li>
-            <li><strong>Sound pipe, tight joints, clear termination</strong></li>
-          </ul>
-        </article>
-        <article>
-          <h3>When it cannot be reused</h3>
-          <ul class="ticks ticks--dark">
-            <li>Non-condensing to condensing, or back — different materials, no shared flue</li>
-            <li>A larger vent diameter, common when you size up</li>
-            <li>Vent corroded, pulled apart at a joint, or sagging enough to trap condensate</li>
-            <li><strong>A termination short of current clearances from windows, doors, soffits or the gas meter</strong></li>
-            <li>Flexible or non-approved sections hidden behind a wall or ceiling</li>
-          </ul>
-        </article>
-      </div>
-      <div class="callout">
-        <p>
-          Vent work is shown as its own line in the quote. Same for the gas line — correct size for
-          the new unit's demand, and holding pressure under full load with every other appliance
-          running.
-        </p>
-      </div>
-
-
-      <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Warranty</p>
-          <h2 id="warranty" style="margin:0">Warranty on the New Unit</h2>
-        </div>
-        <p class="sec-head__intro">
-          Long on the heat exchanger, shorter on parts, labor excluded or brief. Two details catch
-          people out.
-        </p>
-      </div>
-
-      <div class="twoup">
-        <article>
-          <h3>Registration and ownership</h3>
-          <ul class="ticks ticks--dark">
-            <li><strong>Cover is tied to registration and the original owner at the original address</strong></li>
-            <li>We register the unit in your name at the time of install</li>
-            <li>Transferability varies by manufacturer and model</li>
-            <li>Inherited the unit with the house? Check the original documentation</li>
-          </ul>
-        </article>
-        <article>
-          <h3>Documented servicing</h3>
-          <ul class="ticks ticks--dark">
-            <li>Several manufacturers make documented servicing part of the exchanger warranty</li>
-            <li>Follow the schedule in your installation manual and keep the records</li>
-            <li>We can keep you on a yearly <a href="/water-heater-maintenance-rocklin">maintenance</a> schedule</li>
-            <li><strong>Our labor warranty is separate, and written on your invoice</strong></li>
-          </ul>
-        </article>
-      </div>
-
-
-      <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Right now</p>
-          <h2 id="urgent" style="margin:0">No Hot Water Right Now?</h2>
-        </div>
-        <p class="sec-head__intro">
-          A dead tankless unit is urgent. We answer the phone around the clock.
-        </p>
-      </div>
-      <p>
-        A replacement often reuses the existing gas, vent and water connections, so same-day may be
-        possible on a straightforward like-for-like swap — subject to equipment availability, site
-        conditions and permit requirements.
-      </p>
-      <div class="callout">
-        <p>
-          Leaking: shut the cold inlet isolation valve at the unit if it is safe to reach, and
-          isolate the power. Gas smell: do not touch switches — leave the property, call your gas
-          utility or 911, then ring us.
-        </p>
-      </div>
-
-
-      <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Why us</p>
-          <h2 id="why-us" style="margin:0">Why Rocklin Homeowners Let Us Do the Swap</h2>
-        </div>
-        <p class="sec-head__intro">
-          Water heaters are the only thing we work on, across 95677 and 95765.
-        </p>
-      </div>
-      <div class="grid grid--3">
-        <article class="card"><h3>Licensed &amp; insured</h3><p>Licensed and fully insured. A plumbing permit is required for residential water heater replacement in Rocklin, and we handle it through the City.</p></article>
-        <article class="card"><h3>We check the warranty first</h3><p>If your exchanger is still covered we find out before selling you a new heater. Occasionally that saves the whole job.</p></article>
-        <article class="card"><h3>Price before work</h3><p>One written number including permit, valves, removal and disposal. The invoice matches the estimate you approved.</p></article>
-        <article class="card"><h3>Sized properly, again</h3><p>A free chance to fix an undersized unit, sized on real fixture use and winter water temperature.</p></article>
-      </div>
-
-      <p class="note" style="margin-top:26px">
-        Faulting rather than finished? Start with
-        <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair in Rocklin</a>.
-        Still on a tank? That is
-        <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation in Rocklin</a>.
-      </p>
-
+      <p class="note" style="margin-top:26px">For a serviceable fault, see our <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair</a> page. To switch from a storage tank, see <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation</a>.</p>
     </div>
   </section>
 
   <BeforeAfter
     serviceLabel="Tankless water heater replacement"
-    heading="Typical jobs, before and after."
+    kicker="Illustrative examples"
+    heading="Common Tankless Water Heater Replacement Scenarios"
+    outcomeLabel="Replacement approach"
     items={[
       {
-        title: 'Water pooling inside the casing',
-        before: 'A long-serving non-condensing unit with rust streaks and mineral trails around the heat exchanger, and overheat codes that a proper descale no longer cleared.',
-        after: 'Swapped like-for-like on the existing bracket, with the vent material, diameter, length and termination verified before reuse, fresh isolation valves fitted and the old heater taken away for recycling.',
+        title: 'Replacing a Tankless Water Heater With an Internal Leak',
+        before: 'Corrosion, mineral trails, and recurring overheating may indicate an exchanger problem or another source of an internal leak.',
+        after: 'Identify the leak, check the heat exchanger and warranty, and, if replacement is appropriate, verify compatibility with existing gas, venting, and mounting before reuse.',
         img: '/images/tankless-water-heater-repair-rocklin-control-panel.webp',
-        alt: 'Tankless water heater control panel showing a fault code before replacement',
+        alt: 'Tankless water heater control panel',
       },
       {
-        title: 'Repairs stacking up on a discontinued model',
-        before: 'A board one year, a fan the next and a gas valve now, on a model where boards and gas valves only exist used and unwarranted.',
-        after: 'Repair and replacement numbers put side by side in writing, and a new unit fitted on the same wall with a full manufacturer warranty registered in the owner’s name.',
+        title: 'Replacing a Discontinued Tankless Water Heater',
+        before: 'Repeated control board, fan, or gas valve failures may be difficult to repair when suitable parts are unavailable.',
+        after: 'Compare written repair and replacement estimates and review available manufacturer warranty coverage for the proposed new unit.',
         img: '/images/tankless-water-heater-rocklin-wall-mounted-unit.webp',
-        alt: 'Wall-mounted tankless water heater fitted in a Rocklin, California home',
+        alt: 'Wall-mounted tankless water heating system',
       },
       {
-        title: 'A unit that never kept up with two showers',
-        before: 'An undersized heater running flat out every winter, originally matched to a model number rather than to what the household actually ran at once.',
-        after: 'Sized against real simultaneous fixture use and the required winter temperature rise, so the new unit holds target temperature at the flow the house asks for.',
+        title: 'Replacing an Undersized Tankless Water Heater',
+        before: 'Two showers at once can exceed a unit’s capacity, particularly when the incoming water is colder.',
+        after: 'Estimate simultaneous fixture flow and winter temperature rise, then compare equipment rated to supply that demand.',
         img: '/images/gas-water-heater-repair-rocklin-gas-pipework.webp',
-        alt: 'Gas pipework serving a water heater in a Rocklin, California home',
+        alt: 'Gas piping and water heater connections',
       },
     ]}
   />
 
   <ProblemsBand
-    heading="Situations That Call for Tankless Water Heater Replacement"
-    intro="The specific situations a tankless replacement solves, and what each one normally involves."
+    kicker="Planning a Tankless Water Heater Replacement?"
+    heading="Planning Your Tankless Water Heater Replacement"
+    intro="Some faults need prompt attention. Others leave time to compare options. We assess equipment condition, warranty coverage, repair costs, and household requirements before recommending the next step."
     ctaLabel="Ask a technician →"
     items={[
-      { title: 'A heat exchanger that has cracked or is leaking internally', text: 'It is the single most expensive part in the unit, and fitting one on an older heater approaches the cost of a complete new unit that arrives with a fresh warranty. We check whether yours is still covered before quoting anything.' },
-      { title: 'Fifteen-plus years with no service history', text: 'On Placer County water, a unit that has never been descaled and is this old is running on borrowed time. Planning the swap beats an emergency on a Sunday.' },
-      { title: 'Performance that never recovers', text: 'Shorter hot showers, weaker flow at temperature, climbing gas use. The unit is working harder every year for less output, and a replacement is also the moment to correct sizing rather than matching the old model number.' },
+      { title: 'Leaking or Damaged Heat Exchanger', text: 'We identify the source, check warranty coverage and parts availability, and compare the cost of repair with replacement.' },
+      { title: 'Aging Equipment With Limited Maintenance History', text: 'A heater around 15 years old or older may warrant a closer assessment, especially with limited maintenance records. Planning ahead gives you time to compare options if the equipment is nearing the end of its service life.' },
+      { title: 'Persistent Performance and Capacity Problems', text: 'Reduced hot water flow or recurring temperature swings need diagnosis. If repair is no longer economical, replacement is a chance to correct sizing for your household.' },
     ]}
   />
 
-  <PricingFactors
-    heading="What Affects Tankless Water Heater Replacement Cost?"
-    range="$2,400 – $6,200 depending on unit type and whether the venting can be reused"
-    factors={[
-      { title: 'Like-for-like, or an upgrade to condensing', text: 'Non-condensing out and non-condensing in is the lowest cost and the fastest job. Moving up to a condensing unit adds compatible vent material and a condensate drain with a neutraliser.' },
-      { title: 'Whether the vent and gas line can be reused', text: 'Most replacements reuse both, and that is what keeps the price down. We verify rather than assume, and any vent or gas work is shown as its own line in the quote.' },
-      { title: 'Access to the existing unit', text: 'Ranges assume reasonable access to the heater. Units in tight closets or mounted high take longer and sit at the upper end.' },
+  <TrustProof
+    heading="Our Tankless Water Heater Replacement Standards"
+    kicker="Replacement standards"
+    items={[
+      ownerPreview ? 'California Contractors State License Board licensing' : 'California contractor licensing can be verified through the CSLB',
+      ownerPreview ? 'General liability and workers’ compensation insurance' : 'Insurance documentation can be checked before work',
+      'Water heater specialization with tankless equipment sizing and compatibility checks',
+      'Written replacement estimates before work begins',
+      ownerPreview ? 'Applicable permit and inspection coordination with the City of Rocklin' : 'Applicable Rocklin permit and inspection requirements reviewed',
+      'Local Rocklin service across ZIP codes 95677 and 95765',
     ]}
-  >
-      <h2 id="cost">What Tankless Water Heater Replacement Costs in Rocklin, CA</h2>
-      <div class="table-wrap">
-        <table>
-          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
-            Preliminary ranges, not guaranteed local averages. Final pricing depends on the heater model, installation conditions, permit fees and any required code upgrades. Your written quote states what is included, and is confirmed on site before anything is disconnected.
-          </caption>
-          <thead><tr><th scope="col">Replacement scenario</th><th scope="col">Typical range</th></tr></thead>
-          <tbody>
-            <tr><td>Assessment &amp; written quote</td><td>Free</td></tr>
-            <tr><td>Like-for-like, non-condensing (unit, labor, permit)</td><td>$2,400 – $4,200</td></tr>
-            <tr><td>Like-for-like, condensing (unit, labor, permit)</td><td>$3,000 – $4,800</td></tr>
-            <tr><td>Upgrade non-condensing to condensing (incl. vent &amp; condensate)</td><td>$3,400 – $6,200</td></tr>
-            <tr><td>Sizing up to a higher GPM unit</td><td>Add $300 – $900</td></tr>
-            <tr><td>New venting where existing cannot be reused</td><td>$400 – $1,200</td></tr>
-            <tr><td>Gas line correction or upsizing (uncommon on replacements)</td><td>$600 – $2,200</td></tr>
-            <tr><td>Isolation &amp; service valve kit</td><td>$180 – $420</td></tr>
-            <tr><td>Scale filter or inline treatment</td><td>$250 – $900</td></tr>
-            <tr><td>Permit &amp; inspection</td><td>Included</td></tr>
-            <tr><td>Old unit removal, haul-away &amp; recycling</td><td>Included</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">
-        Ranges reflect Rocklin and Placer County labor and material rates for 2026
-        and assume reasonable access to the existing unit. Heaters in tight closets or
-        mounted high sit at the upper end. Compare these figures against the
-        <a href="/tankless-water-heater-installation-rocklin">first-time conversion</a>
-        ranges and you can see what the existing infrastructure is saving you.
-      </p>
-  </PricingFactors>
+  />
 
-  <TrustProof />
-  <ReviewSlider />
-  <Faq items={faqs} heading="Tankless Replacement Questions We Get Asked Most" />
+  <Coverage
+    heading="Tankless Water Heater Replacement in Rocklin and Nearby Communities"
+    intro="Rocklin Water Heater Pros provides tankless water heater replacement services throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers replace existing tankless systems in Whitney Ranch, Stanford Ranch, Sunset Whitney, Springfield at Whitney Oaks, Clover Valley, and the Sierra College and Rocklin Commons areas."
+    nearbyNote={ownerPreview ? 'Tankless water heater replacement appointments are also available in Roseville, Loomis, Lincoln, Granite Bay, Citrus Heights, and Auburn. Contact us to confirm availability at your address.' : undefined}
+  />
+  {ownerPreview && <ReviewSlider kicker="Sample reviews for owner review" />}
+
+  <Faq items={faqs} heading="Frequently Asked Questions About Tankless Water Heater Replacement in Rocklin, CA" />
   <RelatedReading slugs={['tank-vs-tankless-water-heater', 'how-long-do-water-heaters-last']} />
-
-  <RelatedServices exclude="/tankless-water-heater-replacement-rocklin" />
-  <Coverage service="Tankless water heater replacement" />
-  <CtaBand
-    heading="Tankless Unit Finished? Ask About Same-Day Replacement."
-    text="Call now for a written tankless replacement price in Rocklin, or send a message and we will come back to you with a time."
+  <RelatedServices
+    exclude="/tankless-water-heater-replacement-rocklin"
+    linkLabels={{
+      '/': 'Explore water heater repair services',
+      '/water-heater-replacement-rocklin': 'Explore water heater replacement services',
+      '/water-heater-installation-rocklin': 'Explore water heater installation services',
+      '/tankless-water-heater-repair-rocklin': 'Explore tankless water heater repair',
+    }}
+    descriptions={{
+      '/water-heater-replacement-rocklin': 'Compare equipment for replacing an aging or failed storage water heater.',
+      '/water-heater-installation-rocklin': 'Plan hot water equipment for new locations, conversions, and relocations.',
+      '/tankless-water-heater-repair-rocklin': ownerPreview
+        ? 'Diagnose tankless error codes, scale buildup, ignition faults, and flow problems on supported Rinnai, Navien, Noritz, and Rheem models.'
+        : 'Diagnose tankless error codes, scale buildup, ignition faults, and flow problems. Check model support for Rinnai, Navien, Noritz, and Rheem.',
+    }}
   />
-  <ContactSection />
+
+  <CtaBand
+    heading="Get a Tankless Water Heater Replacement Estimate in Rocklin, CA"
+    text={`Experiencing recurring tankless water heater problems, an internal leak, or equipment failure? Contact Rocklin Water Heater Pros to discuss warranty coverage, compatible replacement options, installation costs, and appointment availability. Request a ${ownerPreview ? 'free ' : ''}written estimate for your tankless water heater replacement in Rocklin, CA.`}
+    secondaryLabel="Request a Tankless Replacement Estimate"
+  />
+  <ContactSection
+    heading="Request Your Tankless Water Heater Replacement Estimate"
+    intro={`Tell us about your existing tankless water heater, including its brand, model, approximate age, installation location, and current symptoms. We will contact you to discuss replacement options, warranty coverage, equipment availability, and ${ownerPreview ? 'an appointment window' : 'scheduling'}.`}
+    steps={[
+      'Discuss your existing tankless water heater and replacement requirements.',
+      ownerPreview ? 'Confirm equipment availability, a preliminary price range, and an appointment window.' : 'Confirm equipment availability and scheduling.',
+      'Receive a written replacement estimate before approving work.',
+    ]}
+    messageLabel="Tell us about your tankless water heater replacement"
+    messagePlaceholder="Example: Replacing a 15-year-old Rinnai tankless water heater mounted in the garage. The unit has recurring error codes and an internal leak."
+    submitLabel="Request My Tankless Replacement Estimate"
+    showUnverifiedContactDetails={ownerPreview}
+  />
 </Base>
+
+<style is:global>
+  .hero.tankless-replacement-hero .wrap {
+    padding-block: clamp(32px, 5vw, 52px);
+  }
+
+  .tankless-replacement-hero .wrap > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tankless-replacement-hero h1 {
+    margin: 0 0 12px;
+  }
+
+  .tankless-replacement-hero .eyebrow {
+    margin: 0 0 8px;
+  }
+
+  .hero.tankless-replacement-hero .lede {
+    max-width: 62ch;
+    margin: 0 auto;
+  }
+
+  .hero.tankless-replacement-hero .lede + .lede {
+    margin-top: 8px;
+  }
+
+  .hero.tankless-replacement-hero .cta {
+    margin-top: 18px;
+    gap: 10px 14px;
+  }
+
+  .tankless-replacement-hero .hero__fee {
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px auto 0;
+    text-align: center;
+  }
+
+  .hero.tankless-replacement-hero .trust {
+    max-width: 35rem;
+    margin: 16px auto 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    text-align: left;
+  }
+
+  @media (max-width: 480px) {
+    .hero.tankless-replacement-hero .cta {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 18rem;
+      margin-inline: auto;
+    }
+
+    .hero.tankless-replacement-hero .trust {
+      width: fit-content;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

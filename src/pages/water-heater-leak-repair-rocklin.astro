@@ -1,14 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Figure from '../components/Figure.astro';
-import Split from '../components/Split.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import ReviewSlider from '../components/ReviewSlider.astro';
 import CtaBand from '../components/CtaBand.astro';
-import AreasServed from '../components/AreasServed.astro';
-import ServiceLinks from '../components/ServiceLinks.astro';
 import SvcAbout from '../components/SvcAbout.astro';
 import NumCards from '../components/NumCards.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
@@ -28,34 +24,49 @@ const crumbs = [
   { name: 'Water Heater Leak Repair', href: '/water-heater-leak-repair-rocklin' },
 ];
 
+const ownerPreview = import.meta.env.DEV
+  && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname)
+  && process.env.ROCKLIN_HOMEPAGE_RECOVERY_PREVIEW === '1';
+
 const faqs = [
   { q: 'Is a leaking water heater an emergency?',
-    a: 'It depends where the water is coming from. A slow weep from the T&P valve or a fitting is urgent but not a crisis — shut the cold inlet valve and book a visit. Water pooling under the middle of the tank is an emergency, because that is the inner tank corroded through and there is no way to predict when it will open up completely. A 50 gallon tank emptying across a finished floor is an expensive afternoon.' },
+    a: 'An active leak needs prompt assessment. Keep clear of steam, uncontrolled discharge, wet electrical equipment, and standing water near electrical equipment. For gas odor or suspected carbon monoxide, follow the emergency guidance above. The position of a puddle does not reliably show the source or severity.' },
   { q: 'Why is my water heater leaking from the bottom?',
-    a: 'There are three realistic causes. The drain valve at the bottom is weeping past its washer — cheap and repairable. A lower element gasket on an electric unit is seeping — also repairable. Or the glass lining inside the steel tank has failed and the tank is rusting through from the inside. That shows up as clean water under the center of the unit, with nothing wet above it. The third one is not repairable at any price. The tank has to be replaced.' },
+    a: 'Water can run down from upper connections or valves and collect beneath the heater. A drain valve, heating element gasket, condensation, or the storage tank itself may also be involved. Trace the source before deciding whether to repair or replace.' },
   { q: 'Can a leaking water heater be repaired?',
-    a: 'Usually, yes. Most leaks we are called to in Rocklin turn out to be valves, nipples, flex connectors, unions or a T&P discharge. All of those are simple repairs, and they cost a fraction of a new unit. The one exception is the tank itself. Once the vessel is perforated, welding, epoxy and sealants are all wasted money — the lining cannot be restored and the leak only grows.' },
+    a: 'Serviceable valves, supply connections, and gaskets may be repaired or replaced. A confirmed leak through the storage pressure vessel generally requires a new water heater.' },
   { q: 'Why is water coming out of the T&P valve?',
-    a: 'The temperature and pressure relief valve is doing its job: a residential T&P valve typically opens when the water temperature approaches 210F or pressure reaches its rated limit, commonly 150 psi. The usual culprits are a thermostat set far too high, a failed gas control valve, a missing or waterlogged thermal expansion tank, or high incoming street pressure. Sometimes the valve itself has scaled up and no longer seats. Never cap or plug a discharging T&P valve — it is the only thing standing between a pressurised tank and a serious failure. Get the cause diagnosed instead.' },
-  { q: 'How much does water heater leak repair cost in Rocklin?',
-    a: 'Most leak repairs land between $150 and $650. A drain valve or T&P valve replacement is at the low end. Nipples, unions and flex connectors sit in the middle. An expansion tank, or a pressure-reducing valve to fix the pressure problem behind it, is at the top. If the tank itself has failed you are looking at replacement instead, typically $1,400 to $3,600 installed and permitted. You get the number in writing before any work starts.' },
-  { q: 'Will my insurance cover the damage from a leaking water heater?',
-    a: 'We are plumbers, not adjusters, so treat this as general guidance only. Coverage depends on your individual policy, the cause of the leak and the circumstances of the damage, so confirm it with your provider. Broadly, policies often treat sudden and accidental damage differently from damage that built up slowly from a leak that was already known about. That second exclusion is the reason not to sit on a drip. Photograph everything before anyone mops up, keep our written diagnosis and invoice, and call your carrier the same day.' },
+    a: 'Excess temperature, high water pressure, thermal expansion, or a faulty valve can cause discharge. Keep clear of hot discharge and never cap or plug the relief valve or discharge piping. Have the cause diagnosed.' },
+  { q: 'How much does water heater leak repair cost in Rocklin, CA?',
+    a: ownerPreview
+      ? 'Most leak repairs range from $150 to $650. On-site diagnosis costs $80 to $160 and is credited toward an approved repair. A typical tank replacement ranges from $1,400 to $3,600. The final estimate depends on the diagnosis and approved scope.'
+      : 'Cost depends on the leak source, underlying cause, equipment, parts, labor, and access. Ask about the diagnostic fee when booking and review the written estimate before approving a repair or replacement.' },
+  { q: 'Will my insurance cover damage from a leaking water heater?',
+    a: 'Coverage depends on your policy, the cause, exclusions, and the circumstances. Sudden water damage and gradual leakage may be treated differently. Ask your insurer about your coverage and photograph damage only when the area is safe.' },
   { q: 'How long can I leave a leaking water heater?',
-    a: 'Do not assume a leaking water heater is safe to leave unattended. Shut off the water supply if it is safe to do so, follow the shutdown precautions above, and arrange a prompt inspection. If the leak is from the tank body, treat it as hours rather than days — and do not leave the house with the water on. Corroded tanks fail progressively and then suddenly.' },
+    a: 'There is no reliable safe waiting period. Arrange prompt assessment and follow the shutdown precautions above. Keep clear of hot discharge and electrical hazards.' },
   { q: 'Is the water under my water heater condensation or a leak?',
-    a: 'Condensation is common on a cold morning, on a newly refilled tank, and on high-efficiency units. It shows as beads on the cold piping and the outside of the jacket, not as a trail. The test is simple: dry everything completely, lay dry paper towel under the unit, and check an hour later. Condensation returns as light general dampness. A leak returns as a wet patch in one spot that grows.' },
+    a: 'Condensation can form on cold piping or certain equipment surfaces under some conditions. Persistent moisture, a drip, or a growing puddle should be assessed to identify the source.' },
   { q: 'Why is my electric water heater leaking?',
-    a: 'On an electric unit the extra suspects are the two element gaskets. The fiber gasket behind an element hardens over the years, and a tiny seep turns into a steady trickle that runs down the jacket and appears at the base. It is a cheap fix if caught early, and it is worth catching early. Water tracking across a live element and its wiring is an electrical hazard. Switch the breaker off before you go looking.' },
+    a: 'The leak may come from an element gasket, valve, supply connection, or the tank itself. Keep clear of wet electrical equipment and leave the access panels in place. Have a qualified professional inspect it.' },
+  { q: 'Why is my water heater leaking from the top?',
+    a: 'Inlet or outlet fittings, nipples, unions, and flexible supplies can loosen, corrode, or deteriorate. Water from the top can follow the jacket down to the floor.' },
+  { q: 'Can you repair a leaking tankless water heater?',
+    a: 'Isolation valves, service ports, connections, internal water lines, and condensate components may be serviceable. We assess the leak source, heat exchanger condition, model, available parts, and warranty before recommending repair or replacement.' },
+  { q: 'Do you provide same-day emergency water heater leak repair in Rocklin?',
+    a: ownerPreview
+      ? 'The emergency phone line is available 24/7 for shutdown guidance. Call to confirm same-day technician availability. Completion depends on scheduling, equipment condition, parts, and the required work.'
+      : 'Call to check same-day availability and discuss safe shutdown guidance. Repair timing depends on technician schedules, equipment condition, parts, and required work.' },
 ];
 
 const schema = [
   serviceSchema({
     name: 'Water Heater Leak Repair in Rocklin, CA',
-    description: 'Same-day water heater leak repair in Rocklin, California. We trace leaks from the T&P valve, drain valve, nipples, unions and tank body on gas, electric and tankless units, then tell you honestly whether it is a repair or a replacement.',
+    description: 'Residential water heater leak diagnosis and repair in Rocklin, California, for gas, electric, and tankless units.',
     path: '/water-heater-leak-repair-rocklin',
     serviceType: 'Water heater leak repair',
-    offers: [
+    includeNearbyCities: ownerPreview,
+    offers: ownerPreview ? [
       { name: 'Leak diagnosis and pressure test', low: '80', high: '160' },
       { name: 'Drain valve replacement', low: '150', high: '300' },
       { name: 'T&P relief valve replacement', low: '150', high: '300' },
@@ -63,448 +74,436 @@ const schema = [
       { name: 'Flex connector replacement', low: '150', high: '350' },
       { name: 'Thermal expansion tank installation', low: '250', high: '500' },
       { name: 'Emergency shutdown and tank drain-down', low: '150', high: '400' },
-    ],
+    ] : undefined,
   }),
   breadcrumbSchema(crumbs),
   faqSchema(faqs),
 ];
 ---
 <Base
-  title="Water Heater Leak Repair Rocklin, CA | Same-Day Service"
-  description={`Water heater leaking in Rocklin, CA? We trace leaking valves, fittings, connections and tanks, and price the repair first. Call ${site.phone}.`}
+  title="Water Heater Leak Repair in Rocklin, CA"
+  description="Water heater leaking in Rocklin, CA? Get professional leak diagnosis, valve and connection repairs, emergency guidance, and a written repair estimate."
   path="/water-heater-leak-repair-rocklin"
   schema={schema}
+  noindex={ownerPreview}
 >
   <Hero
-    eyebrow="Rocklin, CA · 95677 & 95765 · Leaks answered 24/7"
+    class="leak-repair-hero"
+    eyebrow={ownerPreview ? 'Rocklin, CA · 95677 & 95765 · Leaks answered 24/7' : 'Rocklin, CA · 95677 & 95765'}
     h1="Water Heater Leak Repair in Rocklin, CA"
-    lede="Water on the garage floor, a drip from the relief valve, or a damp patch under the tank? We trace exactly where it is coming from. Where it is repairable, we aim to stop the leak as soon as possible. Where it is not, we explain the replacement options clearly."
-    points={['Emergency shutdown guidance on the phone','Leak traced, not guessed','Written price before work','Repair or replace — honest answer']}
+    lede="Rocklin Water Heater Pros provides professional water heater leak repair in Rocklin, CA, for leaking tanks, relief valves, pipe connections, and tankless systems. We identify the source of the leak and explain whether repair or replacement is the right option."
+    ledeFollowup="Get emergency shutdown guidance, professional leak diagnosis, and a written repair estimate before work begins. Call to check same-day availability."
+    points={['Emergency shutdown guidance by phone', 'Accurate leak source diagnosis', 'Written price before work begins', 'Repair-first recommendations']}
     bg="/images/water-heater-leak-repair-rocklin-tightening-pipe-fitting.webp"
-    bgAlt="Plumber stopping a water heater leak in Rocklin, California"
+    bgAlt="Technician tightening a water heater supply fitting"
+    secondaryLabel="Schedule Leak Repair"
+    feeLine={ownerPreview ? 'Free leak repair quotes · $80–$160 diagnosis credited toward approved repair' : 'Ask about the on-site diagnostic fee when booking.'}
     form={false}
     center
-    feeLine="Free leak repair quotes · $80–$160 diagnosis credited toward approved repair"
   />
 
   <Breadcrumbs items={crumbs} />
 
   <SvcAbout
-    heading="What water heater leak repair actually covers"
+    heading="Professional Water Heater Leak Repair Services in Rocklin, CA"
     img="/images/water-heater-leak-repair-rocklin-old-tank-pipework.webp"
-    alt="Water heater pipework, valves and pressure gauge of the kind that starts weeping in older Rocklin, CA homes"
+    alt="Water heater supply fittings, valves, and pressure gauge"
     ticks={[
-      'The source traced on the unit rather than guessed from the puddle',
-      'Written price before anything is touched',
-      'Valves, nipples, flex lines, gaskets and expansion tanks carried on the van',
-      'A straight answer when the tank itself is the problem',
+      'Leak source traced directly on the equipment',
+      'Written repair estimate before work begins',
+      ownerPreview ? 'Common valves, nipples, flex lines, gaskets, and expansion tanks carried on service vehicles' : 'Serviceable valves, connections, and seals assessed',
+      'Clear repair-versus-replacement recommendations',
     ]}
     ctaLabel="Get a written price →"
     ctaHref="/contact-us"
   >
-    <p>
-      A water heater leak can cause additional water damage the longer it goes unaddressed.
-      Almost every call starts the same way: someone walks into the garage, finds a puddle, and
-      assumes the worst. In fairness that is the right instinct — but it is wrong more often than
-      it is right. Many water heater leaks come from valves and fittings rather than the tank itself.
-      These issues may be repairable without replacing the entire unit. A leak from the tank
-      body, however, usually means replacement is necessary.
-    </p>
-    <p>
-      The difference between those two outcomes is a few hundred dollars versus a few thousand, so
-      it is worth getting an actual diagnosis rather than a guess over the phone. That is what this
-      visit is. We find the source, show it to you, and give you the written number for the fix
-      before we touch anything. If the answer is that the tank is gone, we say so plainly and put
-      the <a href="/water-heater-replacement-rocklin">replacement</a> figure next to it, so you can
-      decide with both numbers in front of you.
-    </p>
-    <p>
-      We answer the phone around the clock, and we provide water heater leak diagnosis and repair
-      for Rocklin homeowners, including emergency service when we have availability. If you have
-      shut the inlet valve and the heat, you have already done the part that limits the damage.
-      Everything after that can be done properly rather than in a panic.
-    </p>
+    <p>Rocklin Water Heater Pros provides residential water heater leak repair throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers identify leaks in gas, electric, and tankless water heating systems.</p>
+    <p>Water around the equipment may come from a relief valve, drain valve, supply connection, heating element gasket, or expansion tank. These parts can often be serviced if the storage tank is sound.</p>
+    <p>We trace the leak, assess water pressure and equipment condition, and explain the recommended <a href="/">water heater repair</a>. If the storage tank has corroded through, we review <a href="/water-heater-replacement-rocklin">water heater replacement options</a> and provide a written estimate before work.</p>
+    <p>{ownerPreview ? 'Our emergency phone line is available 24/7. ' : ''}Call for safe shutdown guidance and to check same-day diagnostic and repair availability.</p>
   </SvcAbout>
 
-  <NumCards
-    kicker="Our standard"
-    heading="Why Rocklin Homeowners Call Us About Leaks"
-    intro="Gravity makes every leak look like a bottom-of-tank leak if you start at the floor, so the diagnosis comes before the price and the price comes before the work."
+  <section class="section">
+    <div class="wrap prose prose--wide">
+      <div class="card" style="border-left:5px solid var(--red);background:#fff6f4">
+        <h2 id="emergency-leak-repair" style="margin-top:0">Emergency Water Heater Leak Repair in Rocklin, CA</h2>
+        <p style="margin:10px 0 0">An active water heater leak can damage flooring, walls, and belongings. Call for shutdown guidance and to check technician availability. Only attempt to isolate the water or energy supply if controls are safely accessible, there is no gas odor or suspected gas leak, and there is no electrical hazard.</p>
+        <ol class="steps" style="margin-top:14px">
+          <li><strong>Shut Off the Cold Water Supply</strong> If the cold inlet valve is safely accessible, close it to limit water feeding the leak. A safely accessible main shutoff may also work. If neither can be reached safely, leave the equipment alone and call a qualified professional.</li>
+          <li><strong>Safely Isolate the Energy Supply</strong> If the area and controls are dry and safely accessible, follow the manufacturer’s shutdown instructions. For electric units, switch off the correct breaker only if you can reach and operate the dry panel safely. Do not operate gas controls if you smell gas. Do not run a leaking heater that may be losing its water supply.</li>
+          <li><strong>Do Not Open the Relief Valve or Drain Valve</strong> Keep away from steam, hot water, and wet electrical equipment. Do not operate the relief valve or drain a hot heater. Never cap or plug the relief valve or its discharge pipe. Keep children and pets clear.</li>
+        </ol>
+        <p class="note"><strong>If you smell gas or suspect carbon monoxide, leave immediately.</strong> Avoid operating switches or creating flames. Call 911 from a safe location and notify your gas utility if you suspect a leak. Contact us after responders confirm the area is safe.</p>
+        <p style="margin:16px 0 0"><a class="btn" href={site.phoneHref}>Active leak? Call {site.phone} now</a></p>
+        <p style="margin-bottom:0">Once the area is safe, move belongings away from the water and photograph damage for your records. Call us for guidance if you’re unsure about the next step.</p>
+      </div>
+    </div>
+  </section>
+
+  <ProblemsBand
+    heading="Common Water Heater Leak Problems We Repair"
+    intro="Water can follow fittings, pipes, and the heater jacket before reaching the floor. We trace the source before recommending repair or replacement."
+    ctaLabel="Ask a technician →"
     items={[
-      { title: 'Licensed & insured', text: `Licensed and fully insured, and every replacement permitted through the City of Rocklin.` },
-      { title: 'We tell you if it is the tank', text: 'No sealant tricks, no patching a perforated vessel to get you through the week. If it is terminal you hear it on the first visit.' },
-      { title: 'Parts on the van', text: 'Relief valves, drain valves, nipples, flex lines, gaskets and expansion tanks — so most leak calls finish the same day.' },
-      { title: 'Price before work', text: 'A written number you approve, and an invoice that matches it. The diagnostic fee is credited against the repair.' },
+      { title: 'Water Heater Leaking From the Top or Bottom', text: 'A puddle near the base may start at a supply connection, valve, element gasket, condensation, or the storage tank itself. We inspect the equipment to pinpoint the source.' },
+      { title: 'Water Heater Relief Valve Keeps Leaking', text: 'A relief valve can discharge because of high temperature, pressure, thermal expansion, or valve failure. We check the underlying condition before recommending a repair.' },
+      { title: 'Water Heater Leaking From the Tank Body', text: 'A confirmed leak through the storage pressure vessel generally requires replacement. We distinguish tank failure from repairable external leaks before recommending work.' },
     ]}
   />
 
-  <ProcessSteps
-    heading="How we find the leak"
-    img="/images/water-heater-leak-repair-rocklin-tightening-pipe-fitting.webp"
-    alt="Plumber tightening a pipe fitting to stop a water heater leak in Rocklin, California"
-    steps={[
-      { title: 'Make it safe', text: 'Water off, gas or breaker off, area cleared. If the tank is scalding we let it cool or drain it down safely rather than working around it.' },
-      { title: 'Dry everything and start at the top', text: 'We towel the whole unit down, then work from the inlet and outlet nipples, unions and flex lines downward. A dry jacket shows a fresh drip within minutes.' },
-      { title: 'Test the pressure', text: 'A gauge on a hose bibb tells us static street pressure and whether thermal expansion is spiking it. Anything over about 80 psi is above the commonly recommended residential limit and needs looking at. High pressure and thermal expansion can both cause T&P discharge. The pressure, expansion tank and relief valve must be checked to identify the actual cause. Depending on the diagnosis, the fix may involve a pressure-reducing valve, expansion tank correction or relief valve replacement.' },
-      { title: 'Check the T&P and the expansion tank', text: 'We confirm the relief valve seats, that the discharge pipe is routed to code, and tap-test the expansion tank — a waterlogged one is doing nothing at all.' },
-      { title: 'Inspect the pan, the base ring and the flue', text: 'Rust staining on the base, a stained pan and corrosion around the burner skirt tell us how long this has been going on and whether the tank is still sound.' },
-      { title: 'Verdict in plain English', text: 'Repairable, repairable but not worth it, or terminal. Written price either way, and the decision is yours.' },
+  <section class="section">
+    <div class="wrap prose prose--wide">
+      <div class="sec-head">
+        <div><p class="kicker">Leak sources</p><h2 style="margin:0">Common Causes of Water Heater Leaks</h2></div>
+        <p class="sec-head__intro">The source matters more than where the water collects. We follow the water back to the part or surface where it starts.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card"><h3>Temperature and Pressure Relief Valve Leaks</h3><p>Excess temperature or pressure, thermal expansion, mineral deposits, or a faulty valve can cause discharge. We identify the cause before replacing the valve.</p></article>
+        <article class="card"><h3>Water Heater Drain Valve Leaks</h3><p>Worn seals, sediment, or damage can cause a drain valve to seep, including after a flush. We replace failed drain valves on serviceable heaters.</p></article>
+        <article class="card"><h3>Inlet and Outlet Connection Leaks</h3><p>Corrosion, deteriorated threads, or a damaged nipple can cause water to run down from the top. We check the connection and the condition of the tank around it.</p></article>
+        <article class="card"><h3>Unions and Flexible Supply Line Leaks</h3><p>Loose, split, deteriorated, or corroded connectors can leak. Water may travel along piping and behind straps before appearing at the base.</p></article>
+        <article class="card"><h3>Condensation Around the Water Heater</h3><p>Moisture can form on cold piping or equipment surfaces in some conditions. Persistent moisture or a growing puddle needs diagnosis.</p></article>
+        <article class="card"><h3>Water Heater Tank Body Leaks</h3><p>A confirmed leak through the steel storage vessel generally calls for <a href="/water-heater-replacement-rocklin">water heater replacement</a>. A puddle alone does not confirm tank failure.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <PricingFactors
+    heading="How Much Does Water Heater Leak Repair Cost in Rocklin, CA?"
+    range={ownerPreview ? '$150–$650 for most leak repairs' : 'Request a written estimate based on the leak source'}
+    factors={[
+      { title: 'Which Water Heater Component Is Leaking', text: 'A drain valve or relief valve replacement sits at the low end. Nipples, unions, flex connectors and electric element gaskets sit in the middle.' },
+      { title: 'Whether the Underlying Cause Requires Repair', text: 'High pressure, thermal expansion, temperature control problems, or a faulty valve can change the repair. We assess whether expansion tank or pressure-reducing valve work is appropriate.' },
+      { title: 'Water Heater Location and Accessibility', text: 'Garages, utility closets, and upstairs platforms present different access requirements. Tight spaces and applicable code upgrades can affect labor and scope.' },
     ]}
-  />
+  >
+      <p slot="intro">{ownerPreview ? 'Most leak repairs range from $150 to $650. Phone estimates are free. On-site diagnosis and pressure testing cost $80 to $160, credited toward an approved repair. A typical tank replacement ranges from $1,400 to $3,600.' : 'The cost depends on the source of the leak, equipment condition, parts, labor, and access. We provide a written estimate so you can review the scope before approving work.'}</p>
+      <h3>Water Heater Leak Repair Costs in Rocklin, CA</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
+            The written estimate identifies included parts, labor, and any additional costs. Exact pricing depends on the equipment, access, and applicable installation requirements.
+          </caption>
+          <thead><tr><th scope="col">Leak repair job</th><th scope="col">{ownerPreview ? 'Typical range' : 'Service estimate'}</th></tr></thead>
+          <tbody>
+            <tr><td>On-site leak diagnosis &amp; pressure test{ownerPreview && ' (credited toward approved repair)'}</td><td>{ownerPreview ? '$80 – $160' : 'See written estimate'}</td></tr>
+            <tr><td>Drain valve replacement</td><td>{ownerPreview ? '$150 – $300' : 'See written estimate'}</td></tr>
+            <tr><td>T&amp;P relief valve replacement</td><td>{ownerPreview ? '$150 – $300' : 'See written estimate'}</td></tr>
+            <tr><td>Flex connector / supply line replacement</td><td>{ownerPreview ? '$150 – $350' : 'See written estimate'}</td></tr>
+            <tr><td>Inlet or outlet nipple / union repair</td><td>{ownerPreview ? '$180 – $450' : 'See written estimate'}</td></tr>
+            <tr><td>Electric element &amp; gasket replacement</td><td>{ownerPreview ? '$180 – $450' : 'See written estimate'}</td></tr>
+            <tr><td>Thermal expansion tank fitted</td><td>{ownerPreview ? '$250 – $500' : 'See written estimate'}</td></tr>
+            <tr><td>Pressure-reducing valve fitted</td><td>{ownerPreview ? '$350 – $650' : 'See written estimate'}</td></tr>
+            <tr><td>Drain pan &amp; drain line installed</td><td>{ownerPreview ? '$250 – $600' : 'See written estimate'}</td></tr>
+            <tr><td>Emergency shutdown &amp; drain-down</td><td>{ownerPreview ? '$150 – $400' : 'See written estimate'}</td></tr>
+            <tr><td>Typical tank replacement (unit + labor + permit)</td><td>{ownerPreview ? '$1,400 – $3,600' : 'See written estimate'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        {ownerPreview && 'These are estimated company service ranges. '}Confirm whether emergency shutdown and drain-down are included in the diagnostic charge or priced separately before approving work.
+      </p>
+  </PricingFactors>
 
   <NumCards
     kicker="What is included"
-    heading="What we can put right on the first visit"
-    intro="Everything bolted to the outside of a water heater is a part, and parts get replaced — normally on the first visit, because we carry them on the van."
+    heading="Water Heater Leak Repair Services We Provide"
+    intro={ownerPreview ? 'Our service vehicles carry commonly used repair components. Many external leaks can be repaired during the initial visit depending on equipment, parts, and required work.' : 'External leaks can often be repaired. First-visit completion depends on the equipment, diagnosis, parts availability, and required work.'}
     items={[
-      { title: 'Relief and drain valves', text: 'A discharging T&P valve or a weeping drain spigot. Both are repairable, and so is the pressure or temperature problem behind a relief valve that keeps opening.' },
-      { title: 'Nipples, unions and flex lines', text: 'The threaded connections on top, the braided or corrugated supply lines and their unions. A classic top-down leak that masquerades as a tank failure.' },
-      { title: 'Element gaskets on electric units', text: 'The fiber seals behind the upper and lower elements harden with age and heat cycling. Replacing the element and gasket rescues an otherwise healthy tank.' },
-      { title: 'Expansion tanks and pressure control', text: 'A waterlogged expansion tank or high incoming street pressure works every joint in the system. A correctly charged tank, and a pressure-reducing valve where the pressure needs it.' },
+      { title: 'Relief Valve and Drain Valve Replacement', text: 'We diagnose leaking or discharging relief valves and damaged drain valves. Where relevant, we assess underlying temperature, pressure, or thermal expansion issues before completing the repair.' },
+      { title: 'Water Heater Pipe and Supply Connection Repairs', text: 'We repair or replace leaking nipples, unions, flexible supply connectors, and other serviceable connections.' },
+      { title: 'Electric Water Heater Element and Gasket Replacement', text: 'We identify leaks at heating element seals and replace affected components where the storage tank remains serviceable.' },
+      { title: 'Expansion Tank and Water Pressure Repairs', text: 'We assess incoming pressure, thermal expansion, expansion tank condition, and pressure-reducing valve requirements before recommending corrective work.' },
     ]}
     alt_bg={true}
   />
 
   <section class="section">
     <div class="wrap prose prose--wide">
-      <div class="card" style="border-left:5px solid var(--red);background:#fff6f4">
-        <h2 style="margin-top:0">Leaking right now? Make it safe first.</h2>
-        <p style="margin:10px 0 0">
-          Only do the following if you can reach the heater safely and there is no gas smell, no
-          electrical hazard and no standing water near electrical equipment. If you smell gas, leave
-          the property and call your gas utility or 911 from a safe place. Do not touch wet
-          electrical equipment — call us and we will talk you through it.
-        </p>
-        <ol class="steps" style="margin-top:14px">
-          <li><strong>Close the cold inlet valve</strong> It is the handle or lever on the cold pipe entering the top of the heater. Turn it clockwise until it stops, or a quarter turn if it is a lever. That cuts the supply feeding the leak. If you cannot find it, shut the main house valve instead.</li>
-          <li><strong>Turn the heat off</strong> Gas unit: if it is safe to reach and operate, turn the gas control dial to OFF. Do not attempt this if you smell gas; leave the property and call your gas utility or 911 from a safe location. Electric unit: switch off the water heater breaker in the panel. Never let a tank keep firing while it is emptying — a dry-fired burner or element is a damaged unit at best.</li>
-          <li><strong>Leave the T&amp;P valve alone</strong> If the water is hot or steaming, do not lift the test lever on the relief valve and do not try to open the drain valve. You will get scalded. Let it cool, keep people and pets clear, and call us.</li>
-        </ol>
-        <p style="margin:16px 0 0"><a class="btn" href={site.phoneHref}>Active leak? Call {site.phone} now</a></p>
-        <p class="note" style="margin:10px 0 0">We can talk you through the safe shutdown steps while help is on the way.</p>
-        <p style="margin-bottom:0">
-          Then move anything that can be damaged — boxes, carpet, stored belongings — out of the path of
-          the water, and take a few photos before anyone mops up. Those photos matter if you end up making
-          an insurance claim. <a href={site.phoneHref}>Call {site.phone}</a> and we will talk you through
-          the rest.
-        </p>
-      </div>
-
       <div class="sec-head">
-        <div>
-          <p class="kicker">Leak sources</p>
-          <h2 style="margin:0">Where Water Heater Leaks Come From — and What Each One Means</h2>
-        </div>
-        <p class="sec-head__intro">
-          Water travels: a leak at the top runs down the jacket and shows at the base, which is why
-          sound tanks get condemned.
-        </p>
+        <div><p class="kicker">Gas units</p><h2 id="gas" style="margin:0">Gas Water Heater Leak Repair in Rocklin, CA</h2></div>
+        <p class="sec-head__intro">Gas water heaters can leak water at supply connections, relief or drain valves, or through the storage tank. Condensation can also leave moisture. We trace where the water starts and assess whether the equipment remains serviceable.</p>
       </div>
-
-      <div class="grid grid--3">
-        <article class="card">
-          <h3>T&amp;P valve discharge</h3>
-          <p>
-            A T&amp;P valve may discharge because of excessive temperature or pressure, thermal
-            expansion, or a faulty or scaled valve that cannot reseat properly. The underlying
-            cause needs to be identified before replacing the valve.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Drain valve</h3>
-          <p>
-            A weep from the spigot at the bottom front, often right after a DIY flush. Plastic
-            valves stop sealing once sediment passes the washer. Cheap, same-visit repair.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Inlet and outlet nipples</h3>
-          <p>
-            Dissimilar metals plus water means galvanic corrosion, and the dielectric nipples give
-            up. A top-down leak routinely mistaken for tank failure. Repairable.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Unions and flex connectors</h3>
-          <p>
-            Braided or corrugated supply lines loosen, split or corrode. The easiest leak to fix and
-            the most often missed — it hides behind the straps.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Condensation, not a leak</h3>
-          <p>
-            Beads on cold piping and the jacket on a cold morning, or a refilled tank sweating.
-            General dampness, not a growing wet spot.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Bottom of the tank</h3>
-          <p>
-            Clean water under the center with nothing wet above it. The glass lining has failed and
-            the steel is rusting through — no sealant, weld or patch is a legitimate repair.
-            <a href="/water-heater-replacement-rocklin">Replacement →</a>
-          </p>
-        </article>
-      </div>
+      <p>Water near a burner compartment, gas control, or venting needs professional assessment. We perform applicable operating and safety checks after the approved <a href="/">water heater repair</a>. For gas odor or suspected carbon monoxide, follow the <a href="#emergency-leak-repair">emergency guidance above</a>.</p>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Electric units</p>
-          <h2 id="electric" style="margin:0">Electric Water Heater Leak Repair in Rocklin</h2>
-        </div>
-        <p class="sec-head__intro">
-          Two leak points gas units do not have, and one hazard worth respecting.
-        </p>
+        <div><p class="kicker">Electric units</p><h2 id="electric" style="margin:0">Electric Water Heater Leak Repair in Rocklin, CA</h2></div>
+        <p class="sec-head__intro">Electric units can leak at heating element gaskets, supply connections, relief or drain valves, or the tank. Water reaching an electrical compartment can create a shock hazard.</p>
       </div>
-
       <div class="twoup">
         <article>
-          <h3>The element gaskets</h3>
+          <h3>Electric Heating Element and Gasket Leaks</h3>
           <ul class="ticks ticks--dark">
-            <li>Fiber seals behind both elements harden with age and heat cycling</li>
-            <li>First sign is a rust-colored streak below an access panel</li>
-            <li>Left alone, the seep becomes a trickle down to the floor</li>
-            <li><strong>Element and gasket replaced — a cheap fix that rescues a healthy tank</strong></li>
+            <li>Heating element seals can deteriorate with age and use</li>
+            <li>Moisture or rust staining near an access panel can indicate a leak</li>
+            <li>Water can run down the jacket and collect at the base</li>
+            <li><strong>We replace serviceable heating elements and gaskets when appropriate</strong></li>
           </ul>
         </article>
         <article>
-          <h3>Before you pull a panel off</h3>
+          <h3>Electrical Safety Around a Leaking Water Heater</h3>
           <ul class="ticks ticks--dark">
-            <li><strong>Switch the water heater breaker off at the panel first</strong></li>
-            <li>Water inside the jacket runs across live element terminals and the thermostat</li>
-            <li>If the access panel is already wet, do not touch it</li>
-            <li>Kill the breaker, shut the cold inlet valve, leave it to us</li>
+            <li>Leave electrical access panels in place</li>
+            <li>Do not touch wet electrical equipment</li>
+            <li>Operate the breaker only if you can safely reach and operate the dry panel</li>
+            <li>Contact a qualified professional to inspect the leak</li>
           </ul>
         </article>
       </div>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Tankless</p>
-          <h2 id="tankless" style="margin:0">Tankless Water Heater Leak Repair in Rocklin</h2>
-        </div>
-        <p class="sec-head__intro">
-          No storage vessel to rust through, so most tankless leaks are repairable.
-        </p>
+        <div><p class="kicker">Tankless</p><h2 id="tankless" style="margin:0">Tankless Water Heater Leak Repair in Rocklin, CA</h2></div>
+        <p class="sec-head__intro">Repairability depends on the leak source, equipment condition, compatible parts, and warranty coverage.</p>
       </div>
-
       <div class="twoup">
         <article>
-          <h3>Where tankless units leak</h3>
+          <h3>Common Tankless Water Heater Leak Sources</h3>
           <ul class="ticks ticks--dark">
-            <li>Isolation valves and service ports left part-open after a descale</li>
-            <li>Pressure relief valve, or the cold and hot fittings on the manifold</li>
-            <li>A split internal water line after a freeze, or the condensate trap</li>
-            <li><strong>A cracked heat exchanger — usually a covered part inside warranty</strong></li>
+            <li>Isolation valves and service ports</li>
+            <li>Relief valves and water connections</li>
+            <li>Internal water lines and condensate components</li>
+            <li><strong>Damaged or leaking heat exchangers</strong></li>
           </ul>
         </article>
         <article>
-          <h3>Scale is usually behind it</h3>
+          <h3>Mineral Buildup and Other Causes of Tankless Leaks</h3>
           <ul class="ticks ticks--dark">
-            <li>Hard water deposits raise pressure and temperature inside the exchanger</li>
-            <li>That stresses seals which would otherwise have lasted years longer</li>
-            <li><strong>Leaking and never descaled? The two are related</strong></li>
-            <li>Error codes and descaling: <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair</a></li>
+            <li>Scale can restrict flow and reduce heat transfer</li>
+            <li>Seal deterioration, corrosion, freezing, and other damage can contribute</li>
+            <li>Maintenance and descaling follow the model’s requirements</li>
+            <li>We review manufacturer warranty coverage and equipment condition</li>
           </ul>
         </article>
       </div>
-      <div class="callout">
-        <p>
-          A cracked exchanger or major internal failure can still make replacement the better option
-          — model, warranty and repair cost decide it.
-        </p>
-      </div>
+      <div class="callout"><p>Explore <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair</a> for a serviceable component. When exchanger damage or major internal failure makes repair uneconomical, compare <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement</a>.</p></div>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Repair or terminal</p>
-          <h2 style="margin:0">What Is Repairable and What Is Terminal</h2>
-        </div>
-        <p class="sec-head__intro">
-          We would far rather sell a $200 valve than a $2,500 tank. A physical distinction, not a
-          sales one.
-        </p>
+        <div><p class="kicker">Repair or replacement</p><h2 style="margin:0">Can a Leaking Water Heater Be Repaired or Does It Need Replacement?</h2></div>
+        <p class="sec-head__intro">We identify the leak source and assess equipment condition before recommending component repair or complete replacement.</p>
       </div>
-
       <div class="twoup">
         <article>
-          <h3>Repairable — parts on the van</h3>
+          <h3>Water Heater Leaks That May Be Repairable</h3>
           <ul class="ticks ticks--dark">
-            <li>Relief valves, drain valves, nipples, unions and flex lines</li>
-            <li>Element gaskets, isolation valves and condensate traps</li>
+            <li>Relief valves, drain valves, nipples, unions, and flexible supply lines</li>
+            <li>Heating element gaskets, isolation valves, and condensate components</li>
             <li>Expansion tanks and pressure-reducing valves</li>
-            <li><strong>Normally finished on the first visit</strong></li>
+            <li><strong>First-visit repair when the right parts are available and conditions allow</strong></li>
           </ul>
         </article>
         <article>
-          <h3>Terminal — the tank itself</h3>
+          <h3>When Water Heater Replacement May Be Necessary</h3>
           <ul class="ticks ticks--dark">
-            <li>Steel vessel, thin glass lining, sacrificial anode rod protecting it</li>
-            <li>Anode spent, lining pinholes, steel corroding from the inside out</li>
-            <li><strong>Epoxy, patch kits and tightened fittings fix none of it</strong></li>
-            <li>Replacement brings the code upgrades — strapping, T&amp;P discharge, pan and drain line, expansion tank</li>
+            <li>Steel storage tanks may use a glass lining and sacrificial anode for corrosion protection</li>
+            <li>Anode deterioration and damage to the lining can allow internal corrosion</li>
+            <li><strong>A failed pressure vessel calls for replacement and cannot be safely patched</strong></li>
+            <li>Applicable seismic restraint, relief discharge, drain pan, drainage, and expansion requirements need review</li>
           </ul>
         </article>
       </div>
-      <div class="callout">
-        <p>
-          Age is the tiebreaker. Under eight years, repair the fitting. Past twelve, if the repair is
-          over about half the cost of a new install, replace it before it fails on a weekend.
-        </p>
-      </div>
+      <div class="callout"><p>A younger tank with a serviceable external part may be a good repair candidate. Around 12 years or older, compare warranty, condition, and remaining service life. A repair approaching half the installed cost warrants comparing options. A hypothetical $200 valve repair versus a $2,500 replacement illustrates the difference. See <a href="/water-heater-replacement-rocklin">water heater replacement</a> if the tank has failed.</p></div>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Water damage</p>
-          <h2 style="margin:0">Why a Small Leak Turns Into a Big Bill</h2>
-        </div>
-        <p class="sec-head__intro">
-          Where the heater sits decides what a slow drip costs you.
-        </p>
+        <div><p class="kicker">Water damage</p><h2 style="margin:0">How Water Heater Leaks Can Cause Property Damage</h2></div>
+        <p class="sec-head__intro">Water can travel beyond the heater’s location and damage nearby materials, especially if the leak goes unnoticed.</p>
       </div>
-
       <div class="grid grid--3">
-        <article class="card">
-          <h3>Garage on a slab</h3>
-          <p>Hard floor, usually a drain nearby. The good scenario — you spot it early and nothing valuable gets wet.</p>
-        </article>
-        <article class="card">
-          <h3>Utility closet or laundry room</h3>
-          <p>Often no pan, a pan with no drain line, or one that rusted out years ago. Remediation on a wall cavity costs more than the heater did.</p>
-        </article>
-        <article class="card">
-          <h3>Upstairs platform</h3>
-          <p>Water wicks under laminate and engineered wood and reaches the subfloor long before anyone notices a smell.</p>
-        </article>
+        <article class="card"><h3>Water Heater Leaks in Garages</h3><p>A concrete floor may limit some damage. Water can still reach stored belongings, drywall, and adjoining rooms. Some garages have no floor drain.</p></article>
+        <article class="card"><h3>Utility Closet and Laundry Room Leaks</h3><p>Water can damage flooring, cabinetry, and walls. A drain pan and clear, appropriately routed drain line can help contain some leaks.</p></article>
+        <article class="card"><h3>Upstairs Water Heater Leaks</h3><p>Water can move beneath flooring into the subfloor and reach rooms below, even when little is visible around the heater.</p></article>
       </div>
-      <div class="callout">
-        <p>
-          A slow leak is also the kind insurers push back on, because it was gradual. Call the day you
-          see water and keep the problem at the cost of a valve.
-        </p>
-      </div>
+      <div class="callout"><p>Insurance coverage depends on the policy, cause, exclusions, and circumstances. Sudden water damage and gradual leakage may be treated differently. Contact your insurer for policy-specific guidance.</p></div>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Prevention</p>
-          <h2 style="margin:0">Stopping the Next One</h2>
-        </div>
-        <p class="sec-head__intro">
-          Leaks are mostly a maintenance story — three checks, about the cost of one valve repair.
-        </p>
+        <div><p class="kicker">Prevention</p><h2 style="margin:0">How to Reduce the Risk of Future Water Heater Leaks</h2></div>
+        <p class="sec-head__intro">Regular maintenance can help identify sediment buildup, corrosion, deteriorating parts, and excessive pressure.</p>
       </div>
-
       <div class="grid grid--3">
-        <article class="card">
-          <h3>Annual flush</h3>
-          <p>Sediment traps heat against the bottom of the tank and accelerates corrosion. Flushing it out is the biggest single win.</p>
-        </article>
-        <article class="card">
-          <h3>Anode rod check</h3>
-          <p>A consumable part nobody thinks about. Once it is spent, the glass lining takes the abuse instead.</p>
-        </article>
-        <article class="card">
-          <h3>Pressure and pan</h3>
-          <p>High street pressure works every joint. We read static pressure, tap-test the expansion tank and check the pan drains.</p>
-        </article>
+        <article class="card"><h3>Water Heater Flushing and Sediment Removal</h3><p>We provide model-appropriate water heater flushing and sediment removal based on the equipment type, manufacturer recommendations, water conditions, and maintenance history.</p></article>
+        <article class="card"><h3>Anode Rod Inspection</h3><p>We inspect sacrificial anode rods in compatible storage water heaters and recommend replacement where appropriate, based on equipment condition, manufacturer specifications, and maintenance history.</p></article>
+        <article class="card"><h3>Water Pressure, Expansion Tank, and Drain Pan Checks</h3><p>We measure static pressure, assess expansion tank condition with appropriate testing, and check the pan’s drainage path.</p></article>
       </div>
-
-      <p class="note" style="margin-top:26px">
-        Unit still healthy? See <a href="/water-heater-maintenance-rocklin">water heater maintenance
-        in Rocklin</a>. Already failed? The
-        <a href="/water-heater-replacement-rocklin">replacement page</a> covers sizing, permits and
-        code-compliant installs. Not sure? Start with <a href="/">water heater repair</a>.
-      </p>
+      <p class="note" style="margin-top:26px">See <a href="/water-heater-maintenance-rocklin">water heater maintenance</a> for preventive servicing, <a href="/water-heater-replacement-rocklin">water heater replacement</a> for a failed tank, or <a href="/">water heater repair</a> for other faults.</p>
     </div>
   </section>
 
+  <NumCards
+    kicker="Our standard"
+    heading="Why Choose Rocklin Water Heater Pros for Leak Repair?"
+    intro="We trace the leak, explain the options, and provide a written estimate before you approve the work."
+    items={[
+      { title: ownerPreview ? 'Licensed and Insured Water Heater Specialists' : 'Water Heater Leak Specialists', text: ownerPreview
+        ? 'Our licensed and insured specialists diagnose and repair leaks and coordinate applicable replacement permits with the City of Rocklin.'
+        : 'We diagnose leaks on gas, electric, and tankless equipment and review applicable Rocklin requirements when replacement is needed.' },
+      { title: 'Accurate Leak Diagnosis and Repair-First Recommendations', text: 'We distinguish repairable valves and connections from confirmed tank failure. We recommend replacement when the pressure vessel has failed.' },
+      { title: ownerPreview ? 'Common Water Heater Repair Parts on Our Vehicles' : 'Serviceable Water Heater Components', text: ownerPreview
+        ? 'We carry commonly used relief valves, drain valves, nipples, flexible supply lines, gaskets, and expansion tanks to support efficient repairs.'
+        : 'We assess relief and drain valves, connections, gaskets, and expansion tanks, then confirm what parts and work the equipment needs.' },
+      { title: 'Written Repair Estimates Before Work', text: 'We provide a written estimate before work begins.' + (ownerPreview ? ' The diagnostic fee is credited toward approved repairs, and the invoice reflects the agreed scope and price.' : '') },
+    ]}
+  />
+
+  <ProcessSteps
+    heading="Our Water Heater Leak Diagnosis and Repair Process"
+    img="/images/water-heater-leak-repair-rocklin-tightening-pipe-fitting.webp"
+    alt="Technician tightening a water heater supply fitting"
+    steps={[
+      { title: 'Safe Equipment Isolation', text: 'We assess the area and isolate water and energy as appropriate. We let the equipment cool or arrange safe drain-down before inspection.' },
+      { title: 'Trace the Source of the Leak', text: 'We inspect the inlet and outlet fittings, nipples, unions, flexible supplies, valves, and heater jacket to locate the source.' },
+      { title: 'Water Pressure and Thermal Expansion Testing', text: 'We measure static water pressure and assess thermal expansion where relevant. Static pressure above 80 psi may require corrective action under applicable plumbing requirements. We review pressure, relief valve, and expansion tank conditions before recommending a repair.' },
+      { title: 'Relief Valve and Expansion Tank Assessment', text: 'We evaluate valve operation, discharge piping, and expansion tank condition using appropriate tests to distinguish pressure and thermal expansion problems from a failed component.' },
+      { title: 'Tank, Drain Pan, and Equipment Condition Inspection', text: 'We examine the tank exterior, base, drain pan, corrosion, and burner or venting components where applicable to determine whether the equipment is serviceable.' },
+      { title: 'Written Repair or Replacement Recommendation', text: 'We explain where the leak starts, equipment condition, repair or replacement options, and costs. You review the written estimate before approving work.' },
+    ]}
+  />
+
   <BeforeAfter
     serviceLabel="Water heater leak repair"
-    heading="Typical jobs, before and after."
+    kicker="Illustrative examples"
+    heading="Common Water Heater Leak Repair Scenarios"
+    outcomeLabel="Diagnostic approach"
     items={[
       {
-        title: 'Water running from the relief valve',
-        before: 'A T&P valve dribbling into its discharge pipe near the floor — the valve reporting a fault rather than being one. A thermostat set too high, a waterlogged expansion tank or high street pressure behind it.',
-        after: 'Static pressure measured at a hose bibb, and the expansion tank tap-tested. Then the cause was fixed: a correctly charged tank, or a pressure-reducing valve where the incoming pressure needed one. Not another relief valve fitted on top of the same problem.',
+        title: 'Water Leaking From a Temperature and Pressure Relief Valve',
+        before: 'Water drips or flows from the temperature and pressure relief discharge line.',
+        after: 'Assess temperature, static pressure, thermal expansion control, and valve condition. Correct the underlying issue and replace a failed valve where needed.',
         img: '/images/water-heater-maintenance-rocklin-pressure-gauge-valves.webp',
-        alt: 'Pressure gauge and valves on water heater pipework in Rocklin, California',
+        alt: 'Pressure gauge and valves on water heater piping',
       },
       {
-        title: 'A weep from the drain valve after a flush attempt',
-        before: 'A plastic drain spigot at the bottom front that stopped sealing once sediment worked past the washer — often starting straight after a DIY flush.',
-        after: 'Valve replaced on the same visit at a fraction of the cost of a new unit, with the pan and drain line checked while the unit was isolated.',
+        title: 'Water Heater Drain Valve Leaking After Flushing',
+        before: 'A drain valve begins to seep after sediment is disturbed or a worn seal stops seating.',
+        after: 'Inspect the valve and seal, replace the serviceable valve if needed, and check the drain pan and drainage path.',
         img: '/images/water-heater-leak-repair-rocklin-tightening-pipe-fitting.webp',
-        alt: 'Plumber tightening a water heater pipe fitting in Rocklin, California',
+        alt: 'Technician tightening a water heater fitting',
       },
       {
-        title: 'A top-down leak mistaken for a failed tank',
-        before: 'A puddle at the base of an older tank with corroded nipples and unions above it — water tracking down the outside of the jacket, hidden behind the straps and an insulation wrap.',
-        after: 'Unit dried down and traced from the top, the corroded connections and flex lines replaced, and the tank kept. Where the water is instead coming from the body of the tank we say so plainly and quote the replacement.',
+        title: 'A Top-Down Leak Mistaken for Tank Failure',
+        before: 'Water leaking at an upper nipple, union, or flexible connector tracks down the jacket and pools near the base.',
+        after: 'Trace the water to the source and check the tank for separate signs of corrosion. Replace the leaking connection if the pressure vessel is sound.',
         img: '/images/water-heater-leak-repair-rocklin-old-tank-pipework.webp',
-        alt: 'Corroded water heater pipework and valves in a Rocklin, California home',
+        alt: 'Corroded water heater piping and valves',
       },
     ]}
   />
 
-  <ProblemsBand
-    heading="Common Water Heater Leak Problems We Repair"
-    intro="Where the water is coming from decides whether this is a valve or a new heater, so that is the first thing we establish."
-    ctaLabel="Ask a technician →"
+  <TrustProof
+    heading="Our Water Heater Leak Repair Standards"
+    kicker="Repair standards"
     items={[
-      { title: 'A puddle you cannot trace', text: 'Water travels, so a leak at the top of a tank appears at the base. We dry the unit down and work from the nipples, unions and flex lines downward rather than guessing from the floor.' },
-      { title: 'A T&P valve that keeps discharging', text: 'The valve is reporting excess temperature or pressure, a missing or waterlogged expansion tank, or high street pressure. Never cap or plug it — we diagnose the cause instead.' },
-      { title: 'A tank leaking from the body', text: 'Clean water under the center of the unit with nothing wet above it means the lining has failed and the steel is corroding through. No sealant or patch is a legitimate repair, so we price the replacement alongside it.' },
+      ownerPreview ? 'California Contractors State License Board licensing' : 'California contractor licensing can be verified through the CSLB',
+      ownerPreview ? 'General liability and workers’ compensation insurance' : 'Insurance documentation can be checked before work',
+      'Water heater specialization, including leak diagnosis and pressure assessment',
+      'Written estimates before work begins',
+      ownerPreview ? 'We coordinate applicable permits and attend required inspections through the City of Rocklin' : 'We review applicable permit and inspection requirements in Rocklin',
+      'Local Rocklin service across ZIP codes 95677 and 95765',
     ]}
   />
 
-  <PricingFactors
-    heading="What Affects Water Heater Leak Repair Cost?"
-    range="$150–$650 for most leak repairs, with an $80–$160 diagnosis fee credited toward an approved repair; tank replacement costs more."
-    factors={[
-      { title: 'Which component is leaking', text: 'A drain valve or relief valve replacement sits at the low end. Nipples, unions, flex connectors and electric element gaskets sit in the middle.' },
-      { title: 'Whether the underlying cause needs fixing too', text: 'A relief valve that keeps opening usually points at pressure. An expansion tank, or a pressure-reducing valve to bring static pressure down, sits at the top of the repair range.' },
-      { title: 'Access and location', text: 'Standard garage or utility-closet access is the straightforward case. Upstairs platforms, tight closets and full code upgrades sit higher.' },
-    ]}
-  >
-      <h2>What Water Heater Leak Repair Costs in Rocklin, CA</h2>
-      <div class="table-wrap">
-        <table>
-          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
-            Our estimated water heater leak repair prices in Rocklin, not verified market averages. Phone estimates are free; on-site leak diagnosis is charged and credited toward an approved repair. Replacement pricing depends on capacity, fuel type, access, disposal and any applicable code upgrades. Your written estimate identifies the included work and any additional charges before anything starts.
-          </caption>
-          <thead><tr><th scope="col">Leak repair job</th><th scope="col">Typical range</th></tr></thead>
-          <tbody>
-            <tr><td>On-site leak diagnosis &amp; pressure test (credited toward approved repair)</td><td>$80 – $160</td></tr>
-            <tr><td>Drain valve replacement</td><td>$150 – $300</td></tr>
-            <tr><td>T&amp;P relief valve replacement</td><td>$150 – $300</td></tr>
-            <tr><td>Flex connector / supply line replacement</td><td>$150 – $350</td></tr>
-            <tr><td>Inlet or outlet nipple / union repair</td><td>$180 – $450</td></tr>
-            <tr><td>Electric element &amp; gasket replacement</td><td>$180 – $450</td></tr>
-            <tr><td>Thermal expansion tank fitted</td><td>$250 – $500</td></tr>
-            <tr><td>Pressure-reducing valve fitted</td><td>$350 – $650</td></tr>
-            <tr><td>Drain pan &amp; drain line installed</td><td>$250 – $600</td></tr>
-            <tr><td>Emergency shutdown &amp; drain-down</td><td>$150 – $400</td></tr>
-            <tr><td>Typical tank replacement (unit + labor + permit)</td><td>$1,400 – $3,600</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">
-        Ranges reflect Rocklin and Placer County labor rates for 2026 and assume standard garage or
-        utility-closet access. Upstairs platforms, tight closets and full code upgrades sit higher.
-      </p>
-  </PricingFactors>
+  <Coverage
+    heading="Water Heater Leak Repair in Rocklin and Nearby Communities"
+    intro="Rocklin Water Heater Pros provides water heater leak repair throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers in Whitney Ranch, Stanford Ranch, Sunset Whitney, Springfield at Whitney Oaks, Clover Valley, and the Sierra College and Rocklin Commons areas."
+    nearbyNote={ownerPreview ? 'Water heater leak repair appointments are also available in Roseville, Loomis, Lincoln, Granite Bay, Citrus Heights, and Auburn. Call to confirm emergency service and appointment availability at your address.' : undefined}
+  />
+  {ownerPreview && <ReviewSlider kicker="Sample reviews for owner review" />}
 
-  <TrustProof />
-  <ReviewSlider />
-  <Faq items={faqs} heading="Water Heater Leak Questions Rocklin Homeowners Ask" />
+  <Faq items={faqs} heading="Frequently Asked Questions About Water Heater Leak Repair in Rocklin, CA" />
   <RelatedReading slugs={['signs-your-water-heater-is-failing', 'repair-or-replace-water-heater']} />
-
-  <RelatedServices exclude="/water-heater-leak-repair-rocklin" />
-  <Coverage service="Water heater leak repair" />
-  <CtaBand
-    heading="Water on the floor? Shut the inlet valve, then call us."
-    text="Same-day water heater leak repair across Rocklin and Placer County, with emergency callouts around the clock."
+  <RelatedServices
+    exclude="/water-heater-leak-repair-rocklin"
+    linkLabels={{
+      '/': 'Explore water heater repair services',
+      '/water-heater-replacement-rocklin': 'Explore water heater replacement services',
+      '/water-heater-installation-rocklin': 'Explore water heater installation services',
+      '/tankless-water-heater-repair-rocklin': 'Explore tankless water heater repair',
+    }}
+    descriptions={{
+      '/water-heater-replacement-rocklin': 'Compare equipment and sizing for an aging or failed storage tank.',
+      '/water-heater-installation-rocklin': 'Plan hot water systems for new locations, conversions, and relocations.',
+      '/tankless-water-heater-repair-rocklin': ownerPreview
+        ? 'Help with tankless error codes, mineral buildup, ignition faults, and flow sensors on supported Rinnai, Navien, Noritz, and Rheem models.'
+        : 'Help with tankless error codes, mineral buildup, ignition faults, and flow sensors. Check model support for Rinnai, Navien, Noritz, and Rheem.',
+    }}
   />
-  <ContactSection />
+
+  <CtaBand
+    heading="Schedule Your Water Heater Leak Repair in Rocklin, CA"
+    text="Noticed water around your water heater, leaking connections, or a relief valve that keeps discharging? Contact Rocklin Water Heater Pros for professional leak diagnosis, emergency shutdown guidance, and repair or replacement recommendations. Request a written estimate and check same-day availability for water heater leak repair in Rocklin, CA."
+    secondaryLabel="Schedule Leak Repair"
+  />
+  <ContactSection
+    heading="Request Your Water Heater Leak Repair"
+    intro="Tell us where you have noticed water around your heater, the equipment type, installation location, and whether the leak is active. We will contact you to discuss the symptoms, safe shutdown guidance, diagnostic fees, and appointment availability."
+    steps={[
+      'We call you back to discuss your water heater leak symptoms and installation access.',
+      'We confirm a preliminary price range and appointment arrival window.',
+      'You receive a written repair estimate before approving work.',
+    ]}
+    messageLabel="Tell us about your water heater leak"
+    messagePlaceholder="Example: Water pooling beneath a 50-gallon gas water heater in the garage. The relief valve is dripping, and the leak started this morning."
+    submitLabel="Request My Leak Repair"
+    showUnverifiedContactDetails={ownerPreview}
+  />
 </Base>
+
+<style is:global>
+  .hero.leak-repair-hero .wrap {
+    padding-block: clamp(32px, 5vw, 52px);
+  }
+
+  .leak-repair-hero .wrap > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .leak-repair-hero h1 {
+    margin: 0 0 12px;
+  }
+
+  .leak-repair-hero .eyebrow {
+    margin: 0 0 8px;
+  }
+
+  .hero.leak-repair-hero .lede {
+    max-width: 62ch;
+    margin: 0 auto;
+  }
+
+  .hero.leak-repair-hero .lede + .lede {
+    margin-top: 8px;
+  }
+
+  .hero.leak-repair-hero .cta {
+    margin-top: 18px;
+    gap: 10px 14px;
+  }
+
+  .leak-repair-hero .hero__fee {
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px auto 0;
+    text-align: center;
+  }
+
+  .hero.leak-repair-hero .trust {
+    max-width: 35rem;
+    margin: 16px auto 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    text-align: left;
+  }
+
+  @media (max-width: 480px) {
+    .hero.leak-repair-hero .cta {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 18rem;
+      margin-inline: auto;
+    }
+
+    .hero.leak-repair-hero .trust {
+      width: fit-content;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

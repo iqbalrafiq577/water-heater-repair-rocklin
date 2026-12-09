@@ -1,14 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Figure from '../components/Figure.astro';
-import Split from '../components/Split.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import ReviewSlider from '../components/ReviewSlider.astro';
 import CtaBand from '../components/CtaBand.astro';
-import AreasServed from '../components/AreasServed.astro';
-import ServiceLinks from '../components/ServiceLinks.astro';
 import SvcAbout from '../components/SvcAbout.astro';
 import NumCards from '../components/NumCards.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
@@ -28,229 +24,256 @@ const crumbs = [
   { name: 'Tankless Water Heater Installation', href: '/tankless-water-heater-installation-rocklin' },
 ];
 
+const ownerPreview = import.meta.env.DEV
+  && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname)
+  && process.env.ROCKLIN_HOMEPAGE_RECOVERY_PREVIEW === '1';
+
 const faqs = [
   { q: 'Are tankless water heaters worth it?',
-    a: 'For most Rocklin households, yes — but for the right reasons. You get endless hot water, you free up the floor space a tank took, and a well-maintained tankless unit can have a longer service life than a conventional tank heater, although actual lifespan depends on the model, water quality, usage and maintenance. What you should not expect is a fast payback on energy savings alone. The gas savings are real but modest, and the conversion costs more up front than another tank. If you want endless hot water, space back, and a longer service life, it is worth it. If you only want the cheapest hot water for the next five years, a tank is still hard to beat.' },
-  { q: 'How much does tankless installation cost in Rocklin?',
-    a: 'A first-time tank-to-tankless conversion in Rocklin typically runs $3,800 to $7,500 all in — unit, gas line work, venting, condensate, permit and labor. A straightforward garage conversion on an already adequate gas line sits near the bottom. Add gas line upsizing from the meter, a long vent run, or a recirculation loop and you move up the range. We quote your actual house, not an average.' },
-  { q: 'Do I need a bigger gas line?',
-    a: 'Often, yes. A 40 or 50 gallon tank might draw around 40,000 BTU; a whole-home tankless unit can call for 150,000 to 199,000 BTU on demand. That is why the existing half-inch branch frequently will not do the job. We measure the run length, count every other gas appliance in the house, and check pressure static and under full load. Sometimes the existing line is genuinely fine. Sometimes it needs upsizing back toward the meter, and we would rather tell you that in the quote than discover it on install day.' },
-  { q: 'How long does installation take?',
-    a: 'A typical tank-to-tankless conversion is one full day. Add a half day if the gas line has to be upsized a long way, if the venting runs through finished ceilings, or if a condensate drain needs new plumbing. We confirm a realistic timeline in the written quote rather than promising a few hours and then camping in your garage.' },
-  { q: 'What size tankless do I need?',
-    a: 'Size by flow rate and temperature rise, not by the gallons on your old tank. Add up the fixtures you genuinely expect to run at once, then work out the rise needed from incoming water temperature to your target. Incoming water temperature varies by season, and every unit delivers fewer gallons per minute the bigger the rise it has to produce, so we measure or establish the winter design temperature before sizing. Many Rocklin homes are served by a single properly sized unit; larger houses running two showers at once may need more capacity or a second unit.' },
-  { q: 'Do tankless units need a permit in California?',
-    a: 'Yes. A water heater installation is permitted work in California, and a tank-to-tankless conversion touches gas, venting, water and electrical, so it is inspected as well. We pull the permit through the City of Rocklin as part of the job and meet the inspector. Skipping the permit creates a problem that surfaces when you sell the house or make an insurance claim.' },
-  { q: 'Indoor or outdoor install?',
-    a: 'Both work in Rocklin. Outdoor-rated units usually need no separate vent piping. That saves money and keeps the combustion out of the house, though the manufacturer exhaust and air-clearance distances still apply. Our winters are mild enough that the freeze protection built into the unit is normally enough, but exposed pipework still needs insulating. Indoor units are protected from sun and weather, run quieter from outside the house, and are easier to service in bad weather, but they need a proper sealed vent and intake. We recommend based on where your gas, water and a condensate drain already are.' },
+    a: 'A properly sized tankless unit can supply continuous hot water within its rated flow, save floor space, and reduce standby heat loss. Installation can cost more than a storage tank swap, and the unit still needs maintenance. The best choice depends on demand, utility capacity, and budget.' },
+  { q: 'How much does tankless water heater installation cost in Rocklin, CA?',
+    a: ownerPreview
+      ? 'A first-time conversion typically ranges from $3,800 to $7,500. Non-condensing conversions range from $3,800 to $5,800, and condensing conversions from $4,500 to $7,500. Additional charges apply to work outside the agreed scope, such as site-specific utility upgrades.'
+      : 'The installed cost depends on the equipment, gas line capacity, vent route, drainage, electrical supply, and access. A written estimate identifies included work and any site-specific upgrades.' },
+  { q: 'Do I need a bigger gas line for a tankless water heater?',
+    a: 'It depends on the selected model’s input rating, existing supply pressure, pipe size and length, and the load from other gas appliances. We assess available capacity under relevant operating conditions before recommending an upgrade.' },
+  { q: 'How long does tankless water heater installation take?',
+    a: 'Timing depends on equipment availability, the conversion scope, gas line work, venting, electrical connections, and inspection arrangements. We discuss the expected schedule when we review the property.' },
+  { q: 'What size tankless water heater do I need?',
+    a: 'Estimate the combined flow of the fixtures you expect to run together. Then check the model’s rated flow at the temperature rise required from colder incoming water to the desired delivery temperature.' },
+  { q: 'Do tankless water heaters need a permit in California?',
+    a: ownerPreview
+      ? 'Rocklin permits and inspections depend on the scope, including plumbing, gas, venting, or electrical work. We coordinate applicable permits and inspection arrangements with the City of Rocklin.'
+      : 'Tankless installations must meet applicable California and Rocklin requirements. Permits and inspections depend on the plumbing, gas, venting, and electrical scope. We review the applicable requirements in the estimate.' },
+  { q: 'Is indoor or outdoor tankless water heater installation better?',
+    a: 'An outdoor-rated unit may avoid separate vent piping but needs suitable clearances, weather protection for exposed water lines, and freeze planning. Indoor systems require approved venting and combustion air arrangements, access, and drainage when applicable.' },
+  { q: 'Can I replace my traditional tank water heater with a tankless system?',
+    a: 'A conversion may be possible after checking household demand, gas capacity, electrical supply, plumbing, venting, and condensate drainage. Existing tank connections may need changes for the selected equipment.' },
+  { q: 'What is the difference between condensing and non-condensing tankless water heaters?',
+    a: 'A condensing model recovers more heat from exhaust and produces condensate that needs an approved drain arrangement. Each type has model-specific vent material, routing, and termination requirements.' },
+  { q: 'Will a tankless water heater provide hot water to multiple showers at once?',
+    a: 'It can if the combined shower flow is within the model’s capacity at the required temperature rise. Colder incoming water reduces the flow that a given model can deliver at the same outlet temperature.' },
+  { q: 'Can I install a recirculation system with a tankless water heater?',
+    a: 'Compatible systems may use a dedicated return line or a crossover valve with existing cold water piping. Equipment compatibility, piping layout, and controls affect wait times and energy use.' },
+  { q: 'Is old water heater removal included in a tankless installation?',
+    a: ownerPreview
+      ? 'For tank-to-tankless conversions, old tank removal, haul-away, and recycling are included in the agreed installation quote.'
+      : 'We assess how to disconnect and remove the existing tank and address obsolete connections. The written conversion estimate identifies whether haul-away and disposal are included.' },
 ];
 
 const schema = [
   serviceSchema({
     name: 'Tankless Water Heater Installation in Rocklin, CA',
-    description: 'First-time tankless water heater installation and tank-to-tankless conversion in Rocklin, California. Gas line sizing, dedicated venting, condensate drainage, scale protection, permit and inspection handled.',
+    description: 'First-time tankless water heater installation and tank-to-tankless conversions in Rocklin, California, including equipment sizing, venting, and utility planning.',
     path: '/tankless-water-heater-installation-rocklin',
     serviceType: 'Tankless water heater installation',
-    offers: [
+    includeNearbyCities: ownerPreview,
+    offers: ownerPreview ? [
       { name: 'In-home tankless assessment and sizing', low: '0', high: '0' },
       { name: 'Tank-to-tankless conversion, non-condensing', low: '3800', high: '5800' },
       { name: 'Tank-to-tankless conversion, condensing', low: '4500', high: '7500' },
       { name: 'Gas line upsizing', low: '600', high: '2200' },
       { name: 'Dedicated venting and termination', low: '400', high: '1200' },
-      { name: 'Condensate drain and neutraliser', low: '250', high: '750' },
+      { name: 'Condensate drain and neutralizer', low: '250', high: '750' },
       { name: 'Scale filter or inline softener', low: '250', high: '900' },
       { name: 'Recirculation pump and loop', low: '500', high: '1800' },
-    ],
+    ] : undefined,
   }),
   breadcrumbSchema(crumbs),
   faqSchema(faqs),
 ];
 ---
 <Base
-  title="Tankless Water Heater Installation Rocklin, CA | Conversions"
-  description="Tankless water heater installation in Rocklin, CA. Tank-to-tankless conversions with gas line, venting, condensate and permit handled properly."
+  title="Tankless Water Heater Installation in Rocklin, CA"
+  description="Professional tankless water heater installation in Rocklin, CA. Get expert sizing, tank-to-tankless conversions, gas line upgrades, and a written estimate."
   path="/tankless-water-heater-installation-rocklin"
   schema={schema}
+  noindex={ownerPreview}
 >
   <Hero
-    eyebrow="Rocklin, CA · 95677 & 95765 · Open 24/7"
+    class="tankless-installation-hero"
+    eyebrow={ownerPreview ? 'Rocklin, CA · 95677 & 95765 · Open 24/7' : 'Rocklin, CA · 95677 & 95765'}
     h1="Tankless Water Heater Installation in Rocklin, CA"
-    lede="Thinking about dropping the tank and going tankless? We size it for your actual house and do the gas line, venting and condensate properly. We pull the City of Rocklin permit, and we tell you honestly whether the switch is worth it."
-    points={['Free in-home sizing', 'Gas, venting and condensate done right', 'Permit and inspection included', 'Honest pros and cons']}
+    lede="Rocklin Water Heater Pros provides professional tankless water heater installation in Rocklin, CA, for homeowners upgrading from traditional storage tanks or planning a new water heating system."
+    ledeFollowup="We size your tankless system based on household demand, gas supply, and incoming water temperature. From venting and condensate drainage to permit coordination, get a written installation estimate before work begins."
+    points={ownerPreview
+      ? ['Free in-home sizing', 'Gas, venting and condensate installation', 'Permit and inspection included', 'Honest installation recommendations']
+      : ['In-home sizing and assessment', 'Gas, venting and condensate planning', 'Permit and inspection requirements reviewed', 'Installation recommendations for your home']}
     bg="/images/tankless-water-heater-rocklin-wall-mounted-unit.webp"
-    bgAlt="Wall-mounted tankless water heater installed in a Rocklin, CA home"
+    bgAlt="Wall-mounted tankless water heater"
+    secondaryLabel="Get a Tankless Installation Estimate"
+    feeLine={ownerPreview ? 'Free in-home sizing · Written installation quote before work starts' : 'Request an in-home sizing assessment and written installation estimate.'}
     form={false}
     center
-    feeLine="Free in-home sizing · Written installation quote before work starts"
   />
 
   <Breadcrumbs items={crumbs} />
 
   <SvcAbout
-    heading="What tankless water heater installation actually covers"
+    heading="Professional Tankless Water Heater Installation Services in Rocklin, CA"
     img="/images/tankless-water-heater-rocklin-wall-mounted-unit.webp"
-    alt="Compact wall-mounted water heater freeing up floor space in a Rocklin, California home"
+    alt="Compact wall-mounted tankless water heater"
     ticks={[
-      'Sized by flow rate and winter temperature rise, not by the gallons on the old tank',
-      'Gas line measured, tested under full load and upsized where the new unit calls for it',
-      'Dedicated venting, condensate drainage and electrical supply done properly',
-      'Permit pulled and the inspection met through the City of Rocklin',
+      'Equipment sized by fixture flow and winter temperature rise',
+      'Gas supply assessed under appropriate operating conditions',
+      'Model-appropriate venting, drainage, and electrical connections',
+      ownerPreview ? 'Permit and inspection coordinated through the City of Rocklin' : 'Rocklin permit and inspection requirements reviewed',
     ]}
     ctaLabel="Get a written price →"
     ctaHref="/contact-us"
   >
-    <p>
-      If your house has a tank water heater today and you are considering switching — or you are
-      building, adding a unit, or plumbing hot water somewhere there has never been any — this is
-      the page you want. This page covers the main considerations for tankless water heater
-      installation in Rocklin, including gas line sizing, new venting, condensate drainage,
-      flow-rate sizing, and what to expect on installation day.
-    </p>
-    <p class="note">Going tankless frees floor space, but the gas line and venting have to be sized for it.</p>
-    <p>
-      A first-time conversion is the most involved of the three, and the quote
-      reflects that. The good news is that it is a one-time cost. Once the
-      infrastructure is in, every future swap on that wall is a straightforward job.
-    </p>
-    <p class="note">
-      Two neighboring jobs have their own pages, because the work and the price are
-      not the same. If your tankless unit is throwing an error code or has stopped
-      heating, you want
-      <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair in Rocklin</a>.
-      If you already have a tankless unit and it has failed or aged out, you want
-      <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement in Rocklin</a>
-      — the gas line, venting and bracket are usually already there, so that job is
-      considerably cheaper than a first-time conversion.
-    </p>
+    <p>Rocklin Water Heater Pros provides residential tankless water heater installation throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers plan new installations and convert existing storage tanks to tankless.</p>
+    <p>We size equipment by household demand, incoming water temperature, gas supply, installation location, and manufacturer requirements. The assessment covers existing plumbing, venting, electrical supply, and condensate drainage.</p>
+    <p class="note">A wall-mounted unit can free up floor space when the location can support the required gas supply and venting.</p>
+    <p>A first-time conversion can require more infrastructure work than a like-for-like replacement. Our written installation estimate outlines the equipment, labor, applicable permits, and required connections.</p>
+    <p>For an existing tankless unit with a fault, see our <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair services</a>. For an existing unit that needs replacing, explore <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement</a>.</p>
   </SvcAbout>
+
+  <ProblemsBand
+    kicker="Planning a Tankless Water Heater Upgrade?"
+    heading="When Tankless Water Heater Installation Makes Sense"
+    intro="A conversion can make sense when the equipment meets your household’s demand and the location supports the installation."
+    ctaLabel="Plan your tankless upgrade →"
+    items={[
+      { title: 'Households That Need More Reliable Hot Water', text: 'A properly sized tankless heater provides continuous hot water within its rated flow and temperature-rise capacity. We size for the fixtures you expect to use at the same time.' },
+      { title: 'Homeowners Looking to Free Up Floor Space', text: 'A wall-mounted tankless unit can free space occupied by a storage tank. We assess indoor and outdoor mounting locations, utilities, clearances, and service access.' },
+      { title: 'Upgrading an Aging Storage Tank Water Heater', text: 'A conversion can reduce standby heat loss and save space. We compare upfront work, maintenance needs, and expected service life before recommending a switch.' },
+    ]}
+  />
 
   <NumCards
     kicker="Our standard"
-    heading="What really changes in a tank-to-tankless conversion"
-    intro="This is where most online price estimates fall apart. Replacing a tank with a tank is largely a plumbing job. Replacing a tank with a tankless unit changes five systems at once, and a quote that ignores any of them is not a real quote."
+    heading="What Is Required for a Tank-to-Tankless Water Heater Conversion?"
+    intro="Converting a storage tank can involve changes to gas supply, venting, condensate drainage, electrical connections, and plumbing. We assess the requirements so the written estimate reflects the project scope."
     items={[
-      { title: 'Gas line sizing', text: 'A 50 gallon tank sips gas; a whole-home tankless unit can demand 150,000 to 199,000 BTU the moment a tap opens. We measure the run from the meter, count every appliance on it and test pressure under full load. Many Rocklin homes need the line upsized.' },
-      { title: 'Dedicated venting', text: 'A tankless unit cannot share the old atmospheric flue. It needs its own sealed vent and combustion air intake in a manufacturer-approved material and configuration for the model chosen, terminated at the required clearances from windows, doors and the gas meter.' },
-      { title: 'Condensate drain', text: 'Condensing units are the efficient ones, and the trade-off is that they produce acidic condensate. That needs a proper drain or pump and, for most drain connections, a neutraliser. Running it to a bucket or a random floor is not an install, it is a future callout.' },
-      { title: 'Electrical for the control board', text: 'Even a gas tankless unit needs power for its board, fan and igniter; old tank locations often have no outlet. We fit the outlet or circuit the manufacturer’s specifications and the applicable electrical code require. It also means no hot water in a power cut.' },
+      { title: 'Gas Line Sizing and Capacity', text: 'Many whole-home gas models have maximum inputs around 150,000 to 199,000 BTU per hour. ' + (ownerPreview
+        ? 'We assess the gas line size, run length, connected appliances, and available gas pressure under appropriate full-load operating conditions before recommending any required gas supply upgrades.'
+        : 'We assess pipe size, run length, connected appliances, and supply pressure, and identify upgrades where needed.') },
+      { title: 'Tankless Water Heater Venting', text: 'Indoor units need model-approved venting and combustion air arrangements. We assess permitted materials, routing, and clearances. An existing atmospheric flue may be incompatible.' },
+      { title: 'Condensate Drainage', text: 'Condensing equipment produces condensate. We assess the approved drain path and provide compatible drainage, pumps, or neutralizers where the equipment and applicable requirements call for them.' },
+      { title: 'Electrical Supply', text: 'Most gas tankless units use electricity for controls and ignition. We assess the available supply and install or coordinate model-appropriate connections for the agreed scope.' },
     ]}
   />
 
-  <ProcessSteps
-    heading="What install day looks like"
-    img="/images/water-heater-installation-rocklin-connecting-tank-pipework.webp"
-    alt="Plumber connecting pipework during a water heater installation in Rocklin, California"
-    steps={[
-      { title: 'Assessment and written quote', text: 'We come out, measure the gas line, look at vent routes and drain options, check the electrical, and size the unit against your real fixture use. You get one fixed written price covering all of it.' },
-      { title: 'Permit pulled', text: 'We file with the City of Rocklin before the work, not after.' },
-      { title: 'Old tank out', text: 'Water and gas isolated, tank drained, disconnected and removed, old flue made safe or removed, and the space cleaned up.' },
-      { title: 'Infrastructure in', text: 'Gas line sized and run, vent and intake installed and terminated, condensate drain and neutraliser fitted if the unit is condensing, electrical supply added.' },
-      { title: 'Unit mounted and plumbed', text: 'Bracket into solid structure, hot and cold connections, isolation and service valves fitted as standard, scale protection installed.' },
-      { title: 'Commission and test', text: 'Gas pressure checked static and under full load, combustion and venting verified, temperature rise measured at the fixtures, leak checks on every joint, controller set up.' },
-      { title: 'Inspection and handover', text: 'We meet the inspector, then walk you through operation, the controller, isolation valves and your annual descale schedule, and register the warranty.' },
+  <PricingFactors
+    heading="How Much Does Tankless Water Heater Installation Cost in Rocklin, CA?"
+    range={ownerPreview ? '$3,800 – $7,500 for first-time conversions' : 'Request a written estimate for your property'}
+    factors={[
+      { title: 'Condensing or Non-Condensing Equipment', text: 'Equipment cost, heat recovery, approved vent material, and condensate requirements vary by type and model.' },
+      { title: 'Gas Line and Venting Requirements', text: 'We assess developed line length, other connected appliances, and available pressure under relevant conditions, then plan any needed supply changes and model-approved venting.' },
+      { title: 'Recirculation and Installation Access', text: 'A compatible crossover may avoid new return piping. A dedicated return retrofit, tight access, or a long vent route can add labor and materials.' },
     ]}
-  />
-
-  <NumCards
-    kicker="What is included"
-    heading="What a permitted tankless conversion includes"
-    intro="These sit inside the quoted conversion price rather than turning up as extras on install day."
-    items={[
-      { title: 'Water quality and scale protection', text: 'We assess the incoming water quality and recommend manufacturer-approved scale protection where it is needed — a scale filter or inline treatment ahead of the unit, plus isolation valves for easy servicing. That is usually what gets a heater to its rated life.' },
-      { title: 'The plumbing itself', text: 'New hot and cold connections, isolation and service valves, and a mounting bracket on a wall that can carry the load. Some houses also need a pressure regulator or expansion control, depending on what is already there.' },
-      { title: 'Permit and inspection', text: 'We pull the permit, schedule the inspection, and are there for it. It is included in the quoted price, not an extra.' },
-      { title: 'Old tank removal and disposal', text: 'Water and gas isolated, the tank drained, disconnected and removed, the old flue made safe or removed, and the space cleaned up. Haul-away and recycling are included.' },
-    ]}
-    alt_bg={true}
-  />
+  >
+      <p slot="intro">{ownerPreview ? 'First-time conversions range from $3,800 to $7,500. Non-condensing conversions generally range from $3,800 to $5,800, while condensing conversions range from $4,500 to $7,500. Free in-home sizing and a written estimate explain the equipment, included work, and site-specific upgrades.' : 'The estimate depends on equipment, gas supply, routing for the vent and condensate drain, and access. We itemize the agreed conversion scope and any site-specific upgrades.'}</p>
+      <h3>Tankless Water Heater Installation Costs in Rocklin, CA</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
+            The written estimate identifies included equipment, labor, applicable permits, and agreed installation components. Site-specific work beyond the agreed scope is priced separately.
+          </caption>
+          <thead><tr><th scope="col">Installation item</th><th scope="col">{ownerPreview ? 'Typical range' : 'Installation estimate'}</th></tr></thead>
+          <tbody>
+            <tr><td>In-home assessment &amp; sizing</td><td>{ownerPreview ? 'Free' : 'See written estimate'}</td></tr>
+            <tr><td>Tank-to-tankless conversion, non-condensing{ownerPreview && ' (all in)'}</td><td>{ownerPreview ? '$3,800 – $5,800' : 'See written estimate'}</td></tr>
+            <tr><td>Tank-to-tankless conversion, condensing{ownerPreview && ' (all in)'}</td><td>{ownerPreview ? '$4,500 – $7,500' : 'See written estimate'}</td></tr>
+            <tr><td>Gas line upsizing (depends on run length)</td><td>{ownerPreview ? '$600 – $2,200' : 'See written estimate'}</td></tr>
+            <tr><td>Dedicated vent &amp; termination (indoor unit)</td><td>{ownerPreview ? '$400 – $1,200' : 'See written estimate'}</td></tr>
+            <tr><td>Condensate drain &amp; neutralizer</td><td>{ownerPreview ? '$250 – $750' : 'See written estimate'}</td></tr>
+            <tr><td>Dedicated electrical circuit or outlet</td><td>{ownerPreview ? '$200 – $600' : 'See written estimate'}</td></tr>
+            <tr><td>Scale filter or inline treatment</td><td>{ownerPreview ? '$250 – $900' : 'See written estimate'}</td></tr>
+            <tr><td>Recirculation, comfort valve crossover</td><td>{ownerPreview ? '$500 – $1,000' : 'See written estimate'}</td></tr>
+            <tr><td>Recirculation, dedicated return line</td><td>{ownerPreview ? '$900 – $1,800' : 'See written estimate'}</td></tr>
+            <tr><td>Permit &amp; inspection</td><td>{ownerPreview ? 'Included' : 'See written estimate'}</td></tr>
+            <tr><td>Old tank removal &amp; disposal</td><td>{ownerPreview ? 'Included' : 'See written estimate'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        {ownerPreview && 'These are estimated installation price ranges, not guaranteed quotes. '}Equipment selection, existing connections, required permits, and installation access affect the final estimate.
+      </p>
+  </PricingFactors>
 
   <section class="section">
     <div class="wrap prose prose--wide">
       <div class="sec-head">
         <div>
           <p class="kicker">Mounting</p>
-          <h2 id="mounting" style="margin:0">Indoor or Outdoor Mounting</h2>
+          <h2 id="mounting" style="margin:0">Indoor vs. Outdoor Tankless Water Heater Installation</h2>
         </div>
         <p class="sec-head__intro">
-          Both are common in Rocklin. Where your gas, water and a drain already are usually
-          decides it.
+          The right location depends on equipment listing, utilities, clearances, exposure, and access for service.
         </p>
       </div>
 
       <div class="twoup">
         <article>
-          <h3>Outdoor-rated units</h3>
+          <h3>Outdoor Tankless Water Heater Installation</h3>
           <ul class="ticks ticks--dark">
-            <li><strong>No separate vent piping — a real chunk of cost removed</strong></li>
-            <li>Every bit of combustion stays outside the house</li>
+            <li><strong>Some outdoor-rated models need no separate vent piping</strong></li>
+            <li>Choose an outdoor-rated model for an approved exterior location</li>
             <li>Manufacturer exhaust and air-clearance distances still apply</li>
-            <li>Built-in freeze protection suits our winters, but it needs power</li>
-            <li>Exposed pipework still needs insulating; you service it in the weather</li>
+            <li>Built-in freeze protection generally needs power and has model-specific limits. It cannot guarantee protection during outages or severe weather.</li>
+            <li>Protect exposed water piping from freezing and plan outdoor service access</li>
           </ul>
         </article>
         <article>
-          <h3>Indoor units</h3>
+          <h3>Indoor Tankless Water Heater Installation</h3>
           <ul class="ticks ticks--dark">
-            <li>Garage or utility closet — out of the weather, easy to service</li>
-            <li><strong>Needs a sealed vent and intake, terminated to code</strong></li>
-            <li>Plus a condensate path if the unit is condensing</li>
-            <li>Easier where the old tank already sits in the garage</li>
+            <li>Garages or utility rooms can shelter equipment when they provide adequate clearances and access</li>
+            <li><strong>Use model-approved venting and combustion air arrangements</strong></li>
+            <li>Plan condensate drainage when required</li>
+            <li>Review existing utility connections before choosing the location</li>
           </ul>
         </article>
       </div>
 
       <p class="note">
-        Installations follow the applicable California Building Standards Code, local City of
-        Rocklin requirements and the manufacturer's instructions. Rocklin requires a plumbing
-        permit; gas, venting and electrical requirements may also apply, and we confirm which
-        before starting.
+        The installation must follow applicable California Building Standards Code, City of Rocklin requirements, and manufacturer instructions. We check which plumbing, gas, venting, and electrical requirements apply to the approved scope.
       </p>
 
 
       <div class="sec-head" style="margin-top:56px">
         <div>
           <p class="kicker">Sizing</p>
-          <h2 id="sizing" style="margin:0">Sizing: Flow Rate and Winter Incoming Water Temperature</h2>
+          <h2 id="sizing" style="margin:0">How to Size a Tankless Water Heater for Your Rocklin Home</h2>
         </div>
         <p class="sec-head__intro">
-          Forget gallons. A tankless unit is rated in gallons per minute at a given temperature
-          rise, and both halves matter.
+          Tankless heaters are sized by required hot water flow and temperature rise. We assess simultaneous fixture use and colder incoming water conditions before recommending equipment.
         </p>
       </div>
 
       <div class="table-wrap">
         <table>
           <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
-            We add up what you expect to run at once, then size for that combined flow in winter.
+            Illustrative fixture flow rates. Actual flow varies with the fixture and water pressure.
           </caption>
           <thead><tr><th scope="col">Fixture</th><th scope="col">Typical flow</th><th scope="col">Notes</th></tr></thead>
           <tbody>
             <tr><td>Shower</td><td>1.5 – 2.5 GPM</td><td>Usually the sizing driver.</td></tr>
-            <tr><td>Kitchen tap</td><td>Around 1.5 GPM</td><td>Often running alongside a shower.</td></tr>
-            <tr><td>Tub filler</td><td>More than a shower</td><td>A soaking tub outruns most single units.</td></tr>
+            <tr><td>Kitchen faucet</td><td>Around 1.5 GPM</td><td>Often running alongside a shower.</td></tr>
+            <tr><td>Tub filler</td><td>Usually higher than a shower</td><td>Demand depends on the fixture and desired fill time.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="grid grid--3">
         <article class="card">
-          <h3>Temperature rise</h3>
-          <p>Every unit delivers fewer gallons per minute the bigger the rise. A headline flow rate drops noticeably on a cold February morning.</p>
+          <h3>Required Temperature Rise</h3>
+          <p>The available flow falls as the required temperature rise increases. Compare models at the expected rise to your target hot water temperature.</p>
         </article>
         <article class="card">
-          <h3>Winter design temperature</h3>
+          <h3>Winter Incoming Water Temperature</h3>
           <p>Incoming water temperature varies by season and supply conditions. We establish the expected winter incoming-water temperature before sizing the unit.</p>
         </article>
         <article class="card">
-          <h3>One unit or two</h3>
-          <p>One properly sized unit serves many Rocklin homes. Two showers and a dishwasher together may need the largest unit, or two manifolded.</p>
+          <h3>One Unit or Multiple Units</h3>
+          <p>One properly sized unit serves many homes. Higher simultaneous demand may require more capacity or a compatible multi-unit system.</p>
         </article>
       </div>
 
       <div class="callout">
         <p>
-          Undersizing is the one tankless mistake no later service will fix — the unit runs flat
-          out, wears fast and disappoints every winter.
+          An undersized tankless heater may struggle to maintain temperature when simultaneous demand exceeds its rated capacity. Proper sizing helps reduce performance limitations and unnecessary installation changes.
         </p>
       </div>
 
@@ -258,38 +281,36 @@ const schema = [
       <div class="sec-head" style="margin-top:56px">
         <div>
           <p class="kicker">Recirculation</p>
-          <h2 id="recirculation" style="margin:0">Recirculation Options</h2>
+          <h2 id="recirculation" style="margin:0">Tankless Water Heater Recirculation and Faster Hot Water</h2>
         </div>
         <p class="sec-head__intro">
-          Endless hot water is not instant hot water. A long run to the master bathroom still means
-          waiting — two options fix that.
+          A tankless unit heats water on demand. Hot water still takes time to travel through the pipes. Compatible recirculation can reduce wait times depending on the equipment and piping layout.
         </p>
       </div>
 
       <div class="twoup">
         <article>
-          <h3>Dedicated return line</h3>
+          <h3>Dedicated Hot Water Return Line</h3>
           <ul class="ticks ticks--dark">
-            <li>A small return pipe back to the unit, with a pump</li>
-            <li><strong>The best version — genuinely quick hot water at every fixture</strong></li>
-            <li>Right during a remodel or new build, while walls are open</li>
-            <li>Retrofitting into a finished house is the expensive part</li>
+            <li>Separate return piping and a compatible circulation pump</li>
+            <li><strong>Can shorten the wait at fixtures served by the loop</strong></li>
+            <li>Often practical during new construction or remodeling</li>
+            <li>Adding return piping in a finished home can increase retrofit costs</li>
           </ul>
         </article>
         <article>
-          <h3>Comfort valve crossover</h3>
+          <h3>Comfort Valve Crossover System</h3>
           <ul class="ticks ticks--dark">
-            <li>Uses the existing cold line via a thermostatic valve at the furthest fixture</li>
-            <li><strong>Much cheaper, no new pipe, good enough for most homes</strong></li>
-            <li>Compromise: a slightly warm cold tap after the pump runs</li>
+            <li>Uses the existing cold line through a compatible thermostatic crossover valve</li>
+            <li><strong>Can reduce new return piping and retrofit costs</strong></li>
+            <li>The cold line can be temporarily warm after the pump runs</li>
           </ul>
         </article>
       </div>
 
       <div class="callout">
         <p>
-          Continuous recirculation raises energy use and equipment cycling, so we set it up
-          demand-based, scheduled or temperature-controlled where the unit supports it.
+          We configure demand-based, scheduled, or temperature-controlled recirculation where the equipment supports it. Piping, compatibility, and settings affect wait times, cycling, and energy use.
         </p>
       </div>
 
@@ -297,17 +318,16 @@ const schema = [
       <div class="sec-head" style="margin-top:56px">
         <div>
           <p class="kicker">Permit</p>
-          <h2 id="permit" style="margin:0">Permit and Inspection in Rocklin</h2>
+          <h2 id="permit" style="margin:0">Tankless Water Heater Installation Permits in Rocklin, CA</h2>
         </div>
         <p class="sec-head__intro">
-          California normally requires a permit, and a conversion is inspected more heavily than a
-          like-for-like swap.
+          We review the permit and inspection requirements for the work before installation. The <a href="https://www.rocklin.ca.gov/257/Building-Services">City of Rocklin Building Division</a> provides local permit and inspection information.
         </p>
       </div>
 
       <div class="twoup">
         <article>
-          <h3>What the inspector checks</h3>
+          <h3>Applicable Inspection Requirements</h3>
           <ul class="ticks ticks--dark">
             <li><strong>Gas line sizing and the pressure test</strong></li>
             <li>Vent material and termination clearances</li>
@@ -317,174 +337,256 @@ const schema = [
           </ul>
         </article>
         <article>
-          <h3>What we handle</h3>
+          <h3>Permit and Inspection Coordination</h3>
           <ul class="ticks ticks--dark">
-            <li>Permit pulled with the City of Rocklin before the work</li>
-            <li>Inspection scheduled, and we are there for it</li>
-            <li><strong>Included in the quoted price, not an extra</strong></li>
-            <li>No unpermitted gas work surfacing in escrow or a claim</li>
+            <li>{ownerPreview ? 'We arrange applicable permits with the City of Rocklin before work begins.' : 'We identify local permit requirements during planning.'}</li>
+            <li>{ownerPreview ? 'We schedule and attend the required inspection.' : 'We review inspection requirements and coordination in the estimate.'}</li>
+            <li><strong>{ownerPreview ? 'Applicable permit and inspection costs are included in the agreed installation quote.' : 'The written estimate identifies any applicable permit and inspection costs.'}</strong></li>
+            <li>Installation documentation is provided as applicable</li>
           </ul>
         </article>
       </div>
 
       <div class="callout">
         <p>
-          High-efficiency gas and heat pump units are sometimes covered by utility or state
-          incentive programs, and terms change regularly. We point you at the official source
-          rather than quote a rebate figure.
+          {ownerPreview ? (
+            <>We help homeowners identify relevant official utility and state <a href="https://www.energy.ca.gov/programs-and-topics/topics/building-decarbonization/building-and-home-energy-resource-hub/homeowner">incentive information</a> where applicable. Eligibility and incentive amounts depend on the equipment and current program requirements.</>
+          ) : (
+            <>Check current eligibility with your utility and the <a href="https://www.energy.ca.gov/programs-and-topics/topics/building-decarbonization/building-and-home-energy-resource-hub/homeowner">California Energy Commission</a> before relying on an incentive in your budget.</>
+          )}
         </p>
       </div>
+    </div>
+  </section>
 
+  <ProcessSteps
+    heading="Our Tankless Water Heater Installation Process"
+    img="/images/water-heater-installation-rocklin-connecting-tank-pipework.webp"
+    alt="Technician connecting water heater piping"
+    steps={[
+      { title: 'In-Home Assessment and Written Estimate', text: ownerPreview
+        ? 'Our free in-home assessment covers household demand, gas supply, venting, drainage, electrical connections, and equipment location. You receive a fixed written price for the agreed scope.'
+        : 'We assess household demand, gas supply, venting, drainage, electrical connections, and equipment location and provide a written estimate for the agreed scope.' },
+      { title: 'Permit Arrangements', text: ownerPreview
+        ? 'We coordinate applicable permits with the City of Rocklin before installation begins.'
+        : 'We check the permit requirements for the agreed installation scope before work begins.' },
+      { title: 'Existing Water Heater Removal', text: 'For a conversion, we safely disconnect and remove the existing heater, address obsolete venting as needed, and prepare the site.' + (ownerPreview ? ' Haul-away and recycling are included.' : '') },
+      { title: 'Gas, Venting and Utility Preparation', text: 'We prepare required gas supply, venting and combustion air, condensate drainage, and electrical connections for the selected equipment and approved scope.' },
+      { title: 'Tankless Water Heater Mounting and Connections', text: 'We mount the unit to suitable structural support and connect hot and cold water. We install the specified isolation and service valves and compatible scale protection where applicable.' + (ownerPreview ? ' Standard isolation and service valves are included in the agreed conversion quote.' : '') },
+      { title: 'Operational Testing and Commissioning', text: 'We perform applicable gas pressure, combustion, venting, temperature, flow, and leak checks. We configure the controls and verify operation for the installed equipment.' },
+      { title: 'Inspection and Customer Handover', text: ownerPreview
+        ? 'We coordinate the required inspection, explain equipment operation and controls, show the isolation valves, recommend a model-appropriate maintenance and descaling schedule, and handle applicable manufacturer warranty registration.'
+        : 'We review any required inspection, explain equipment operation and controls, show the isolation valves, and provide a model-appropriate maintenance and descaling schedule and manufacturer warranty information.' },
+    ]}
+  />
 
-      <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Honest view</p>
-          <h2 id="pros-cons" style="margin:0">The Honest Pros and Cons</h2>
-        </div>
-        <p class="sec-head__intro">
-          The real case for going tankless, and what we would rather you heard now than afterwards.
-        </p>
+  <NumCards
+    kicker="What is included"
+    heading="What Is Included in Our Tankless Water Heater Installation?"
+    intro="The written conversion estimate identifies agreed standard components and any property-specific work."
+    items={[
+      { title: 'Water Quality and Scale Protection', text: 'We assess incoming water conditions and recommend manufacturer-compatible treatment where appropriate. Isolation and service valves help simplify future maintenance.' },
+      { title: 'Plumbing Connections and Mounting', text: 'We install specified water connections, isolation and service valves, and suitable mounting support. Pressure regulation and expansion control depend on the installation.' },
+      { title: 'Permit and Inspection Coordination', text: ownerPreview
+        ? 'We arrange applicable permits and inspections with the City of Rocklin. They are included in the agreed conversion quote.'
+        : 'We review applicable Rocklin permits and inspections and identify the requirements in the written estimate.' },
+      { title: 'Old Water Heater Removal and Disposal', text: ownerPreview
+        ? 'We disconnect the old tank, address obsolete connections and venting, clean the site, and include haul-away and recycling in the conversion quote.'
+        : 'We plan how to remove the old tank, address obsolete connections and venting, and clean up the area. The estimate identifies the agreed removal and disposal scope.' },
+    ]}
+    alt_bg={true}
+  />
+
+  <section class="section">
+    <div class="wrap prose prose--wide">
+      <div class="sec-head">
+        <div><p class="kicker">Honest view</p><h2 id="pros-cons" style="margin:0">Is a Tankless Water Heater Worth It? Pros and Cons</h2></div>
+        <p class="sec-head__intro">Compare the benefits and trade-offs with the demand, utility capacity, and budget for your home.</p>
       </div>
-
       <div class="twoup">
         <article>
-          <h3>Worth it for</h3>
+          <h3>Benefits of Tankless Water Heater Installation</h3>
           <ul class="ticks ticks--dark">
-            <li><strong>Endless hot water — no one gets the cold shower</strong></li>
-            <li>A tankless unit can provide a longer service life than a conventional tank heater, depending on water quality, usage, maintenance and the model installed.</li>
-            <li>A garage corner or closet handed back</li>
-            <li>Lower standby gas use — nothing kept hot overnight</li>
-            <li>No large tank waiting to fail onto your floor</li>
+            <li><strong>Continuous hot water within the unit’s rated capacity</strong></li>
+            <li>Potential for longer service life with suitable installation and maintenance</li>
+            <li>Space-saving wall-mounted equipment</li>
+            <li>Reduced standby heat loss compared with a storage tank</li>
+            <li>No large storage tank, though leaks remain possible</li>
           </ul>
         </article>
         <article>
-          <h3>Be realistic about</h3>
+          <h3>Considerations Before Going Tankless</h3>
           <ul class="ticks ticks--dark">
-            <li>Higher up-front cost, and an energy payback measured in years</li>
-            <li><strong>Annual descaling is a genuine commitment on our water</strong></li>
-            <li>A short cold-water sandwich at the tap is normal</li>
-            <li>No hot water during a power cut</li>
-            <li>Low-flow fixtures can sit under the minimum activation flow</li>
+            <li>Higher upfront cost when a conversion needs utility upgrades</li>
+            <li><strong>Regular maintenance and descaling based on model and water conditions</strong></li>
+            <li>Possible brief cool-water interruption when demand restarts</li>
+            <li>Most gas tankless models depend on electricity</li>
+            <li>Some models need a minimum flow to activate</li>
           </ul>
         </article>
       </div>
-
-      <p class="note" style="margin-top:26px">
-        We talk people out of it too: moving within a couple of years, a gas service that cannot
-        support a whole-home unit, or wanting the cheapest hot water for five years. A well-installed
-        <a href="/water-heater-installation-rocklin">tank water heater installation</a> wins there.
-      </p>
-
+      <p class="note" style="margin-top:26px">We compare the conversion with <a href="/water-heater-installation-rocklin">conventional water heater installation</a> when upfront cost, utility capacity, or household demands make a storage tank more practical. See our <a href="/water-heater-maintenance-rocklin">water heater maintenance services</a> for help with scale and model-specific service intervals.</p>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Why us</p>
-          <h2 id="why-us" style="margin:0">Why Rocklin Homeowners Let Us Do the Conversion</h2>
-        </div>
-        <p class="sec-head__intro">
-          Water heaters are the only thing we work on, and a conversion is where that shows.
-        </p>
+        <div><p class="kicker">Why us</p><h2 id="why-us" style="margin:0">Why Choose Rocklin Water Heater Pros for Tankless Installation?</h2></div>
+        <p class="sec-head__intro">We specialize in water heating and assess the requirements of a first-time conversion at your property.</p>
       </div>
-
       <div class="grid grid--3">
-        <article class="card"><h3>Licensed &amp; insured</h3><p>Licensed and fully insured, every conversion permitted and inspected through the City of Rocklin.</p></article>
-        <article class="card"><h3>Sized for your house</h3><p>We measure your gas line and your winter temperature rise rather than copy the size off the old tank.</p></article>
-        <article class="card"><h3>One fixed written price</h3><p>Gas, vent, condensate, electrical, permit and disposal all in the quote. Nothing discovered on install day.</p></article>
-        <article class="card"><h3>Straight answers</h3><p>If tankless is wrong for your home we say so — even though it is the bigger sale.</p></article>
+        <article class="card"><h3>{ownerPreview ? 'Licensed and Insured Tankless Installers' : 'Planning for Applicable Installation Requirements'}</h3><p>{ownerPreview ? 'Our licensed and insured installers complete tankless installations to applicable California code, local requirements, and manufacturer specifications.' : 'We plan tankless installation around applicable California requirements, local conditions, and manufacturer specifications.'}</p></article>
+        <article class="card"><h3>Equipment Sized for Your Home</h3><p>We assess household demand, gas supply, incoming water temperature, the proposed location, and rated equipment capacity before recommending a system.</p></article>
+        <article class="card"><h3>Written Installation Pricing</h3><p>We provide a written estimate covering equipment, utility connections, venting, drainage, applicable permits, and agreed removal work.{ownerPreview && ' The quoted price is fixed for the agreed scope.'}</p></article>
+        <article class="card"><h3>Honest Installation Recommendations</h3><p>We compare installation costs, maintenance, and operating limits for tankless and conventional water heaters so you can choose an option suited to your home.</p></article>
       </div>
     </div>
   </section>
 
   <BeforeAfter
     serviceLabel="Tankless water heater installation"
-    heading="Typical jobs, before and after."
+    kicker="Illustrative examples"
+    heading="Common Tankless Water Heater Installation Scenarios"
+    outcomeLabel="Installation approach"
     items={[
       {
-        title: 'Garage tank converted to a wall-mounted unit',
-        before: 'A 50 gallon gas tank taking up the corner of the garage, fed by a branch line that was never sized for a whole-home tankless unit.',
-        after: 'Gas line measured and upsized back toward the meter. A sealed vent and intake terminated at the required clearances. Condensate drain and neutraliser fitted. The unit bracketed into solid structure, and the old tank taken away for recycling.',
+        title: 'Converting a Garage Storage Tank to a Wall-Mounted Tankless Unit',
+        before: 'An existing storage tank occupies floor space and uses connections laid out for the old equipment.',
+        after: 'Assess mounting support, gas line capacity, an approved vent route and condensate drainage, and plan old tank removal as part of the conversion.',
         img: '/images/tankless-water-heater-rocklin-wall-mounted-unit.webp',
-        alt: 'Wall-mounted tankless water heater installed in a Rocklin, California home',
+        alt: 'Compact wall-mounted tankless water heater',
       },
       {
-        title: 'Two showers at once on a cold February morning',
-        before: 'A unit about to be chosen on the gallons printed on the old tank, which would have run short of temperature rise on the coldest mornings of the year.',
-        after: 'Sized on combined flow at the winter design temperature instead, so the heater still reaches target temperature with two showers and a kitchen tap running.',
+        title: 'Sizing a Tankless System for Multiple Showers',
+        before: 'Several fixtures may need hot water at once, including during colder months.',
+        after: 'Add the expected fixture flows and compare the combined demand with the unit’s capacity at the winter temperature rise.',
         img: '/images/water-heater-installation-rocklin-connecting-tank-pipework.webp',
-        alt: 'Plumber connecting water heater pipework during an installation in Rocklin, California',
+        alt: 'Technician working on water heater connections',
       },
       {
-        title: 'A long wait for hot water at the far bathroom',
-        before: 'A master bathroom at the opposite end of the house from the garage, where endless hot water still meant standing at the tap waiting for it.',
-        after: 'A comfort valve crossover at the furthest fixture, triggered on a timer rather than running constantly, giving quick hot water without new pipe through finished walls.',
+        title: 'Reducing Hot Water Wait Times at Distant Fixtures',
+        before: 'A long run between the heater and a bathroom can make hot water slow to reach the fixture.',
+        after: 'Assess a compatible comfort valve crossover or a dedicated return. Where supported, use scheduled or demand-based controls suited to the household.',
         img: '/images/water-heater-maintenance-rocklin-pressure-gauge-valves.webp',
-        alt: 'Valves and pressure gauge on water heater pipework in a Rocklin, California home',
+        alt: 'Water heater piping, valves, and pressure gauge',
       },
     ]}
   />
 
-  <ProblemsBand
-    heading="When Tankless Water Heater Installation Makes Sense"
-    intro="The situations a first-time tankless conversion solves, and what each one normally involves."
-    ctaLabel="Ask a technician →"
+  <TrustProof
+    heading="Our Tankless Water Heater Installation Standards"
+    kicker="Installation standards"
     items={[
-      { title: 'A household that keeps running out of hot water', text: 'A tankless unit heats on demand, so no one gets the cold shower. We size it on the fixtures you genuinely expect to run at once and the temperature rise your incoming water actually needs in winter.' },
-      { title: 'A tank taking up floor space you want back', text: 'The unit mounts on a wall, indoors or outdoors, and the garage corner or closet the old cylinder occupied is handed back.' },
-      { title: 'A tank you would rather not wait to fail', text: 'A tankless unit can provide a longer service life than a conventional tank heater, depending on water quality, usage, maintenance and the model installed. Lower standby gas use, because nothing is kept hot overnight. And no large tank of water waiting to empty onto your floor.' },
+      ownerPreview ? 'Licensed by the California Contractors State License Board' : 'California contractor licensing can be verified through the CSLB',
+      ownerPreview ? 'General liability and workers’ compensation insurance' : 'Insurance documentation can be checked before work',
+      'Water heater specialists for new tankless installations and conversions',
+      'Written installation estimate before work begins',
+      ownerPreview ? 'We coordinate applicable Rocklin permits and inspections' : 'We assess applicable Rocklin permit and inspection requirements',
+      'Local Rocklin service across ZIP codes 95677 and 95765',
     ]}
   />
 
-  <PricingFactors
-    heading="What Affects Tankless Water Heater Installation Cost?"
-    range="$3,800 – $7,500 depending on condensing type, gas line work and venting"
-    factors={[
-      { title: 'Condensing or non-condensing unit', text: 'A non-condensing conversion sits at the lower end. Condensing units are the efficient ones, and the trade-off is the vent material plus a condensate drain and neutraliser.' },
-      { title: 'Gas line and venting', text: 'We measure the run from the meter, count every appliance on it and test pressure under full load. Many Rocklin homes need the line upsized at least part of the way back, and an indoor unit needs its own sealed vent and intake.' },
-      { title: 'Recirculation and access', text: 'A comfort valve crossover is the cheaper route to quick hot water; a dedicated return line retrofitted into a finished house is the expensive part. Tight closets and long vent routes sit at the top of the range.' },
-    ]}
-  >
-      <h2>What Tankless Water Heater Installation Costs in Rocklin, CA</h2>
-      <div class="table-wrap">
-        <table>
-          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
-            Estimated ranges for a first-time conversion, not guaranteed local averages. The conversion price covers the listed standard installation components; additional charges apply only where site conditions need work beyond that scope. Your written estimate identifies all included work and any extra costs before anything starts.
-          </caption>
-          <thead><tr><th scope="col">Installation item</th><th scope="col">Typical range</th></tr></thead>
-          <tbody>
-            <tr><td>In-home assessment &amp; sizing</td><td>Free</td></tr>
-            <tr><td>Tank-to-tankless conversion, non-condensing (all in)</td><td>$3,800 – $5,800</td></tr>
-            <tr><td>Tank-to-tankless conversion, condensing (all in)</td><td>$4,500 – $7,500</td></tr>
-            <tr><td>Gas line upsizing (depends on run length)</td><td>$600 – $2,200</td></tr>
-            <tr><td>Dedicated vent &amp; termination (indoor unit)</td><td>$400 – $1,200</td></tr>
-            <tr><td>Condensate drain &amp; neutraliser</td><td>$250 – $750</td></tr>
-            <tr><td>Dedicated electrical circuit or outlet</td><td>$200 – $600</td></tr>
-            <tr><td>Scale filter or inline treatment</td><td>$250 – $900</td></tr>
-            <tr><td>Recirculation, comfort valve crossover</td><td>$500 – $1,000</td></tr>
-            <tr><td>Recirculation, dedicated return line</td><td>$900 – $1,800</td></tr>
-            <tr><td>Permit &amp; inspection</td><td>Included</td></tr>
-            <tr><td>Old tank removal &amp; disposal</td><td>Included</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">
-        Ranges reflect Rocklin and Placer County labor and material rates for 2026.
-        The conversion ranges include the tankless unit, labor, permit and standard
-        installation components. Separately listed items are additional only when the
-        property requires work beyond the included scope. Your written estimate identifies
-        exactly what is included and which upgrades, if any, affect the final price.
-      </p>
-  </PricingFactors>
+  <Coverage
+    heading="Tankless Water Heater Installation in Rocklin and Nearby Communities"
+    intro="Rocklin Water Heater Pros provides tankless water heater installation services throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners plan tankless installations and tank-to-tankless conversions in Whitney Ranch, Stanford Ranch, Sunset Whitney, Springfield at Whitney Oaks, Clover Valley, and the Sierra College and Rocklin Commons areas."
+    nearbyNote={ownerPreview ? 'Tankless water heater installation appointments are also available in Roseville, Loomis, Lincoln, Granite Bay, Citrus Heights, and Auburn. Contact us to confirm availability at your address.' : undefined}
+  />
+  {ownerPreview && <ReviewSlider kicker="Sample reviews for owner review" />}
 
-  <TrustProof />
-  <ReviewSlider />
-  <Faq items={faqs} heading="Tankless Installation Questions We Get Asked Most" />
+  <Faq items={faqs} heading="Frequently Asked Questions About Tankless Water Heater Installation in Rocklin, CA" />
   <RelatedReading slugs={['tank-vs-tankless-water-heater', 'water-heater-permit-california']} />
-
-  <RelatedServices exclude="/tankless-water-heater-installation-rocklin" />
-  <Coverage service="Tankless water heater installation" />
-  <CtaBand
-    heading="Thinking About Going Tankless in Rocklin?"
-    text="Call for a free in-home assessment and a fixed written price, or send a message and we will come back to you with a time."
+  <RelatedServices
+    exclude="/tankless-water-heater-installation-rocklin"
+    linkLabels={{
+      '/': 'Explore water heater repair services',
+      '/water-heater-replacement-rocklin': 'Explore water heater replacement services',
+      '/water-heater-installation-rocklin': 'Explore water heater installation services',
+      '/tankless-water-heater-repair-rocklin': 'Explore tankless water heater repair',
+    }}
+    descriptions={{
+      '/water-heater-replacement-rocklin': 'Compare equipment for replacing an aging or failed storage tank.',
+      '/water-heater-installation-rocklin': 'Plan hot water equipment for new locations, conversions, and relocations.',
+      '/tankless-water-heater-repair-rocklin': ownerPreview
+        ? 'Troubleshoot error codes, scale, ignition, and flow sensor faults on supported Rinnai, Navien, Noritz, and Rheem models.'
+        : 'Troubleshoot tankless error codes, scale, ignition, and flow sensor faults. Check model support for Rinnai, Navien, Noritz, and Rheem.',
+    }}
   />
-  <ContactSection />
+
+  <CtaBand
+    heading="Get a Tankless Water Heater Installation Estimate in Rocklin, CA"
+    text={`Planning to upgrade from a traditional storage tank or install a new tankless water heater? Contact Rocklin Water Heater Pros to discuss equipment sizing, installation requirements, conversion costs, and appointment availability. Request a written estimate for your tankless water heater installation in Rocklin, CA.${ownerPreview ? ' In-home sizing is free, and we provide a fixed written quote for the agreed scope.' : ''}`}
+    secondaryLabel="Request a Tankless Installation Estimate"
+  />
+  <ContactSection
+    heading="Request Your Tankless Water Heater Installation Estimate"
+    intro="Tell us about your current water heater, household hot water demand, preferred installation location, and whether you are planning a tank-to-tankless conversion or a new installation. We will contact you to discuss your project and arrange an assessment."
+    steps={[
+      'Discuss your tankless installation project and household requirements.',
+      ownerPreview ? 'Arrange a free in-home assessment and confirm an arrival window.' : 'Arrange an in-home assessment and discuss appointment availability.',
+      'Receive a written installation estimate before approving work.',
+    ]}
+    messageLabel="Tell us about your tankless installation project"
+    messagePlaceholder="Example: Replacing a 50-gallon gas water heater in the garage with a tankless system for a household of four. Interested in equipment sizing and installation costs."
+    submitLabel="Request My Tankless Installation Estimate"
+    showUnverifiedContactDetails={ownerPreview}
+  />
 </Base>
+
+<style is:global>
+  .hero.tankless-installation-hero .wrap {
+    padding-block: clamp(32px, 5vw, 52px);
+  }
+
+  .tankless-installation-hero .wrap > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tankless-installation-hero h1 {
+    margin: 0 0 12px;
+  }
+
+  .tankless-installation-hero .eyebrow {
+    margin: 0 0 8px;
+  }
+
+  .hero.tankless-installation-hero .lede {
+    max-width: 62ch;
+    margin: 0 auto;
+  }
+
+  .hero.tankless-installation-hero .lede + .lede {
+    margin-top: 8px;
+  }
+
+  .hero.tankless-installation-hero .cta {
+    margin-top: 18px;
+    gap: 10px 14px;
+  }
+
+  .tankless-installation-hero .hero__fee {
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px auto 0;
+    text-align: center;
+  }
+
+  .hero.tankless-installation-hero .trust {
+    max-width: 35rem;
+    margin: 16px auto 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    text-align: left;
+  }
+
+  @media (max-width: 480px) {
+    .hero.tankless-installation-hero .cta {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 18rem;
+      margin-inline: auto;
+    }
+
+    .hero.tankless-installation-hero .trust {
+      width: fit-content;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site';
-export interface Props { heading: string; text: string }
-const { heading, text } = Astro.props;
+export interface Props { heading: string; text: string; secondaryLabel?: string }
+const { heading, text, secondaryLabel = 'Book online' } = Astro.props;
 ---
 <section class="band">
   <div class="wrap">
@@ -9,7 +9,7 @@ const { heading, text } = Astro.props;
     <p>{text}</p>
     <div class="cta" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:18px">
       <a class="btn" href={site.phoneHref}>Call {site.phone}</a>
-      <a class="btn btn--ghost" href="/contact-us">Book online</a>
+      <a class="btn btn--ghost" href="/contact-us">{secondaryLabel}</a>
     </div>
   </div>
 </section>

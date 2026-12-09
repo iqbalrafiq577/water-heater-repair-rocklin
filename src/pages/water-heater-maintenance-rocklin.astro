@@ -1,14 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Figure from '../components/Figure.astro';
-import Split from '../components/Split.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import ReviewSlider from '../components/ReviewSlider.astro';
 import CtaBand from '../components/CtaBand.astro';
-import AreasServed from '../components/AreasServed.astro';
-import ServiceLinks from '../components/ServiceLinks.astro';
 import SvcAbout from '../components/SvcAbout.astro';
 import NumCards from '../components/NumCards.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
@@ -28,41 +24,53 @@ const crumbs = [
   { name: 'Water Heater Maintenance', href: '/water-heater-maintenance-rocklin' },
 ];
 
+const ownerPreview = import.meta.env.DEV
+  && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname)
+  && process.env.ROCKLIN_HOMEPAGE_RECOVERY_PREVIEW === '1';
+const tanklessBrands = 'Rinnai, Navien, Noritz, Takagi, and Rheem';
+
 const faqs = [
   { q: 'How often should a water heater be serviced?',
-    a: 'Annual maintenance is a common starting point for many standard tank and tankless units. The ideal interval depends on water quality, usage and the manufacturer’s maintenance instructions. We can assess your unit and recommend a suitable schedule. We see real sediment in twelve months. Properties using private wells or households with higher hot-water demand may need more frequent inspections or flushing. The appropriate interval depends on water conditions, usage and the unit manufacturer’s guidance.' },
+    a: 'Annual service is a common starting point. The appropriate interval depends on the model, usage, water conditions, and manufacturer recommendations.' },
   { q: 'What maintenance does a water heater need?',
-    a: 'A full annual service covers six things. A flush to clear sediment. An anode rod inspection, and a new rod where its condition and the manufacturer’s guidance call for it. A temperature and pressure relief valve test. A thermostat check and calibration to 120F. A burner and combustion check on a gas unit, or an element and thermostat resistance check on an electric one. And a look over the earthquake straps, drain pan, expansion tank and venting. A tankless unit gets a descale and a filter screen clean instead of a flush; how often depends on water conditions, usage and the manufacturer’s maintenance schedule.' },
+    a: 'A storage heater tune-up may include tank flushing, anode inspection, relief valve assessment, temperature and pressure checks, and equipment-specific safety inspections. Supported tankless units may need descaling and filter service instead of a storage tank flush.' },
   { q: 'What does a water heater flush cost in Rocklin?',
-    a: 'A flush and sediment removal on its own typically runs $120 to $250. A full tune-up that includes the flush, anode inspection, T&P test, thermostat calibration and a combustion or element check is usually $180 to $350. A tankless descale and service is $200 to $450 because it involves circulating descaling solution through the heat exchanger for an hour. Every figure is confirmed in writing before we start.' },
+    a: ownerPreview ? 'A basic flush and sediment removal ranges from $120 to $250. A full tune-up ranges from $180 to $350. Equipment condition, access, and separately approved parts affect the written estimate.' : 'The estimate depends on equipment condition, access, and whether you need sediment removal alone, a full tune-up, or replacement parts.' },
   { q: 'Do I need to replace the anode rod?',
-    a: 'Only when it is spent, but you do need somebody to look. The anode is a sacrificial metal rod that corrodes so your tank does not. How fast it is consumed depends on water chemistry, tank design and usage, which is why it needs looking at rather than guessing. Replacing the rod at the right moment is one of the cheapest ways to protect a tank.' },
+    a: 'A compatible sacrificial anode is replaced based on its condition, model requirements, and water chemistry. We inspect for material loss and recommend an appropriate replacement where needed.' + (ownerPreview ? ' The original replacement range is $150 to $300.' : '') },
   { q: 'What temperature should my water heater be set to?',
-    a: 'We set tanks to 120F. That is hot enough for showers and dishwashers, cool enough to reduce scald risk for children and older adults, and it slows both scale formation and standby heat loss. Going much below 120F is not advisable because it moves the tank into the range where bacteria survive more easily. Going to 140F buys you a little more effective capacity but costs more to run and scales up faster.' },
+    a: 'Around 120°F is commonly used in residential settings to reduce scald risk and energy use. The appropriate setting depends on the equipment, manufacturer instructions, household needs, applicable requirements, and microbial control considerations.' },
   { q: 'Can I flush my water heater myself?',
-    a: 'You can, and plenty of homeowners do it well. Turn the gas control off or kill the breaker. Shut the cold inlet and let the tank cool. Connect a hose to the drain valve, open a hot tap to break the vacuum, then drain and refill. Three honest warnings. Old plastic drain valves often will not re-seal once sediment passes them. Hardened sediment frequently blocks the drain and needs agitating. And refilling a gas tank without purging the air properly can leave you relighting a pilot. DIY covers the flush. It does not cover the anode rod, the T&P test or the combustion check, which are the parts that actually prevent failures.' },
+    a: 'Some manufacturers permit homeowner flushing when the model instructions and site conditions support it. Consult a professional if the equipment is deteriorated, access is limited, or hot water, gas, or electrical hazards make service unsafe.' },
   { q: 'Does maintenance void or protect my warranty?',
-    a: 'It helps. Some manufacturers specify maintenance requirements or list exclusions relating to sediment and corrosion, so check your model’s warranty documentation for the conditions that apply to you. If you ever need to make a warranty claim, a documented service history is what makes it go smoothly. We leave a written service record after every visit for exactly that reason.' },
+    a: 'Check the manufacturer’s terms for your model. Written maintenance records can help document compliance with service requirements, though the manufacturer determines claim eligibility.' },
   { q: 'Will maintenance fix a noisy water heater?',
-    a: 'Usually, yes. Popping, rumbling and kettling noises are hardened sediment on the bottom of the tank, with water flashing to steam underneath it. A proper flush with agitation clears most of it and the noise goes with it. If the noise persists after a flush, the sediment has cemented itself and the tank is on borrowed time — but you will at least know where you stand.' },
+    a: 'Removing sediment may reduce popping or rumbling caused by deposits. If noise persists, <a href="/">water heater repair diagnostics</a> can help identify other causes.' },
   { q: 'How much longer will a maintained water heater last?',
-    a: 'We will not promise you a number, because installation quality, water chemistry and usage all matter. Here is what we see in the units we open up. A tank flushed every year, with the anode replaced when due, routinely gets past the 10 to 13 year local average. A neglected tank in hard water often does not reach ten. The maintenance costs a small fraction of a replacement either way.' },
+    a: 'Regular servicing can help reduce avoidable wear and identify problems. There is no fixed number of years it adds. Equipment, installation, water conditions, usage, and maintenance history all affect lifespan.' },
+  { q: 'How much does tankless water heater descaling cost in Rocklin, CA?',
+    a: ownerPreview ? 'Tankless descaling and service ranges from $200 to $450. Required isolation valves, equipment condition, or separately approved repairs can affect final pricing.' : 'The estimate depends on model, condition, access, and whether compatible isolation valves are already in place. Any required parts or repairs are quoted separately.' },
+  { q: 'What is the difference between a water heater flush and a full tune-up?',
+    a: (ownerPreview ? 'A basic flush ($120 to $250) focuses on sediment removal. A full tune-up ($180 to $350) includes applicable anode, relief valve, temperature, and safety checks. ' : 'A basic flush focuses on sediment removal. A full tune-up includes applicable anode, relief valve, temperature, and safety checks. ') + 'Replacement parts are quoted separately.' },
+  { q: 'Do you offer annual water heater maintenance plans in Rocklin?',
+    a: ownerPreview ? 'We send reminders, arrange appointments, and provide per-unit written estimates and maintenance records. The plan has no unwanted bundled services or undisclosed automatic renewals.' : 'Contact us to discuss a maintenance schedule based on your equipment, usage, and manufacturer guidance. We provide a written estimate and maintenance record for the agreed service.' },
 ];
 
 const schema = [
   serviceSchema({
     name: 'Water Heater Maintenance in Rocklin, CA',
-    description: 'Annual water heater maintenance in Rocklin, California — tank flush and sediment removal, anode rod inspection and replacement, T&P valve test, thermostat calibration, combustion or element checks, and tankless descaling for hard Placer County water.',
+    description: 'Residential water heater maintenance in Rocklin, California, including tank flushing, anode rod inspections, equipment checks, and tankless descaling.',
     path: '/water-heater-maintenance-rocklin',
     serviceType: 'Water heater maintenance',
-    offers: [
+    includeNearbyCities: ownerPreview,
+    offers: ownerPreview ? [
       { name: 'Tank flush and sediment removal', low: '120', high: '250' },
       { name: 'Full water heater tune-up', low: '180', high: '350' },
       { name: 'Anode rod inspection and replacement', low: '150', high: '300' },
       { name: 'T&P relief valve test and replacement', low: '150', high: '300' },
       { name: 'Tankless descale and service', low: '200', high: '450' },
       { name: 'Thermal expansion tank check and replacement', low: '250', high: '500' },
-    ],
+    ] : undefined,
   }),
   breadcrumbSchema(crumbs),
   faqSchema(faqs),
@@ -70,89 +78,103 @@ const schema = [
 ---
 <Base
   title="Water Heater Maintenance Rocklin, CA | Flush & Tune-Up"
-  description={`Annual water heater flush and tune-up in Rocklin, CA - anode rod check, T&P test and tankless descale. Upfront pricing. Call ${site.phone}.`}
+  description="Professional water heater maintenance in Rocklin, CA. Schedule tank flushing, anode rod inspections, annual tune-ups, and tankless descaling."
   path="/water-heater-maintenance-rocklin"
   schema={schema}
+  noindex={ownerPreview}
 >
   <Hero
+    class="maintenance-hero"
     eyebrow="Rocklin, CA · 95677 & 95765 · Annual service & flush"
     h1="Water Heater Maintenance in Rocklin, CA"
-    lede="Water hardness varies with your supply, and mineral build-up is what shortens a tank's life. A flush, anode rod check and T&P inspection typically cost far less than a replacement and can help reduce sediment buildup and corrosion-related wear, supporting a longer service life."
-    points={['Full tune-up, not just a flush','Anode rod inspected every visit','Tankless descaling','Written service record left behind']}
+    lede="Rocklin Water Heater Pros provides professional water heater maintenance in Rocklin, CA, including tank flushing, sediment removal, anode rod inspections, and tankless descaling."
+    ledeFollowup="Our preventive maintenance services help identify corrosion, mineral buildup, and deteriorating components before they contribute to costly repairs. Get a complete equipment inspection, written service estimate, and maintenance record."
+    points={['Complete tune-up, not just a flush', 'Anode rod inspection where applicable', 'Professional tankless descaling', 'Written maintenance service record']}
     bg="/images/water-heater-maintenance-rocklin-pressure-gauge-valves.webp"
-    bgAlt="Water heater valves and gauge checked during a Rocklin, CA service"
+    bgAlt="Water heater valves and pressure gauge"
+    secondaryLabel="Schedule Water Heater Maintenance"
+    feeLine="Annual maintenance quotes · Written service price before work"
     form={false}
     center
-    feeLine="Annual maintenance quotes · Written service price before work"
   />
 
   <Breadcrumbs items={crumbs} />
 
   <SvcAbout
-    heading="What water heater maintenance actually covers"
+    heading="Professional Water Heater Maintenance Services in Rocklin, CA"
     img="/images/water-heater-maintenance-rocklin-annual-service.webp"
-    alt="Water heater opened up for its annual service in Rocklin, California, with the element and wiring exposed"
+    alt="Water heater opened for service with an element and wiring visible"
     ticks={[
-      'Tank flushed with the sediment agitated loose, not just drained',
-      'Anode rod pulled and inspected for corrosion and material loss',
-      'T&P valve inspected, and tested where the manufacturer’s instructions allow',
-      'Written service record left behind after every visit',
+      'Tank flushing and sediment removal, with agitation where appropriate',
+      'Anode rod removal and inspection for material loss where applicable',
+      'Relief valve inspection and safe testing where appropriate',
+      'Written maintenance record after service',
     ]}
-    ctaLabel="Book an annual service →"
+    ctaLabel="Schedule an Annual Water Heater Service"
     ctaHref="/contact-us"
   >
-    <p>Water heater maintenance has a reputation as an optional upsell. In a genuinely soft-water area, fair enough. Water hardness can vary by water source and household supply. We can assess the conditions at your property and recommend a maintenance schedule accordingly. Where minerals are present, every gallon through the tank leaves a little behind, and over a year that becomes a measurable layer on the bottom of the vessel.</p>
-    <p class="note">An annual flush and anode check can be a cost-effective way to reduce sediment buildup and monitor tank corrosion before it leads to more serious problems.</p>
-    <p>
-      That layer does three things, all bad. Sediment can reduce heat-transfer efficiency, causing the burner
-      to run longer to heat the water and potentially increasing energy use. It traps heat against the steel, which stresses the glass
-      lining and accelerates corrosion from the inside. And it creates the popping and rumbling you can
-      hear from the hallway, which is water flashing to steam trapped underneath the sediment. None of
-      that is dramatic on any single day. Over time, these conditions can contribute to premature wear and
-      may shorten the tank's service life.
-    </p>
-    <p>
-      When a tank is inspected after failure, sediment buildup and anode condition can help explain
-      how corrosion progressed and whether maintenance may have reduced the wear. A water heater tune-up in Rocklin is the cheapest insurance in the house. One visit a year, about the cost of a small repair, against a $1,400 to $3,600 replacement.
-    </p>
+    <p>Rocklin Water Heater Pros provides residential water heater maintenance throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers maintain gas, electric, and tankless equipment and assess supported heat pump water heaters.</p>
+    <p>Sediment, mineral buildup, corrosion, and aging parts can affect performance. Water hardness varies by supply and property. We consider the equipment’s condition, usage, and manufacturer recommendations when suggesting a schedule.</p>
+    <p class="note">Model-appropriate flushing and anode checks can help manage sediment and identify corrosion.</p>
+    <p>Our service includes applicable tank flushing, anode rod and relief valve inspections, temperature and pressure checks, and equipment-specific safety checks. For compatible tankless systems, we provide descaling and servicing.</p>
+    <p>We explain the findings, provide a written service estimate, and leave a maintenance record. If we find a fault, we discuss <a href="/">water heater repair</a> or <a href="/water-heater-replacement-rocklin">water heater replacement</a> before you approve additional work.{ownerPreview && ' Storage tank water heater replacement typically ranges from $1,400 to $3,600, depending on the equipment and installation requirements. Maintenance cannot prevent every replacement.'}</p>
   </SvcAbout>
 
-  <NumCards
-    kicker="Our standard"
-    heading="Why Rocklin Homeowners Book Our Annual Service"
-    intro="A service visit is an inspection with a report at the end of it, not a sales call."
+  <ProblemsBand
+    heading="Common Water Heater Maintenance Issues We Address"
+    intro="Routine service helps identify sediment buildup, reduced performance, corrosion, and deteriorating parts before deciding whether maintenance or corrective work is needed."
+    ctaLabel="Ask a technician →"
     items={[
-      { title: 'Licensed & insured', text: `Licensed and fully insured, and water heaters are the only thing we work on.` },
-      { title: 'No upsell on a service visit', text: 'If the anode is fine we put it back and tell you so. You get a report, not a sales pitch.' },
-      { title: 'Documented every time', text: 'Anode condition, sediment, measured temperature and static pressure in writing — which matters for warranty claims.' },
-      { title: 'Tank and tankless', text: 'Flushes and tune-ups on gas, electric and heat pump tanks, plus full descaling on Navien, Rinnai, Noritz, Takagi and Rheem tankless units.' },
+      { title: 'Water Heater Popping, Rumbling, or Kettling Noises', text: 'Sediment may contribute to popping or rumbling in a storage tank. We assess the heater and use model-appropriate flushing where suitable. Persistent noises can require further diagnosis.' },
+      { title: 'Reduced Water Heater Efficiency and Performance', text: 'Scale and sediment can affect heat transfer. We inspect the equipment and recommend servicing based on operating condition, model, and maintenance history.' },
+      { title: 'Anode Rod Deterioration and Internal Corrosion', text: 'Sacrificial anodes help protect compatible steel tanks. We check for material loss and recommend a compatible replacement when the rod’s condition warrants it.' },
     ]}
   />
 
-  <ProcessSteps
-    heading="How an annual service visit runs"
-    img="/images/water-heater-repair-rocklin-technician-servicing-unit.webp"
-    alt="Technician servicing a water heater during an annual maintenance visit in Rocklin, California"
-    steps={[
-      { title: 'Isolate and let the tank cool', text: 'Gas control to OFF, or the breaker off. Cold inlet valve closed. Then the tank is left to cool properly before anything is opened up.' },
-      { title: 'Flush and draw the sediment off', text: 'Drained through a hose routed somewhere safe, with the sediment agitated loose rather than just letting clear water run, then refilled and purged before the heat goes back on.' },
-      { title: 'Anode rod and relief valve', text: 'The rod is pulled and inspected for corrosion and material loss, and replaced according to its condition and the manufacturer’s guidance. The T&P valve is inspected for condition and proper discharge-pipe routing. It is tested only when the manufacturer’s instructions and the valve’s condition permit safe testing.' },
-      { title: 'Burner and combustion, or elements', text: 'On gas units: burner and flame pattern inspected, burner compartment and air inlet screen cleaned, flue draft confirmed, flammable-vapour sensor and thermocouple checked. On electric units: both elements resistance tested, thermostats checked, terminals and wiring inspected for heat damage or corrosion.' },
-      { title: 'Straps, pan and expansion tank', text: 'California code requirements include water-heater bracing or strapping where applicable. We inspect the existing installation against the requirements that apply to the property and work being performed. We check the straps, the drain pan and line, and tap-test the expansion tank — a waterlogged one has stopped protecting your plumbing.' },
-      { title: 'Tankless descale where it applies', text: 'Isolation valves, pump and descaling solution circulated through the heat exchanger, inlet filter screen and air intake cleaned, flame rod inspected, error history read off the board.' },
-      { title: 'Written service record', text: 'Anode condition, sediment volume, measured temperature, static pressure and anything we are watching, left with you in writing. Useful for warranty claims and for knowing when to budget for a replacement.' },
+  <PricingFactors
+    heading="How Much Does Water Heater Maintenance Cost in Rocklin, CA?"
+    range={ownerPreview ? '$120–$500 for listed individual services' : 'Request a written estimate for your heater and service scope'}
+    factors={[
+      { title: 'Basic Water Heater Flush or Complete Tune-Up', text: 'A basic flush addresses sediment. A full tune-up adds applicable anode rod, relief valve, operating temperature, and equipment safety checks.' },
+      { title: 'Storage Tank or Tankless Water Heater', text: 'Storage tanks and tankless units have different servicing requirements. Where compatible isolation valves are needed for tankless maintenance, we quote them separately.' },
+      { title: 'Installation Access and Replacement Parts', text: 'Standard garage or utility-closet access is the straightforward case. Tight attic and upstairs-platform installs sit higher. Parts and any additional repairs are quoted separately, in writing, before work begins.' },
     ]}
-  />
+  >
+      <p slot="intro">{ownerPreview ? 'Listed individual services range from $120 to $500. A basic flush ranges from $120 to $250, a full tune-up from $180 to $350, and tankless descaling and service from $200 to $450. Multiple approved services may cost more.' : 'Maintenance pricing depends on equipment type, the service scope, access, and any parts required. We provide a written estimate showing included tasks and separately quoted repairs before work begins.'}</p>
+      <h3>Water Heater Maintenance Costs in Rocklin, CA</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
+            A full tune-up includes applicable flushing, anode rod inspection, relief valve assessment and safe testing, temperature checks, and safety inspections. Replacement parts and additional repairs are quoted separately.
+          </caption>
+          <thead><tr><th scope="col">Maintenance service</th><th scope="col">{ownerPreview ? 'Typical range' : 'Service estimate'}</th></tr></thead>
+          <tbody>
+            <tr><td>Tank flush &amp; sediment removal</td><td>{ownerPreview ? '$120 – $250' : 'See written estimate'}</td></tr>
+            <tr><td>Full tune-up (flush, anode check, T&amp;P assessment, temperature and safety checks)</td><td>{ownerPreview ? '$180 – $350' : 'See written estimate'}</td></tr>
+            <tr><td>Anode rod replacement</td><td>{ownerPreview ? '$150 – $300' : 'See written estimate'}</td></tr>
+            <tr><td>T&amp;P relief valve replacement</td><td>{ownerPreview ? '$150 – $300' : 'See written estimate'}</td></tr>
+            <tr><td>Brass drain valve upgrade</td><td>{ownerPreview ? '$150 – $300' : 'See written estimate'}</td></tr>
+            <tr><td>Tankless descale &amp; service</td><td>{ownerPreview ? '$200 – $450' : 'See written estimate'}</td></tr>
+            <tr><td>Tankless isolation valve kit fitted</td><td>{ownerPreview ? '$250 – $500' : 'See written estimate'}</td></tr>
+            <tr><td>Thermal expansion tank replacement</td><td>{ownerPreview ? '$250 – $500' : 'See written estimate'}</td></tr>
+            <tr><td>Earthquake strapping brought to code</td><td>{ownerPreview ? '$120 – $280' : 'See written estimate'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        {ownerPreview && 'These are estimated company service ranges. '}Equipment, installation access, service scope, parts, and site conditions affect the written estimate.
+      </p>
+  </PricingFactors>
 
   <NumCards
     kicker="What is included"
-    heading="What a full water heater service includes"
-    intro="A flush on its own is better than nothing, but it is not a service. These are the items that decide whether a tank reaches the life it was built for."
+    heading="What Is Included in Our Water Heater Maintenance Service?"
+    intro="A complete tune-up checks applicable components, operating conditions, and safety features beyond the basic tank flush."
     items={[
-      { title: 'Flush & sediment removal', text: 'Tank isolated and cooled, drained through a hose, sediment agitated loose rather than just letting clear water run, then refilled and purged. This is what fixes popping noises and recovers lost efficiency.' },
-      { title: 'Anode rod inspection', text: 'We pull the rod and inspect it for corrosion and material loss, then recommend replacement based on its condition and the manufacturer’s guidance. Where it is well consumed it is replaced on the spot. This item decides whether your tank corrodes through early.' },
-      { title: 'T&P relief valve test', text: 'Inspected, and tested where the manufacturer’s instructions allow — a deteriorated valve is recommended for replacement rather than cycled. Discharge pipe checked for routing, with no illegal caps or reductions. A seized relief valve on a pressurised tank is the one genuinely dangerous fault.' },
-      { title: 'Thermostat set to 120F', text: 'Checked against a measured outlet temperature, not just the dial position — dials drift. 120F is commonly used to reduce scald risk and energy use. The right setting also depends on the manufacturer’s instructions, who lives in the house and Legionella prevention.' },
+      { title: 'Water Heater Flushing and Sediment Removal', text: 'We isolate the equipment and flush it according to the model’s instructions. Where appropriate, we agitate and remove sediment, then refill and purge the tank before returning it to service.' },
+      { title: 'Anode Rod Inspection and Replacement Recommendations', text: 'We inspect applicable sacrificial anodes for corrosion and material loss. We explain the condition and quote replacement parts and labor before work. Approved replacement may be possible during the same visit when parts and access allow.' },
+      { title: 'Temperature and Pressure Relief Valve Inspection', text: 'We inspect relief valve condition and discharge routing. Functional testing is performed only when the manufacturer permits it and the equipment can be tested safely. A deteriorated valve may require replacement. Never cap or restrict relief discharge.' },
+      { title: 'Water Heater Temperature and Thermostat Checks', text: 'We measure outlet temperature and assess thermostat operation. Around 120°F is common in residential settings, but equipment design, household scald risk, applicable requirements, and microbial control considerations can affect what is appropriate.' },
     ]}
     alt_bg={true}
   />
@@ -160,274 +182,303 @@ const schema = [
   <section class="section">
     <div class="wrap prose prose--wide">
       <div class="sec-head">
-        <div>
-          <p class="kicker">The flush</p>
-          <h2 id="flush" style="margin:0">Water Heater Flush in Rocklin, CA — What Actually Comes Out</h2>
-        </div>
-        <p class="sec-head__intro">
-          How much comes out depends on the tank's age, the water conditions and its history. On a
-          neglected tank, usually a lot.
-        </p>
+        <div><p class="kicker">Flushing</p><h2 id="flush" style="margin:0">Professional Water Heater Flushing in Rocklin, CA</h2></div>
+        <p class="sec-head__intro">Sediment accumulation depends on water quality, age, usage, and past service. We assess the tank before flushing it according to the manufacturer’s requirements.</p>
       </div>
-
       <div class="twoup">
         <article>
-          <h3>What comes off the bottom</h3>
+          <h3>What Water Heater Flushing Can Remove</h3>
           <ul class="ticks ticks--dark">
-            <li>On a ten year old tank, often a hardened crust, not loose grit</li>
-            <li><strong>It has to be broken up and drawn off, not just drained</strong></li>
-            <li>Enough of it can bury an electric unit's bottom element</li>
+            <li>Loose sediment and mineral deposits inside the tank</li>
+            <li>Some deposits on older equipment. Hardened material may remain after ordinary flushing.</li>
+            <li>Loose sediment that collects around a lower electric heating element</li>
           </ul>
         </article>
         <article>
-          <h3>What the flush tells us</h3>
+          <h3>What a Water Heater Flush Can Reveal</h3>
           <ul class="ticks ticks--dark">
-            <li>Rust-colored water — we check anode, tank and supply before concluding</li>
-            <li>Sulfur-like smells: bacterial activity, or reactions involving the anode rod</li>
-            <li><strong>A drain valve that will not re-seal is plastic on borrowed time</strong></li>
-            <li>Better swapped for brass than met over a <a href="/water-heater-leak-repair-rocklin">leak</a> later</li>
+            <li>Rust-colored water that calls for checking the tank, anode, and water supply</li>
+            <li>Sulfur-like odor that may involve bacterial activity or anode-related reactions</li>
+            <li>Drain valve wear or leakage after service</li>
+            <li><span>We can quote a compatible brass drain valve when required. See <a href="/water-heater-leak-repair-rocklin">water heater leak repair</a> for a leaking valve.{ownerPreview && ' A compatible brass drain valve upgrade typically costs $150–$300.'}</span></li>
           </ul>
         </article>
       </div>
-
-      <div class="callout">
-        <p>
-          A flush done once, late, is worth far less than one done yearly — a decade of baked-on
-          sediment has already done its damage.
-        </p>
-      </div>
+      <div class="callout"><p>Regular service may help manage sediment before substantial deposits accumulate. For older equipment with limited maintenance history, we check tank condition and manufacturer guidance before recommending a flush.</p></div>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Anode rod</p>
-          <h2 id="anode" style="margin:0">Anode Rod Replacement in Rocklin, CA</h2>
-        </div>
-        <p class="sec-head__intro">
-          The least understood part of a water heater, and the one that decides its lifespan.
-        </p>
+        <div><p class="kicker">Corrosion protection</p><h2 id="anode" style="margin:0">Anode Rod Replacement in Rocklin, CA</h2></div>
+        <p class="sec-head__intro">Sacrificial anode rods help protect compatible storage heaters against internal corrosion. We inspect rod condition and recommend replacement when appropriate.</p>
       </div>
-
       <div class="grid grid--3">
-        <article class="card">
-          <h3>What it does</h3>
-          <p>A magnesium or aluminum rod threaded into the top of the tank. It corrodes preferentially so the steel does not.</p>
-        </article>
-        <article class="card">
-          <h3>When it runs out</h3>
-          <p>Once the anode rod is significantly depleted, the tank's protective lining becomes more vulnerable to corrosion. The time this takes depends on water chemistry, usage and the manufacturer's recommendations.</p>
-        </article>
-        <article class="card">
-          <h3>Why it gets missed</h3>
-          <p>Nothing looks wrong from the outside. The part costs little — clearance, the right tools and a breaker bar are the barrier.</p>
-        </article>
+        <article class="card"><h3>How a Water Heater Anode Rod Works</h3><p>A compatible magnesium or aluminum-based sacrificial rod corrodes preferentially, helping protect the steel vessel. Anode design varies by model.</p></article>
+        <article class="card"><h3>When an Anode Rod Needs Replacement</h3><p>Material loss, corrosion, water chemistry, usage, and manufacturer guidance determine whether a new rod is appropriate.{ownerPreview && ' Anode rod replacement typically costs $150–$300.'}</p></article>
+        <article class="card"><h3>Why Professional Anode Rod Inspection Matters</h3><p>We check clearance and access and select compatible parts to avoid damage to tank fittings. Inspection intervals depend on the equipment and water conditions.</p></article>
       </div>
-
-      <div class="callout">
-        <p>
-          If you only ever pay for one piece of water heater maintenance, make it an anode rod
-          inspection around year four.
-        </p>
-      </div>
-
+      <div class="callout"><p>We review the model’s requirements and suggest an inspection schedule based on water conditions and usage. Anode service can support corrosion protection but cannot guarantee the tank will not fail.</p></div>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Service plan</p>
-          <h2 id="plan" style="margin:0">An Annual Service Plan Makes Sense for Most Homes</h2>
-        </div>
-        <p class="sec-head__intro">
-          The practical problem with annual maintenance is not cost, it is remembering. A standing visit
-          solves that.
-        </p>
+        <div><p class="kicker">Tankless servicing</p><h2 id="tankless-maintenance" style="margin:0">Tankless Water Heater Maintenance and Descaling in Rocklin, CA</h2></div>
+        <p class="sec-head__intro">We service compatible tankless equipment to manage mineral buildup, maintain water flow, and identify operating problems. Descaling frequency depends on the model, water quality, and usage. Annual service may be a useful starting point.</p>
       </div>
-
       <div class="grid grid--3">
-        <article class="card">
-          <h3>How it works</h3>
-          <p>We contact you when your unit is due, come out at a time that suits, do the full tune-up and leave the written record.</p>
-        </article>
-        <article class="card">
-          <h3>Nothing bundled in</h3>
-          <p>Nothing added that you did not ask for, and no contract that renews itself without you noticing.</p>
-        </article>
-        <article class="card">
-          <h3>Worth most for</h3>
-          <p>Several units, a tankless system needing descaling, or a rental where failure means an emergency callout. Quoted per unit, in writing.</p>
-        </article>
+        <article class="card"><h3>Tankless Heat Exchanger Descaling</h3><p>We use manufacturer-appropriate descaling solution on compatible equipment to address deposits in the water passages.</p></article>
+        <article class="card"><h3>Inlet Filter and Combustion Air Inspection</h3><p>We inspect and clean applicable inlet screens and air intake components as specified for the model.</p></article>
+        <article class="card"><h3>Flame Rod and Error History Assessment</h3><p>We inspect applicable flame-sensing components and review fault history where the model supports it.</p></article>
+        <article class="card"><h3>Isolation Valves and Maintenance Access</h3><p>We check the existing service valves and can quote compatible isolation valves to support future maintenance.</p></article>
+      </div>
+      <p>{ownerPreview ? `We service supported ${tanklessBrands} models. Tankless descaling and service ranges from $200 to $450, and a separately required isolation valve kit ranges from $250 to $500.` : `Ask about model support for ${tanklessBrands} equipment. The written estimate identifies any required isolation valve work separately.`} For an existing fault, see <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair</a>. If service is no longer practical, see <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement</a>.</p>
+
+      <div class="sec-head" style="margin-top:56px">
+        <div><p class="kicker">Equipment types</p><h2 id="equipment-maintenance" style="margin:0">Gas, Electric, and Heat Pump Water Heater Maintenance</h2></div>
+      </div>
+      <div class="grid grid--3">
+        <article class="card"><h3>Gas Water Heater Maintenance</h3><p>We inspect applicable burners, flame condition, combustion air intake, safety controls, and venting. Combustion and draft checks, flushing, anode inspection, and relief valve assessment depend on the equipment.</p></article>
+        <article class="card"><h3>Electric Water Heater Maintenance</h3><p>Qualified personnel assess applicable elements, thermostats, electrical connections, and temperature with proper isolation and verification. Tank flushing, anode checks, and relief valve checks are model-specific.</p></article>
+        <article class="card"><h3>Heat Pump Water Heater Maintenance</h3><p>{ownerPreview ? 'We provide manufacturer-appropriate maintenance on supported heat pump water heaters, including applicable storage tank checks.' : 'We assess the storage tank checks and manufacturer requirements that apply to your heat pump model. Call with the model number to confirm service scope.'}</p></article>
       </div>
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">DIY or pro</p>
-          <h2 id="diy" style="margin:0">DIY Versus Professional Maintenance</h2>
-        </div>
-        <p class="sec-head__intro">
-          Plenty of homeowners flush their own tank, and do it well. The rest of the service is a
-          different matter.
-        </p>
+        <div><p class="kicker">Annual servicing</p><h2 id="plan" style="margin:0">Annual Water Heater Maintenance Plans in Rocklin, CA</h2></div>
+        <p class="sec-head__intro">{ownerPreview ? 'Our annual maintenance plan provides scheduled servicing and written records based on the equipment and manufacturer’s recommendations.' : 'A regular maintenance schedule makes it easier to keep track of servicing for single-family homes and rental properties.'}</p>
       </div>
-
-      <div class="twoup">
-        <article>
-          <h3>Flushing it yourself</h3>
-          <ul class="ticks ticks--dark">
-            <li>Gas control to OFF or breaker off, cold inlet closed, tank left to cool</li>
-            <li>Hose onto the drain valve, routed somewhere safe; open a hot tap to break the vacuum</li>
-            <li>Follow the manufacturer's flushing instructions to remove sediment. If the procedure requires briefly reopening the cold inlet, do so only as directed and with the drain hose securely positioned.</li>
-            <li><strong>Never restore the heat until a hot tap is running steadily</strong></li>
-            <li>A dry-fired element is dead in seconds</li>
-          </ul>
-        </article>
-        <article>
-          <h3>What needs a professional</h3>
-          <ul class="ticks ticks--dark">
-            <li>Anode rod — clearance, a 1-1/16 inch socket, real torque, fragile tank threads</li>
-            <li>T&amp;P testing can leave an old valve weeping, so keep a spare on hand</li>
-            <li>Combustion and draft checks need instruments</li>
-            <li><strong>Element resistance testing — power disconnected, circuit verified de-energised</strong></li>
-            <li>A drain valve failing mid-flush: isolate and drain the tank first</li>
-          </ul>
-        </article>
+      <div class="grid grid--3">
+        <article class="card"><h3>Scheduled Water Heater Maintenance Reminders</h3><p>{ownerPreview ? 'We send reminders when the unit is due, arrange an appointment, complete the agreed service, and provide a written record.' : 'We recommend a suitable service interval, arrange the agreed work, and provide a written record after the visit.'}</p></article>
+        <article class="card"><h3>Transparent Service Scope and Pricing</h3><p>We explain the scope and written price before service. Additional parts and repairs require your approval.{ownerPreview && ' The plan has no unwanted bundles or undisclosed automatic renewals.'}</p></article>
+        <article class="card"><h3>Maintenance for Homes and Rental Properties</h3><p>Scheduling can help households with multiple heaters, tankless systems needing descaling, and rentals where a service interruption affects tenants.{ownerPreview && ' We quote the service in writing per unit.'}</p></article>
       </div>
-
-      <div class="callout">
-        <p>
-          A reasonable middle ground: flush it yourself between visits, and follow your manufacturer's
-          recommended schedule for the professional inspection — annually for many units.
-        </p>
-      </div>
-
-      <p class="note" style="margin-top:26px">
-        Is your water heater already leaking, smelling odd or failing to heat? That is a repair job, not
-        maintenance. See <a href="/">water heater repair in Rocklin</a> for diagnostics.
-      </p>
-
 
       <div class="sec-head" style="margin-top:56px">
-        <div>
-          <p class="kicker">Lifespan</p>
-          <h2 id="lifespan" style="margin:0">How Maintenance Extends the Life of Your Water Heater</h2>
-        </div>
-        <p class="sec-head__intro">
-          Many conventional tank water heaters have an expected service life of roughly 10 to 13 years,
-          although actual lifespan varies with water quality, usage, installation and maintenance.
-        </p>
+        <div><p class="kicker">Homeowner care</p><h2 id="diy" style="margin:0">DIY Water Heater Maintenance vs. Professional Servicing</h2></div>
+        <p class="sec-head__intro">Homeowner care should follow the model’s instructions. Work involving gas, electrical components, pressure, or hot discharge requires professional assessment when conditions are unsafe.</p>
       </div>
-
       <div class="twoup">
         <article>
-          <h3>What annual maintenance addresses</h3>
+          <h3>Basic Water Heater Care for Homeowners</h3>
           <ul class="ticks ticks--dark">
-            <li>Sediment trapping heat against the steel — cleared by the flush</li>
-            <li><strong>A spent anode rod leaving the glass lining undefended</strong></li>
-            <li>Lost efficiency recovered and the rumbling quieted</li>
-            <li>A seeping fitting caught before it soaks the drywall</li>
-            <li>The relief valve confirmed working</li>
+            <li>Follow the manufacturer’s maintenance and shutdown instructions</li>
+            <li>Keep the area accessible and watch for visible moisture or corrosion</li>
+            <li>Flush only if the manufacturer permits homeowner servicing and site conditions are safe</li>
+            <li>Avoid exposure to hot water, steam, and pressurized discharge</li>
+            <li>Keep an empty tank off. Restore power only after it has been properly refilled per the manufacturer’s instructions.</li>
           </ul>
         </article>
         <article>
-          <h3>The less obvious benefit</h3>
+          <h3>Water Heater Maintenance Best Left to Professionals</h3>
           <ul class="ticks ticks--dark">
-            <li>A tank looked at every year does not surprise you</li>
-            <li><strong>We say a year or two out that you should start budgeting</strong></li>
-            <li>You choose a <a href="/water-heater-replacement-rocklin">replacement</a> on a Tuesday, with time to compare</li>
-            <li>Not at 7am on a Sunday with water running across the garage floor</li>
+            <li>Anode rod inspection and replacement</li>
+            <li>Temperature and pressure relief valve assessment</li>
+            <li>Gas combustion and venting checks</li>
+            <li>Electrical element and thermostat testing</li>
+            <li>Failed drain valve diagnosis and replacement</li>
           </ul>
         </article>
       </div>
+      <p class="note">For an existing fault, see <a href="/">water heater repair in Rocklin</a>. If you see water around the unit, see <a href="/water-heater-leak-repair-rocklin">water heater leak repair</a>.</p>
 
-      <p class="note" style="margin-top:26px">
-        Is something already wrong? No hot water, noises that survive a flush, an error code on a
-        tankless display. Start with <a href="/">water heater repair</a> and we will diagnose it
-        first. Maintenance is for units that are working.
-      </p>
+      <div class="sec-head" style="margin-top:56px">
+        <div><p class="kicker">Equipment lifespan</p><h2 id="lifespan" style="margin:0">How Regular Maintenance Can Support Water Heater Lifespan</h2></div>
+        <p class="sec-head__intro">A conventional storage heater may last about a decade, with some estimates around 10 to 13 years. Design, installation, water conditions, usage, and maintenance all influence service life. Regular servicing can help reduce avoidable wear but cannot guarantee a particular lifespan.</p>
+      </div>
+      <div class="twoup">
+        <article>
+          <h3>Equipment Problems Regular Maintenance Can Identify</h3>
+          <ul class="ticks ticks--dark">
+            <li>Sediment and mineral accumulation</li>
+            <li>Deteriorated sacrificial anodes</li>
+            <li>Reduced performance or unusual noises</li>
+            <li>Seeping connections and early signs of leakage</li>
+            <li>Relief valve condition and applicable safety concerns</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Planning Repairs and Replacement Before Equipment Failure</h3>
+          <ul class="ticks ticks--dark">
+            <li>Regular assessment of equipment condition</li>
+            <li>Notice of developing issues when detectable</li>
+            <li><span>Time to compare <a href="/">repair</a> and <a href="/water-heater-replacement-rocklin">replacement</a> options</span></li>
+            <li>More time to plan if the equipment is approaching replacement</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">We explain our findings after service and help you compare your options when the equipment needs attention. Some failures occur without advance warning.</p>
     </div>
   </section>
 
+  <NumCards
+    kicker="Our standard"
+    heading="Why Choose Rocklin Water Heater Pros for Maintenance?"
+    intro="Our maintenance visits focus on equipment condition, preventive servicing, and clear recommendations. We provide a written estimate before work and document the results afterward."
+    items={[
+      { title: ownerPreview ? 'Licensed and Insured Water Heater Specialists' : 'Water Heater Maintenance Specialists', text: ownerPreview ? 'Our licensed and insured specialists inspect and maintain water heating equipment according to applicable model requirements.' : 'We focus on water heating systems and assess the components and maintenance needs that apply to each model.' },
+      { title: 'Maintenance Recommendations Without Unnecessary Upselling', text: 'We explain the condition of each component and recommend replacement only when equipment condition or manufacturer guidance supports it. Additional work requires approval.' },
+      { title: 'Documented Water Heater Maintenance Records', text: 'We document applicable anode condition, sediment observations, measured temperature, static pressure, and follow-up recommendations. These records may help document servicing for a warranty claim.' },
+      { title: 'Storage Tank and Tankless Water Heater Maintenance', text: ownerPreview ? `We service supported gas, electric, and heat pump storage tanks and offer descaling for supported ${tanklessBrands} tankless models.` : `We maintain gas, electric, and compatible tankless systems. Contact us to confirm heat pump or tankless model support, including ${tanklessBrands} equipment.` },
+    ]}
+  />
+
+  <ProcessSteps
+    heading="Our Water Heater Maintenance and Tune-Up Process"
+    img="/images/water-heater-repair-rocklin-technician-servicing-unit.webp"
+    alt="Technician servicing a water heater"
+    steps={[
+      { title: 'Safe Equipment Isolation and Preparation', text: 'We assess the unit, isolate the applicable water and energy supplies, and allow storage equipment to cool as needed before servicing.' },
+      { title: 'Tank Flushing and Sediment Removal', text: 'We flush compatible tanks according to the manufacturer, agitate sediment where appropriate, and refill and purge before restoring operation.' },
+      { title: 'Anode Rod and Relief Valve Inspection', text: 'We assess applicable sacrificial rods, the relief valve, and discharge piping. Functional testing takes place only where safe and supported by the manufacturer. Additional parts are quoted before work.' },
+      { title: 'Gas or Electric Equipment Inspection', text: 'We inspect applicable gas burners, flame condition, air intake, venting, draft, and controls such as thermocouples or flammable vapor sensors. Qualified personnel check applicable electric elements, thermostats, terminals, and wiring using appropriate electrical safety procedures.' },
+      { title: 'Seismic Restraints, Drain Pan, and Expansion Tank Assessment', text: 'We inspect applicable restraints, drain pan and line, static water pressure, and expansion tank condition. We assess the expansion tank using appropriate diagnostic procedures that go beyond a tap test. Diagnostic procedures and installation requirements depend on the equipment and property.' },
+      { title: 'Tankless Descaling and Equipment Servicing', text: 'We descale supported units, check applicable filters and air intake, inspect flame sensing, and review available fault history. We assess isolation valves and can quote compatible valve work when needed.' },
+      { title: 'Written Maintenance Record and Recommendations', text: 'We document applicable anode condition, sediment, measured temperature and pressure, and follow-up recommendations. We discuss maintenance timing, records for warranty purposes, and equipment condition for future planning.' },
+    ]}
+  />
+
   <BeforeAfter
     serviceLabel="Water heater maintenance"
-    heading="Typical jobs, before and after."
+    kicker="Illustrative examples"
+    heading="Common Water Heater Maintenance Scenarios"
+    outcomeLabel="Service approach"
     items={[
       {
-        title: 'A tank popping and rumbling from the hallway',
-        before: 'Hardened sediment sitting on the bottom of a tank that had never been flushed, with water flashing to steam underneath it and the burner running longer than it should.',
-        after: 'Flushed with the sediment agitated loose rather than just drained, then refilled and purged. A proper flush clears most of it and the noise usually goes with it.',
+        title: 'Storage Water Heater With Popping and Rumbling Noises',
+        before: 'Sediment buildup may affect heat transfer and contribute to popping or rumbling during the heating cycle.',
+        after: 'Evaluate tank condition and perform model-appropriate flushing when suitable. Persistent noise warrants further diagnosis.',
         img: '/images/water-heater-maintenance-rocklin-pressure-gauge-valves.webp',
-        alt: 'Water heater valves and gauge checked during an annual service in Rocklin, California',
+        alt: 'Water heater valves and pressure gauge',
       },
       {
-        title: 'An anode rod well consumed inside the warranty period',
-        before: 'A rod pulled on a mid-life tank and found heavily corroded, leaving the corrosion nowhere to go but the tank wall.',
-        after: 'Replaced on the spot according to its condition and the manufacturer’s guidance, with the condition written into the service record for the next visit.',
+        title: 'Water Heater With a Deteriorated Anode Rod',
+        before: 'A sacrificial rod may show corrosion and material loss even when the heater looks sound from the outside.',
+        after: 'Inspect the rod and compatible equipment. Recommend replacement where warranted and record the findings in the maintenance report.',
         img: '/images/electric-water-heater-repair-rocklin-parts-on-bench.webp',
-        alt: 'Water heater parts laid out on a bench during a Rocklin, California service visit',
+        alt: 'Water heater components on a workbench',
       },
       {
-        title: 'A tankless unit losing output to scale',
-        before: 'A wall-hung unit never descaled since installation, with scale through the heat exchanger and a clogged inlet filter screen.',
-        after: 'Descaling solution circulated through the exchanger, filter screen and air intake cleaned, flame rod inspected and the error history read off the board.',
+        title: 'Tankless Water Heater With Reduced Performance From Scale',
+        before: 'Mineral deposits may restrict flow through the heat exchanger and reduce performance.',
+        after: 'Check filter condition and review service history. Where appropriate, descale, inspect applicable flame-sensing components, and review available error history.',
         img: '/images/tankless-water-heater-repair-rocklin-control-panel.webp',
-        alt: 'Tankless water heater control panel checked during a descale and service in Rocklin, California',
+        alt: 'Tankless water heater control panel',
       },
     ]}
   />
 
-  <ProblemsBand
-    heading="Common Water Heater Maintenance Issues We Address"
-    intro="The situations an annual service puts right, and what each one normally involves."
-    ctaLabel="Ask a technician →"
+  <TrustProof
+    heading="Our Water Heater Maintenance Standards"
+    kicker="Service standards"
     items={[
-      { title: 'Popping, rumbling and kettling noises', text: 'Hardened sediment on the bottom of the tank with water flashing to steam underneath it. A proper flush with agitation clears most of it. If the noise survives the flush, the sediment has cemented itself and at least you know where you stand.' },
-      { title: 'A heater that costs more to run than it used to', text: 'Sediment insulates the water from the burner, so the burner runs longer and the gas bill creeps up. Clearing it recovers the efficiency you paid for.' },
-      { title: 'Corrosion nobody has looked at', text: 'A spent anode rod leaves the glass lining undefended and nothing looks wrong from the outside. We inspect the rod for corrosion and material loss and replace it according to its condition and the manufacturer’s guidance.' },
+      ownerPreview ? 'California Contractors State License Board licensing' : 'California contractor licensing can be verified through the CSLB',
+      ownerPreview ? 'General liability and workers’ compensation insurance' : 'Insurance documentation can be checked before work',
+      'Water heater specialists for preventive and model-specific servicing',
+      'Written service estimate before work begins',
+      ownerPreview ? 'We coordinate applicable Rocklin permits and attend inspections for covered installation or replacement work' : 'Permit requirements depend on the scope. Routine maintenance and installation or replacement work can have different requirements.',
+      'Local Rocklin service across ZIP codes 95677 and 95765',
     ]}
   />
 
-  <PricingFactors
-    heading="What Affects Water Heater Maintenance Cost?"
-    range="$120–$500 for listed maintenance services, depending on unit type, service scope and access"
-    factors={[
-      { title: 'Basic flush or full tune-up', text: 'A flush and sediment removal on its own sits at the bottom of the range. A full tune-up adds the anode inspection, the T&P inspection, thermostat calibration and the applicable safety checks.' },
-      { title: 'Tank or tankless', text: 'A tankless descale takes longer than a tank flush because descaling solution has to be circulated through the heat exchanger, so it sits higher. Isolation valves, where the unit does not already have them, are priced separately.' },
-      { title: 'Access and any parts needed', text: 'Standard garage or utility-closet access is the straightforward case. Tight attic and upstairs-platform installs sit higher. Parts and any additional repairs are quoted separately, in writing, before work begins.' },
-    ]}
-  >
-      <h2>What Water Heater Maintenance Costs in Rocklin, CA</h2>
-      <div class="table-wrap">
-        <table>
-          <caption class="note" style="caption-side:bottom;text-align:left;padding:10px 16px">
-            Our estimated service prices, not verified market averages — they vary by model, accessibility, parts required and site conditions. The basic flush covers tank draining and sediment removal; the full tune-up includes the tank flush, anode rod inspection, T&P valve inspection and applicable safety checks. Anode rod replacement, T&P valve replacement and other parts are additional only when required. Your written estimate identifies what is included before work begins.
-          </caption>
-          <thead><tr><th scope="col">Maintenance service</th><th scope="col">Typical range</th></tr></thead>
-          <tbody>
-            <tr><td>Tank flush &amp; sediment removal</td><td>$120 – $250</td></tr>
-            <tr><td>Full tune-up (flush, anode check, T&amp;P test, calibration, safety checks)</td><td>$180 – $350</td></tr>
-            <tr><td>Anode rod replacement</td><td>$150 – $300</td></tr>
-            <tr><td>T&amp;P relief valve replacement</td><td>$150 – $300</td></tr>
-            <tr><td>Brass drain valve upgrade</td><td>$150 – $300</td></tr>
-            <tr><td>Tankless descale &amp; service</td><td>$200 – $450</td></tr>
-            <tr><td>Tankless isolation valve kit fitted</td><td>$250 – $500</td></tr>
-            <tr><td>Thermal expansion tank replacement</td><td>$250 – $500</td></tr>
-            <tr><td>Earthquake strapping brought to code</td><td>$120 – $280</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">
-        Ranges reflect Rocklin and Placer County labor rates for 2026 and assume standard garage or
-        utility-closet access. Tight attic and upstairs-platform installs sit higher.
-      </p>
-  </PricingFactors>
+  <Coverage
+    heading="Water Heater Maintenance in Rocklin and Nearby Communities"
+    intro="Rocklin Water Heater Pros provides water heater maintenance throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers maintain their systems in Whitney Ranch, Stanford Ranch, Sunset Whitney, Springfield at Whitney Oaks, Clover Valley, and the Sierra College and Rocklin Commons areas."
+    nearbyNote={ownerPreview ? 'Water heater maintenance appointments are also available in Roseville, Loomis, Lincoln, Granite Bay, Citrus Heights, and Auburn. Contact us to confirm service availability and schedule your maintenance visit.' : undefined}
+  />
+  {ownerPreview && <ReviewSlider kicker="Sample reviews for owner review" />}
 
-  <TrustProof />
-  <ReviewSlider />
-  <Faq items={faqs} heading="Water Heater Maintenance Questions Rocklin Homeowners Ask" />
+  <Faq items={faqs} heading="Frequently Asked Questions About Water Heater Maintenance in Rocklin, CA" />
   <RelatedReading slugs={['water-heater-making-noise', 'how-long-do-water-heaters-last']} />
-
-  <RelatedServices exclude="/water-heater-maintenance-rocklin" />
-  <Coverage service="Water heater maintenance" />
-  <CtaBand
-    heading="Book your annual water heater service in Rocklin."
-    text="A flush, an anode check and a T&P test now costs a fraction of a replacement later. Call us or send a message and we will find a time."
+  <RelatedServices
+    exclude="/water-heater-maintenance-rocklin"
+    linkLabels={{
+      '/': 'Explore water heater repair services',
+      '/water-heater-replacement-rocklin': 'Explore water heater replacement services',
+      '/water-heater-installation-rocklin': 'Explore water heater installation services',
+      '/tankless-water-heater-repair-rocklin': 'Explore tankless water heater repair',
+    }}
+    descriptions={{
+      '/water-heater-replacement-rocklin': 'Compare equipment for an aging or failed storage tank.',
+      '/water-heater-installation-rocklin': 'Plan water heating for new locations, conversions, and relocations.',
+      '/tankless-water-heater-repair-rocklin': ownerPreview
+        ? 'Diagnose error codes, scale, and ignition or flow faults on supported Rinnai, Navien, Noritz, and Rheem models.'
+        : 'Diagnose tankless error codes, scale, and ignition or flow faults. Call to confirm model support for Rinnai, Navien, Noritz, and Rheem.',
+    }}
   />
-  <ContactSection />
+
+  <CtaBand
+    heading="Schedule Your Water Heater Maintenance in Rocklin, CA"
+    text="Keep your water heating system maintained with professional tank flushing, anode rod inspections, equipment safety checks, and tankless descaling. Contact Rocklin Water Heater Pros to discuss your equipment, maintenance history, service options, and appointment availability. Request a written estimate for water heater maintenance in Rocklin, CA."
+    secondaryLabel="Schedule Water Heater Maintenance"
+  />
+  <ContactSection
+    heading="Request Your Water Heater Maintenance Service"
+    intro="Tell us your water heater type, approximate age, installation location, and when it was last serviced. Whether you need a tank flush, complete tune-up, anode rod inspection, or tankless descaling, we will contact you to discuss maintenance options, estimated pricing, and appointment availability."
+    steps={[
+      'We call you back to discuss your equipment and maintenance requirements.',
+      'We confirm a preliminary price range and appointment arrival window.',
+      'You receive a written service estimate before approving work.',
+    ]}
+    messageLabel="Tell us about your water heater maintenance needs"
+    messagePlaceholder="Example: Five-year-old 50-gallon gas water heater in the garage, last serviced two years ago. Interested in a full tune-up and anode rod inspection."
+    submitLabel="Request My Water Heater Maintenance"
+    showUnverifiedContactDetails={ownerPreview}
+  />
 </Base>
+
+<style is:global>
+  .hero.maintenance-hero .wrap {
+    padding-block: clamp(32px, 5vw, 52px);
+  }
+
+  .maintenance-hero .wrap > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .maintenance-hero h1 {
+    margin: 0 0 12px;
+  }
+
+  .maintenance-hero .eyebrow {
+    margin: 0 0 8px;
+  }
+
+  .hero.maintenance-hero .lede {
+    max-width: 62ch;
+    margin: 0 auto;
+  }
+
+  .hero.maintenance-hero .lede + .lede {
+    margin-top: 8px;
+  }
+
+  .hero.maintenance-hero .cta {
+    margin-top: 18px;
+    gap: 10px 14px;
+  }
+
+  .maintenance-hero .hero__fee {
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px auto 0;
+    text-align: center;
+  }
+
+  .hero.maintenance-hero .trust {
+    max-width: 35rem;
+    margin: 16px auto 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    text-align: left;
+  }
+
+  @media (max-width: 480px) {
+    .hero.maintenance-hero .cta {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 18rem;
+      margin-inline: auto;
+    }
+
+    .hero.maintenance-hero .trust {
+      width: fit-content;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import type { HomepageClaims } from '../data/homepage-recovery';
 
 export interface Props {
   title: string;
@@ -11,11 +12,13 @@ export interface Props {
   image?: string;
   schema?: unknown[];
   noindex?: boolean;
+  homepageClaims?: HomepageClaims;
 }
 
-const { title, description, path, image = site.defaultImage, schema = [], noindex = false } = Astro.props;
+const { title, description, path, image = site.defaultImage, schema = [], noindex = false, homepageClaims } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const ogImage = new URL(image, site.url).href;
+const isHomepage = path === '/';
 
 // ---- Global LocalBusiness (Plumber) node: emitted on every page. -------
 // This is the single most important piece of local SEO markup. It must
@@ -71,7 +74,17 @@ const website = {
   inLanguage: 'en-US',
 };
 
-const graph = { '@context': 'https://schema.org', '@graph': [localBusiness, website, ...schema] };
+const homepageBusiness = {
+  '@type': 'Plumber',
+  '@id': localBusiness['@id'],
+  name: site.name,
+  url: canonical,
+  telephone: site.phone,
+  image: localBusiness.image,
+  logo: localBusiness.logo,
+  areaServed: localBusiness.areaServed.slice(0, 1),
+};
+const graph = { '@context': 'https://schema.org', '@graph': [isHomepage ? homepageBusiness : localBusiness, website, ...schema] };
 ---
 <!doctype html>
 <html lang="en-US">
@@ -84,8 +97,8 @@ const graph = { '@context': 'https://schema.org', '@graph': [localBusiness, webs
   {noindex && <meta name="robots" content="noindex,follow" />}
   <meta name="geo.region" content="US-CA" />
   <meta name="geo.placename" content="Rocklin, California" />
-  <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
-  <meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />
+  {!isHomepage && <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />}
+  {!isHomepage && <meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />}
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.name} />
@@ -106,10 +119,10 @@ const graph = { '@context': 'https://schema.org', '@graph': [localBusiness, webs
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
-  <Header />
+  <Header showBusinessClaims={!isHomepage} homepageClaims={homepageClaims} />
   <main id="main">
     <slot />
   </main>
-  <Footer />
+  <Footer showBusinessClaims={!isHomepage} homepageClaims={homepageClaims} />
 </body>
 </html>

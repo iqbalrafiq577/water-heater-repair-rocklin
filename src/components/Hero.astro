@@ -3,9 +3,11 @@ import { site } from '../data/site';
 import { services } from '../data/nav';
 
 export interface Props {
+  class?: string;
   eyebrow?: string;
   h1: string;
   lede: string;
+  ledeFollowup?: string;
   points?: string[];
   bg?: string;
   bgAlt?: string;
@@ -21,12 +23,15 @@ export interface Props {
   quoteType?: string;
   /** Replaces the whole offer line under the buttons. */
   feeLine?: string;
+  secondaryLabel?: string;
 }
 
 const {
+  class: heroClass,
   eyebrow,
   h1,
   lede,
+  ledeFollowup,
   points = [
     'Same-day appointments across Rocklin',
     'Written price before any work starts',
@@ -43,6 +48,7 @@ const {
   center = false,
   quoteType = 'replacement',
   feeLine,
+  secondaryLabel = 'Request a quote',
 } = Astro.props;
 
 // Every hero image has an 800px copy (`-800w.webp`) so phones skip the full-size file.
@@ -52,7 +58,7 @@ const wide: Record<string, [number, number]> = {
 const [bgW, bgH] = wide[bg] ?? [1500, 1000];
 const bgSmall = bg.replace(/\.webp$/, '-800w.webp');
 ---
-<section class:list={['hero', { 'hero--center': center }]}>
+<section class:list={['hero', { 'hero--center': center }, heroClass]}>
   {/* Decorative background: the H1 beside it already carries the meaning,
       so alt is empty — but the file name stays descriptive for image search. */}
   <img class="hero__bg" src={bg} srcset={`${bgSmall} 800w, ${bg} ${bgW}w`} sizes="100vw" width={bgW} height={bgH} alt="" role="presentation" fetchpriority="high" decoding="async" data-desc={bgAlt} />
@@ -63,9 +69,10 @@ const bgSmall = bg.replace(/\.webp$/, '-800w.webp');
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1>{h1}</h1>
       <p class="lede">{lede}</p>
+      {ledeFollowup && <p class="lede">{ledeFollowup}</p>}
       <div class="cta">
         <a class="btn" href={site.phoneHref}>Call {site.phone}</a>
-        <a class="btn btn--ghost" href="/contact-us">Request a quote</a>
+        <a class="btn btn--ghost" href="/contact-us">{secondaryLabel}</a>
       </div>
       <p class="hero__fee">{feeLine ?? `Free ${quoteType} quotes · ${site.diagnosticFee} diagnostic credited toward the repair`}</p>
       <ul class="trust">{points.map((p) => <li>{p}</li>)}</ul>
