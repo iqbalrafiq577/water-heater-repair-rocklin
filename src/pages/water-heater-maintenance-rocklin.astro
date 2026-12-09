@@ -27,7 +27,7 @@ const crumbs = [
 const ownerPreview = import.meta.env.DEV
   && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname)
   && process.env.ROCKLIN_HOMEPAGE_RECOVERY_PREVIEW === '1';
-const tanklessBrands = 'Rinnai, Navien, Noritz, Takagi, and Rheem';
+const tanklessBrands = 'Rinnai, Navien, Noritz, and Rheem';
 
 const faqs = [
   { q: 'How often should a water heater be serviced?',
@@ -235,7 +235,7 @@ const schema = [
       <div class="grid grid--3">
         <article class="card"><h3>Gas Water Heater Maintenance</h3><p>We inspect applicable burners, flame condition, combustion air intake, safety controls, and venting. Combustion and draft checks, flushing, anode inspection, and relief valve assessment depend on the equipment.</p></article>
         <article class="card"><h3>Electric Water Heater Maintenance</h3><p>Qualified personnel assess applicable elements, thermostats, electrical connections, and temperature with proper isolation and verification. Tank flushing, anode checks, and relief valve checks are model-specific.</p></article>
-        <article class="card"><h3>Heat Pump Water Heater Maintenance</h3><p>{ownerPreview ? 'We provide manufacturer-appropriate maintenance on supported heat pump water heaters, including applicable storage tank checks.' : 'We assess the storage tank checks and manufacturer requirements that apply to your heat pump model. Call with the model number to confirm service scope.'}</p></article>
+        <article class="card"><h3>Heat Pump Water Heater Maintenance</h3><p>{ownerPreview ? 'We provide manufacturer-appropriate maintenance on supported heat pump water heaters, including applicable storage tank checks.' : 'We check the storage tank and follow the manufacturer requirements that apply to your heat pump model. Call with the model number to confirm service scope.'}</p></article>
       </div>
 
       <div class="sec-head" style="margin-top:56px">
@@ -323,12 +323,12 @@ const schema = [
     alt="Technician servicing a water heater"
     steps={[
       { title: 'Safe Equipment Isolation and Preparation', text: 'We assess the unit, isolate the applicable water and energy supplies, and allow storage equipment to cool as needed before servicing.' },
-      { title: 'Tank Flushing and Sediment Removal', text: 'We flush compatible tanks according to the manufacturer, agitate sediment where appropriate, and refill and purge before restoring operation.' },
+      { title: 'Tank Flushing and Sediment Removal', text: 'We flush compatible tanks according to the manufacturer’s instructions, agitate sediment where appropriate, and refill and purge before restoring operation.' },
       { title: 'Anode Rod and Relief Valve Inspection', text: 'We assess applicable sacrificial rods, the relief valve, and discharge piping. Functional testing takes place only where safe and supported by the manufacturer. Additional parts are quoted before work.' },
       { title: 'Gas or Electric Equipment Inspection', text: 'We inspect applicable gas burners, flame condition, air intake, venting, draft, and controls such as thermocouples or flammable vapor sensors. Qualified personnel check applicable electric elements, thermostats, terminals, and wiring using appropriate electrical safety procedures.' },
       { title: 'Seismic Restraints, Drain Pan, and Expansion Tank Assessment', text: 'We inspect applicable restraints, drain pan and line, static water pressure, and expansion tank condition. We assess the expansion tank using appropriate diagnostic procedures that go beyond a tap test. Diagnostic procedures and installation requirements depend on the equipment and property.' },
       { title: 'Tankless Descaling and Equipment Servicing', text: 'We descale supported units, check applicable filters and air intake, inspect flame sensing, and review available fault history. We assess isolation valves and can quote compatible valve work when needed.' },
-      { title: 'Written Maintenance Record and Recommendations', text: 'We document applicable anode condition, sediment, measured temperature and pressure, and follow-up recommendations. We discuss maintenance timing, records for warranty purposes, and equipment condition for future planning.' },
+      { title: 'Written Maintenance Record and Recommendations', text: 'We hand over a written record of the visit and walk you through what we found. We discuss maintenance timing, records for warranty purposes, and equipment condition for future planning.' },
     ]}
   />
 
@@ -348,7 +348,7 @@ const schema = [
       {
         title: 'Water Heater With a Deteriorated Anode Rod',
         before: 'A sacrificial rod may show corrosion and material loss even when the heater looks sound from the outside.',
-        after: 'Inspect the rod and compatible equipment. Recommend replacement where warranted and record the findings in the maintenance report.',
+        after: 'Inspect the anode rod on compatible equipment. Recommend replacement where warranted and record the findings in the maintenance report.',
         img: '/images/electric-water-heater-repair-rocklin-parts-on-bench.webp',
         alt: 'Water heater components on a workbench',
       },

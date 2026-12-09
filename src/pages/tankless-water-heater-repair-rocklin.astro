@@ -27,8 +27,8 @@ const crumbs = [
 const ownerPreview = import.meta.env.DEV
   && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname)
   && process.env.ROCKLIN_HOMEPAGE_RECOVERY_PREVIEW === '1';
-const brands = ['Rinnai', 'Navien', 'Noritz', 'Takagi', 'Rheem', 'Bosch'];
-const brandNames = 'Rinnai, Navien, Noritz, Takagi, Rheem, and Bosch';
+const brands = ['Rinnai', 'Navien', 'Noritz', 'Rheem'];
+const brandNames = 'Rinnai, Navien, Noritz, and Rheem';
 
 const faqs = [
   { q: 'How much does tankless water heater repair cost in Rocklin, CA?',
@@ -250,7 +250,7 @@ const schema = [
       </div>
 
       <h2>When Should You Replace Instead of Repairing a Tankless Water Heater?</h2>
-      <p>Start with the condition of the unit and the scope of the repair. Comparing a repair around half the installed cost of replacement can help frame the decision. Equipment age, including the 12- and 15-year marks, is one consideration alongside warranty, maintenance history, and likely remaining service life.</p>
+      <p>Start with the condition of the unit and the scope of the repair. Comparing a repair around half the installed cost of replacement can help frame the decision. Equipment age is one consideration alongside warranty, maintenance history, and likely remaining service life.</p>
       <ul>
         <li><strong>Damaged or leaking heat exchanger.</strong> Identify the leak source and compare exchanger cost and labor with an installed replacement. Check whether the exchanger is still under warranty.</li>
         <li><strong>Repeated component failures.</strong> A history of board, fan, or gas valve problems may change the economics of another repair. Review fault history and installation conditions.</li>
