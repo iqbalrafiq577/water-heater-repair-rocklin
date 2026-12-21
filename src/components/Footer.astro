@@ -35,7 +35,7 @@ const showHeatPumps = homepageClaims
           <li><a href={site.phoneHref}>{site.phone}</a></li>
           {(homepageClaims?.email ?? showBusinessClaims) && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
           {(homepageClaims?.address ?? showBusinessClaims) && <li>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</li>}
-          {(homepageClaims?.emergencyHours ?? showBusinessClaims) && <li>{site.hours}</li>}
+          <li>{homepageClaims?.emergencyHours ? site.hours : "Call for appointment availability"}</li>
         </ul>
         <h3 style="margin-top:18px">Areas Covered</h3>
         <p style="margin:0">Rocklin ({site.zips.join(', ')}){(homepageClaims?.nearbyCities ?? showBusinessClaims) && `, ${site.nearbyCities.map((c) => c.name).join(', ')}`}.</p>

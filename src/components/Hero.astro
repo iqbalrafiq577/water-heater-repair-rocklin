@@ -1,6 +1,5 @@
 ---
 import { site } from '../data/site';
-import { services } from '../data/nav';
 
 export interface Props {
   class?: string;
@@ -24,6 +23,7 @@ export interface Props {
   /** Replaces the whole offer line under the buttons. */
   feeLine?: string;
   secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
 const {
@@ -33,7 +33,7 @@ const {
   lede,
   ledeFollowup,
   points = [
-    'Same-day appointments across Rocklin',
+    'Call to confirm scheduling and any visit fee',
     'Written price before any work starts',
     'Licensed and insured',
     'Tank, tankless and heat pump units',
@@ -41,14 +41,12 @@ const {
   bg = '/images/water-heater-repair-rocklin-plumbing-pipework.webp',
   bgAlt = 'Water heater pipework in a Rocklin, California home',
   formHeading = "Tell Us What's Wrong",
-  formSub = 'Tell us the symptom — we come back with a time and a price range.',
-  formButton = 'Request my quote',
-  formFine = 'No obligation. We only use this to contact you about your water heater.',
+  formSub = 'Call with your water heater type and the symptom to check availability.',
   form = true,
   center = false,
-  quoteType = 'replacement',
   feeLine,
-  secondaryLabel = 'Request a quote',
+  secondaryLabel = 'Contact and scheduling',
+  secondaryHref = '/contact-us',
 } = Astro.props;
 
 // Every hero image has an 800px copy (`-800w.webp`) so phones skip the full-size file.
@@ -72,9 +70,9 @@ const bgSmall = bg.replace(/\.webp$/, '-800w.webp');
       {ledeFollowup && <p class="lede">{ledeFollowup}</p>}
       <div class="cta">
         <a class="btn" href={site.phoneHref}>Call {site.phone}</a>
-        <a class="btn btn--ghost" href="/contact-us">{secondaryLabel}</a>
+        <a class="btn btn--ghost" href={secondaryHref}>{secondaryLabel}</a>
       </div>
-      <p class="hero__fee">{feeLine ?? `Free ${quoteType} quotes · ${site.diagnosticFee} diagnostic credited toward the repair`}</p>
+      <p class="hero__fee">{feeLine ?? 'Ask about appointment availability and any diagnostic fee.'}</p>
       <ul class="trust">{points.map((p) => <li>{p}</li>)}</ul>
     </div>
 
@@ -83,39 +81,8 @@ const bgSmall = bg.replace(/\.webp$/, '-800w.webp');
         <h2>{formHeading}</h2>
         <p class="sub">{formSub}</p>
 
-        {/*  ────────────────────────────────────────────────────────────
-             BEFORE LAUNCH: point `action` at the client's form handler
-             (Formspree / Netlify Forms / CRM endpoint), add spam
-             protection and a success state, then send a live test.
-             ──────────────────────────────────────────────────────────── */}
-        <form action="#" method="post">
-          <div class="field-row">
-            <div class="field">
-              <label for="hf-name">Name</label>
-              <input id="hf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
-            </div>
-            <div class="field">
-              <label for="hf-phone">Phone</label>
-              <input id="hf-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required />
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="hf-email">Email</label>
-              <input id="hf-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
-            </div>
-            <div class="field">
-              <label for="hf-service">Service needed</label>
-              <select id="hf-service" name="service" required>
-                <option value="">Select service</option>
-                {services.map((s) => <option value={s.label}>{s.label}</option>)}
-                <option value="Not sure">Not sure — please advise</option>
-              </select>
-            </div>
-          </div>
-          <button class="btn" type="submit">{formButton}</button>
-          <p class="fineprint">{formFine}</p>
-        </form>
+        <a class="btn" href={site.phoneHref}>Call {site.phone}</a>
+        <p class="fineprint">Have the heater type, symptom and any error code handy. Ask what a visit costs before booking.</p>
       </div>
     )}
   </div>

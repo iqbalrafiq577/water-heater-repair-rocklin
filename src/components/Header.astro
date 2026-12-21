@@ -7,7 +7,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const inServices = services.some((s) => s.href === path && s.href !== '/');
 interface Props { showBusinessClaims?: boolean; homepageClaims?: HomepageClaims }
 const { showBusinessClaims = true, homepageClaims } = Astro.props;
-const showEmergencyHours = homepageClaims?.emergencyHours ?? showBusinessClaims;
+const showEmergencyHours = homepageClaims?.emergencyHours === true;
 const showInsurance = homepageClaims?.licensedAndInsured ?? showBusinessClaims;
 ---
 <div class="topbar">
