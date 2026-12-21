@@ -15,7 +15,7 @@ const contactPage = {
   '@id': `${site.url}/contact-us#webpage`,
   url: `${site.url}/contact-us`,
   name: `Contact ${site.name} — Rocklin, CA`,
-  description: `Call, email or message ${site.name} for water heater repair, replacement, installation and maintenance in Rocklin, California. Open 24/7 for emergencies.`,
+  description: `Call ${site.phone} to check service availability, ask about a diagnostic visit or request a written water heater estimate.`,
   inLanguage: 'en-US',
   isPartOf: { '@id': `${site.url}/#website` },
   about: { '@id': `${site.url}/#business` },
@@ -28,24 +28,20 @@ const contactPage = {
 
 const schema = [contactPage, breadcrumbSchema(crumbs)];
 
-const unitTypes = [
-  'Gas tank water heater',
-  'Electric tank water heater',
-  'Tankless water heater',
-  'Heat pump / hybrid water heater',
-  'Not sure',
-];
 ---
 <Base
   title={`Contact ${site.name} | ${site.phone}`}
-  description={`Call ${site.phone} or send a message - our Rocklin, CA water heater team answers 24/7. Phone, email, address, hours and an online booking form.`}
+  description={`Call ${site.phone} to check service coverage, schedule a diagnostic visit or request a written estimate in Rocklin, CA.`}
   path="/contact-us"
   schema={schema}
 >
   <Hero
     h1="Contact Us"
-    lede="Call for anything urgent — no hot water, a leak, a tankless error code. For everything else, send the form below and we will come back to you with a time and a price."
-    points={['Phones answered 24/7','Same-day appointments','Written price before work','Licensed & insured']}
+    lede="Call to check coverage and appointment availability or ask for a written estimate. For an active water heater leak, call as soon as it is safe to do so."
+    points={['Check appointment availability','Ask what the diagnostic visit covers','Written estimate before approved work']}
+    feeLine="Confirm any diagnostic or after-hours fee when you call."
+    secondaryLabel="What to have ready"
+    secondaryHref="#booking"
     form={false}
     center
   />
@@ -60,14 +56,14 @@ const unitTypes = [
           <h3>Phone</h3>
           <p>
             <a href={site.phoneHref}><strong>{site.phone}</strong></a><br />
-            Fastest way to reach us, and the only way to reach us for an emergency.
+            Call to ask about current phone availability or whether a technician can be dispatched.
           </p>
         </article>
         <article class="card">
           <h3>Email</h3>
           <p>
-            <a href={`mailto:${site.email}`}>{site.email}</a><br />
-            Good for photos, data plate pictures, quotes and invoices. Not monitored overnight.
+            <a style="overflow-wrap:anywhere" href={`mailto:${site.email}`}>{site.email}</a><br />
+            For non-urgent questions. If you need a prompt response, use the phone.
           </p>
         </article>
         <article class="card">
@@ -78,78 +74,19 @@ const unitTypes = [
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--alt" id="booking">
     <div class="wrap">
       <h2>Request an Appointment or an Estimate</h2>
-      <p>
-        Send us the basics and we will reply with an arrival window and the diagnostic fee, or with a
-        written estimate if you already know what you need. If your water heater is leaking right now,
-        please call instead of using the form.
-      </p>
-
-      <!--
-        ================================================================
-        DEVELOPER NOTE — THIS FORM IS NOT WIRED UP YET.
-        The action is deliberately set to "#" so nothing is submitted
-        anywhere and no lead is silently lost. BEFORE LAUNCH, point the
-        action at the client's real form handler, email service or CRM
-        endpoint (for example Netlify Forms, Formspree, HubSpot or their
-        own API route), set the correct method, add the provider's spam
-        protection / honeypot field, and add a thank-you or success state.
-        Then submit a live test inquiry and confirm it arrives in the
-        client's inbox or CRM before the site goes public.
-        ================================================================
-      -->
-      <form class="card" action="#" method="post" style="margin-top:22px;display:grid;gap:12px;max-width:560px">
-        <div style="display:grid;gap:4px">
-          <label for="contact-name" style="font-weight:700;font-size:.9rem">Your name <span aria-hidden="true">*</span></label>
-          <input id="contact-name" name="name" type="text" required autocomplete="name"
-            style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.92rem;width:100%" />
-        </div>
-
-        <div style="display:grid;gap:4px">
-          <label for="contact-phone" style="font-weight:700;font-size:.9rem">Phone number <span aria-hidden="true">*</span></label>
-          <input id="contact-phone" name="phone" type="tel" required autocomplete="tel"
-            style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.92rem;width:100%" />
-        </div>
-
-        <div style="display:grid;gap:4px">
-          <label for="contact-email" style="font-weight:700;font-size:.9rem">Email address <span aria-hidden="true">*</span></label>
-          <input id="contact-email" name="email" type="email" required autocomplete="email"
-            style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.92rem;width:100%" />
-        </div>
-
-        <div style="display:grid;gap:4px">
-          <label for="contact-address" style="font-weight:700;font-size:.9rem">Service address <span aria-hidden="true">*</span></label>
-          <input id="contact-address" name="address" type="text" required autocomplete="street-address"
-            style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.92rem;width:100%" />
-        </div>
-
-        <div style="display:grid;gap:4px">
-          <label for="contact-unit" style="font-weight:700;font-size:.9rem">Type of water heater <span aria-hidden="true">*</span></label>
-          <select id="contact-unit" name="unit_type" required
-            style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.92rem;width:100%;background:#fff">
-            <option value="">Please choose one</option>
-            {unitTypes.map((u) => <option value={u}>{u}</option>)}
-          </select>
-        </div>
-
-        <div style="display:grid;gap:4px">
-          <label for="contact-message" style="font-weight:700;font-size:.9rem">What is happening? <span aria-hidden="true">*</span></label>
-          <textarea id="contact-message" name="message" rows="3" required
-            style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.92rem;width:100%"></textarea>
-        </div>
-
-        <div>
-          <button class="btn" type="submit">Send my request</button>
-        </div>
-      </form>
+      <p>Have the service ZIP code, heater type, and a short description of the problem ready. If you have a tankless error code, read it from the display only when it is safe to do so.</p>
+      <p>Ask which appointments are available, what the diagnostic fee covers, and whether it is credited if you approve the repair. Confirm any separate after-hours charge before booking.</p>
+      <p>If you smell gas or suspect carbon monoxide, leave immediately and call 911 from a safe location.</p>
+      <p><a class="btn" href={site.phoneHref}>Call {site.phone}</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>Find Us in {site.address.city}, {site.address.region}</h2>
+      <h2>Rocklin Service Area</h2>
       <div style="margin-top:18px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)">
         <iframe
           title={`Map of ${site.name} in ${site.address.city}, ${site.address.region}`}
