@@ -35,9 +35,7 @@ const prices = [
   ['40–50 gallon electric tank', '$1,300 – $2,400'],
   ['Power vent gas tank', '$2,400 – $4,000'],
   ['Heat pump / hybrid (before any rebate)', '$3,000 – $5,500'],
-  ['Tank to tankless conversion', '$3,800 – $7,500'],
   ['Additional code work beyond the standard items (pan, expansion tank, strapping, T&P re-pipe)', '$350 – $900'],
-  ['Short move to a nearby spot (same garage or room)', '$600 – $2,000 on top'],
 ];
 
 const heroTrust = ['Same-day swap often possible', 'Permit & inspection handled', 'Old unit removed & recycled', '6, 9 & 12 year warranty options'];
@@ -51,7 +49,7 @@ const faqs = [
     a: 'A 15-year-old storage heater is generally beyond its typical service life. Replacement may be practical if the tank is leaking, unreliable, or needs an expensive repair. Consider the unit’s condition, maintenance history, and the full replacement cost.' },
   { q: 'How much does water heater replacement cost in Rocklin, CA?',
     a: ownerPreview
-      ? 'Original ranges awaiting confirmation are $1,300 to $7,500 overall and $1,600 to $2,600 for a standard 50-gallon gas tank. Final costs depend on equipment and installation requirements.'
+      ? 'Original storage tank replacement ranges are awaiting confirmation; see the equipment estimates below. Final costs depend on equipment and site requirements.'
       : 'The installed cost depends on fuel type, tank capacity, access, and any required upgrades. Ask for a written estimate that lists the equipment, labor, applicable permits, and any separately priced work.' },
   { q: 'Do I need a permit to replace a water heater in Rocklin?',
     a: 'The City of Rocklin requires a plumbing permit for residential water heater replacement. Check the <a href="https://etrakit.rocklin.ca.us/etrakit3/">City of Rocklin permit portal</a> and confirm who will handle the permit and inspection before work begins.' },
@@ -65,8 +63,8 @@ const faqs = [
     a: 'Ask whether draining, disconnecting, hauling away, and recycling the old equipment are included in your written replacement estimate.' },
   { q: 'Can you replace a water heater the same day?',
     a: 'Call to check the earliest available appointment. Same-day replacement depends on equipment stock, technician availability, access, and any upgrades needed.' },
-  { q: 'Can I replace my gas water heater with an electric or heat pump model?',
-    a: 'A conversion may be possible. Electrical capacity, available space, piping, and installation requirements all affect the options. A heat pump model may also need adequate airflow and a condensate drain.' },
+  { q: 'What if I want to change fuel type instead of swapping my tank?',
+    a: 'A conversion changes the project scope. See <a href="/water-heater-installation-rocklin">water heater installation</a> for gas-to-electric or heat pump conversions, or <a href="/tankless-water-heater-installation-rocklin">tankless installation</a> if you want to switch from a storage tank.' },
   { q: 'Is it better to repair or replace a leaking water heater?',
     a: 'Leaks from valves, fittings, or supply connections may be repairable. A leak from the storage tank itself generally requires replacement. Identify the source before deciding.' },
 ];
@@ -83,7 +81,7 @@ const originalOffers = [
 const schema = [
   serviceSchema({
     name: 'Water Heater Replacement in Rocklin, CA',
-    description: 'Residential water heater replacement in Rocklin, California, including equipment sizing, installation requirements, and written estimates.',
+    description: 'Replacement of existing gas, electric and heat pump storage water heaters in Rocklin, California, including assessment, compatible unit selection, removal and written estimates.',
     path: '/water-heater-replacement-rocklin',
     serviceType: 'Water heater replacement',
     includeNearbyCities: ownerPreview,
@@ -95,7 +93,7 @@ const schema = [
 ---
 <Base
   title="Water Heater Replacement in Rocklin, CA"
-  description="Need water heater replacement in Rocklin, CA? Explore gas, electric and heat pump options, upfront pricing, permits and old unit removal. Request a quote."
+  description="Water heater replacement in Rocklin, CA for an aging, leaking or failed storage tank. Compare compatible equipment, old unit removal and a written estimate."
   path="/water-heater-replacement-rocklin"
   schema={schema}
   noindex={ownerPreview}
@@ -104,7 +102,7 @@ const schema = [
     class="replacement-hero"
     eyebrow="Rocklin, CA · 95677 & 95765"
     h1="Water Heater Replacement in Rocklin, CA"
-    lede="Rocklin Water Heater Pros provides professional water heater replacement in Rocklin, CA, for leaking, aging, and unreliable water heaters. We help homeowners choose the right gas, electric, or heat pump system based on household demand and budget."
+    lede="Replacing an aging, leaking or failed storage tank in its existing location? Our water heater replacement service in Rocklin, CA focuses on compatible gas, electric or heat pump storage units, taking household demand and existing connections into account."
     ledeFollowup="From equipment sizing and permit coordination to old unit removal and installation, get a written estimate before work begins. Call to check same-day availability."
     points={ownerPreview ? heroTrust : ['Equipment sizing for household demand', 'Permit and inspection requirements reviewed', 'Removal and disposal options', 'Model-specific warranty terms']}
     bg="/images/water-heater-replacement-rocklin-wall-mounted-tank.webp"
@@ -118,7 +116,7 @@ const schema = [
   <Breadcrumbs items={crumbs} />
 
   <SvcAbout
-    heading="Professional Water Heater Replacement Services in Rocklin, CA"
+    heading="Replacing an Existing Storage Water Heater in Rocklin, CA"
     img="/images/water-heater-replacement-rocklin-wall-mounted-tank.webp"
     alt="Wall-mounted water heater and its piping connections"
     ticks={[
@@ -130,9 +128,9 @@ const schema = [
     ctaLabel="Get a written price →"
     ctaHref="/contact-us"
   >
-    <p>Rocklin Water Heater Pros provides residential water heater replacement services throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners replace aging, leaking, damaged, or inefficient water heaters with equipment suited to their household’s hot water requirements.</p>
+    <p>Rocklin Water Heater Pros provides storage water heater replacement in Rocklin, California, including ZIP codes 95677 and 95765. This service covers aging, damaged or inefficient tanks that need a compatible replacement at their existing location.</p>
     <p>Our replacement process begins with an assessment of your existing heater, available utilities, plumbing connections, venting, drainage, and installation space. Household size, peak demand, recovery rate, and applicable code requirements help determine which unit fits.</p>
-    <p>A replacement estimate should explain the equipment, old unit removal, installation, applicable permit arrangements, and operational testing. Like-for-like replacement usually keeps the existing location. A first-time installation, relocation, or fuel conversion can require additional work.</p>
+    <p>A replacement estimate should explain the equipment, old unit removal, installation, applicable permit arrangements and testing. For a new location, added heater or fuel conversion, use <a href="/water-heater-installation-rocklin">water heater installation</a>. For an existing tankless unit, use <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement</a>; a storage-tank conversion belongs under <a href="/tankless-water-heater-installation-rocklin">tankless installation</a>.</p>
     <p>If the tank is sound and a replaceable part has failed, <a href="/">water heater repair</a> may cost less. See our guide to <a href="/blog/repair-or-replace-water-heater">deciding whether to repair or replace your water heater</a>.</p>
   </SvcAbout>
 
@@ -179,24 +177,24 @@ const schema = [
           <p>A high-recovery model may deliver more usable hot water without increasing tank size. Compare first-hour rating with household demand and check the gas supply and venting requirements.</p>
         </article>
         <article class="card">
-          <h3>Tankless Water Heater Options</h3>
-          <p>Size a tankless unit for the fixtures that run at the same time. Explore <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement</a> for an existing tankless unit or <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation</a> for a storage-tank conversion.</p>
+          <h3>Replacing a Tankless Unit Instead?</h3>
+          <p>For an existing tankless heater, use our <a href="/tankless-water-heater-replacement-rocklin">tankless replacement</a> service. If you want to switch from a storage tank, plan the conversion on our <a href="/tankless-water-heater-installation-rocklin">tankless installation</a> page.</p>
         </article>
       </div>
-      <div class="callout"><p>Changing fuel types may require new electrical capacity, gas piping, venting, or drainage. Compare those costs with a like-for-like replacement.</p></div>
+      <div class="callout"><p>Compare a compatible storage tank swap with a different fuel type or location. If the equipment change requires major new utility connections, the <a href="/water-heater-installation-rocklin">installation page</a> discusses planning that project.</p></div>
     </div>
   </section>
 
   <PricingFactors
     heading="How Much Does Water Heater Replacement Cost in Rocklin, CA?"
-    range={ownerPreview ? '$1,300 – $7,500 (original range pending owner confirmation)' : 'Request an installed estimate for your equipment and property'}
+    range={ownerPreview ? 'Original storage tank ranges pending owner confirmation' : 'Request an installed estimate for your equipment and property'}
     factors={[
       { title: 'Capacity and fuel type', text: 'Standard 40- and 50-gallon tanks usually cost less than 75-gallon, power vent, or heat pump units. Compare equipment cost and installation requirements.' },
       { title: 'Existing installation requirements', text: 'Ask which standard code items are included. Venting changes, gas line upsizing, or a new drain route may affect the estimate.' },
       { title: 'Access and location', text: 'An accessible garage usually requires less labor than an attic, crawlspace, or tight interior closet.' },
     ]}
   >
-    <p slot="intro">Ask for a written estimate that identifies the equipment, labor, applicable permits, standard installation requirements, and any separately priced work.</p>
+    <p slot="intro">Ask for an itemized estimate for a storage tank replacement: compatible equipment, disconnecting and removing the old unit, fitting the new unit, applicable permits, testing and separately priced updates.</p>
     <h3 id="cost">Water Heater Replacement Estimates</h3>
     <div class="table-wrap">
       <table>
@@ -217,7 +215,7 @@ const schema = [
       <div class="sec-head">
         <div>
           <p class="kicker">Sizing</p>
-          <h2 id="sizing" style="margin:0">What Size Water Heater Do You Need?</h2>
+          <h2 id="sizing" style="margin:0">What Size Replacement Storage Tank Fits Your Home?</h2>
         </div>
         <p class="sec-head__intro">
           Size by household demand and how much hot water you use at the same time. Insufficient hot water can also come from an equipment fault.
