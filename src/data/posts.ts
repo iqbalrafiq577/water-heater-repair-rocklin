@@ -52,7 +52,7 @@ export const posts: Post[] = [
     slug: 'how-long-do-water-heaters-last',
     title: 'How Long Do Water Heaters Last? A Realistic Answer',
     excerpt:
-      'Typical lifespans for tank, tankless and heat pump units, what cuts them short in hard-water areas, and how to work out the age of yours.',
+      'Typical lifespans for tank, tankless and heat pump units, Rocklin water quality, maintenance factors and how to work out the age of yours.',
     published: '2026-05-06',
   },
   {
