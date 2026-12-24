@@ -49,6 +49,7 @@ export const posts: Post[] = [
     published: '2026-06-18',
   },
   {
+    // Local hardness context comes from PCWA’s 2025 Foothill/Sunset report.
     slug: 'how-long-do-water-heaters-last',
     title: 'How Long Do Water Heaters Last? A Realistic Answer',
     excerpt:
