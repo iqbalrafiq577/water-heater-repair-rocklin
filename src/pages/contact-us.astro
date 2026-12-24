@@ -15,7 +15,7 @@ const contactPage = {
   '@id': `${site.url}/contact-us#webpage`,
   url: `${site.url}/contact-us`,
   name: `Contact ${site.name} — Rocklin, CA`,
-  description: `Call, email or message ${site.name} for water heater repair, replacement, installation and maintenance in Rocklin, California. Open 24/7 for emergencies.`,
+  description: `Contact ${site.name} in Rocklin, California, for scheduling, service-area questions and estimates.`,
   inLanguage: 'en-US',
   isPartOf: { '@id': `${site.url}/#website` },
   about: { '@id': `${site.url}/#business` },
@@ -38,13 +38,13 @@ const unitTypes = [
 ---
 <Base
   title={`Contact ${site.name} | ${site.phone}`}
-  description={`Call ${site.phone} or send a message - our Rocklin, CA water heater team answers 24/7. Phone, email, address, hours and an online booking form.`}
+  description={`Contact ${site.name} at ${site.phone} to ask about appointments, service coverage and water heater estimates in Rocklin, CA.`}
   path="/contact-us"
   schema={schema}
 >
   <Hero
     h1="Contact Us"
-    lede="Call for anything urgent — no hot water, a leak, a tankless error code. For everything else, send the form below and we will come back to you with a time and a price."
+    lede="Call for an urgent service request, or use the contact details below to ask about appointment availability, service coverage and an estimate."
     points={['Phones answered 24/7','Same-day appointments','Written price before work','Licensed & insured']}
     form={false}
     center
@@ -86,6 +86,7 @@ const unitTypes = [
         written estimate if you already know what you need. If your water heater is leaking right now,
         please call instead of using the form.
       </p>
+      <p>For a faulty existing tankless unit, our <a href="/tankless-water-heater-repair-rocklin">tankless repair service</a> explains the information that helps narrow down the problem before you contact us.</p>
 
       <!--
         ================================================================
