@@ -6,13 +6,13 @@ const post = getPost('signs-your-water-heater-is-failing');
 
 const faqs = [
   { q: 'What is the first sign a water heater is going bad?',
-    a: 'Usually sound. Popping or rumbling when the burner fires means sediment has built up on the bottom of the tank, and that is the condition that drives most later failures. It normally shows up long before you notice anything wrong with the hot water itself.' },
+    a: 'There is no single first sign. New noise, reduced hot-water output, discoloration or leaking can all warrant assessment. Some faults occur without warning.' },
   { q: 'Is rusty hot water always the water heater?',
-    a: 'Not always, but it is the most likely cause if only the hot side is discolored and it clears on the cold. If both hot and cold run rusty, suspect the supply or galvanised pipework in the house instead.' },
+    a: 'Not always. If only hot water is discolored, the heater or hot-water piping may be involved. If both are affected, the supply or other piping may be involved. A plumber can identify the source.' },
   { q: 'Should I worry about a small puddle under my water heater?',
-    a: 'Yes, enough to find out where it is coming from. Condensation and a weeping relief valve are both harmless-ish and fixable. Water seeping from the base of the tank itself means internal corrosion, and that unit needs replacing before it lets go.' },
+    a: 'Yes. Treat unexplained pooling water as urgent, especially near electrical equipment or a relief discharge line. Condensation, fittings, valves or a leaking tank may be involved; a technician needs to identify the source.' },
   { q: 'How quickly does a failing water heater become an emergency?',
-    a: 'A tank can go from a slow seep to a full failure in anything from weeks to minutes — there is no reliable way to predict it. That is why pooling water is the one symptom we treat as urgent rather than something to monitor.' },
+    a: 'There is no reliable timeline for a leak to worsen. Stop using a leaking or overheating heater and arrange urgent assessment. Suspected gas leaks and CO alarms require emergency action.' },
   { q: 'Can a failing water heater raise my gas bill?',
     a: 'It can. Sediment insulates the bottom of the tank from the burner, so the burner runs longer to reach the same temperature. A creeping bill with no change in household habits is worth investigating.' },
 ];
@@ -22,7 +22,7 @@ const faqs = [
   imageAlt="Water heater pipework and valves showing the early signs of a failing unit"
   imageW={1600}
   imageH={2400}
-  imageCaption="Rust, noise and lukewarm water usually show up long before a tank actually fails."
+  imageCaption="Rust, new noise and changes in hot-water output can indicate a fault."
   title={post.title}
   description="Rusty water, popping noises, lukewarm showers, pooling water and a weeping relief valve — what each warning sign means and how urgent it really is."
   path={`/blog/${post.slug}`}
@@ -30,42 +30,58 @@ const faqs = [
   excerpt={post.excerpt}
   faqs={faqs}
   ctaHeading="Spotted One of These on Your Own Tank?"
-  ctaText="Tell us the symptom on the phone and we will tell you whether it is urgent, routine, or something you can safely keep an eye on."
+  ctaText="Describe the symptom, when it started and the heater model. Arrange urgent help for a leak or overheating; follow emergency guidance for gas or CO."
 >
+  <Fragment slot="safety">
   <p>
-    Water heaters almost always warn you before they fail. The problem is that the warnings are quiet and gradual, so they are easy to live with. You stop hearing the popping. You get used to the shorter shower. You decide the damp patch on the slab was always there. Then the
-    tank lets go on a weekend.
+    <strong>Safety first:</strong> If you smell gas, hear a suspected gas leak, or a gas alarm sounds,
+    leave the area immediately. Do not use switches, flames, phones or appliance controls until you
+    are safely away. Call 911 from a safe location, then contact your gas utility
+    (<a href="https://www.pge.com/en/contact-us/report-an-emergency.html">PG&amp;E emergency guidance</a>).
+    If a carbon monoxide (CO) alarm sounds or you suspect CO poisoning, get everyone outside to
+    fresh air, call 911 and do not re-enter until emergency personnel say it is safe
+    (<a href="https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet">CPSC CO guidance</a>).
   </p>
   <p>
-    Here are the signals worth paying attention to, in rough order of how seriously we treat them
-    when a Rocklin homeowner describes them over the phone.
+    If the heater is actively leaking, releasing hot water or steam from the relief pipe, or
+    appears to be overheating, stop using it and arrange urgent professional assessment. Keep
+    people away from hot water and wet electrical equipment. Do not open the heater, adjust the
+    gas controls, remove electrical covers, or operate the relief valve to diagnose a fault.
+    Never cap or obstruct the relief valve or its discharge pipe
+    (<a href="https://assets.hotwater.com/damroot/Original/10001/100291750.pdf#page=31">manufacturer safety guidance</a>).
+  </p>
+  </Fragment>
+  <p>
+    Some water heater faults develop gradually, while others appear without warning. Changes in
+    noise, water temperature or moisture around the unit can help you decide when to arrange an
+    assessment.
+  </p>
+  <p>
+    Here are common signs to describe to a qualified technician, along with possible causes.
+    The emergency signs above take priority over this list.
   </p>
 
   <h2>1. Rusty or Discolored Hot Water</h2>
   <p>
-    Run the hot tap into a white cup. If the water looks tea-colored, brown or has visible
-    flecks, something metallic is breaking down. Now run the cold tap. If the cold is clear, the
-    heater is the source; if both are discolored, the problem is upstream in the supply or in old
-    galvanised pipework.
+    If water is discolored, note whether it affects hot water only or both hot and cold taps.
+    Discoloration can come from the heater, piping or water supply. Avoid contact with very hot
+    water; a qualified plumber can determine the source.
   </p>
   <p>
-    Rust on the hot side usually means the anode rod has been consumed and the glass lining of
-    the tank is no longer fully protected. That is not instantly fatal &mdash; on a younger tank,
-    replacing the anode rod and flushing can genuinely extend its life. On a tank already past ten
-    years, discolored hot water is a strong hint that the steel is corroding and the countdown
-    has started.
+    Anode deterioration or internal corrosion is one possible cause. Depending on the tank's
+    condition, an inspection may identify a serviceable component or a need for replacement.
+    Age and color alone cannot establish whether the tank has failed.
   </p>
 
   <h2>2. Popping, Rumbling or Crackling</h2>
   <p>
-    Sediment is the single most common cause of noise, and noise is the earliest warning most
-    people get. Minerals drop out of the water and settle on the bottom of the tank, directly
-    above the gas burner. Water trapped underneath that layer superheats and forces its way
-    through it, which is the popping you hear.
+    Sediment may contribute to popping or rumbling as a storage tank heats. Other heating,
+    temperature-control or flow faults can also produce noise. See
+    <a href="/blog/water-heater-making-noise">common water heater sounds</a> for possible causes.
   </p>
   <p>
-    Why it matters: that sediment blanket sits between the burner and the water it is meant to heat. So the burner runs longer, and the steel at the bottom of the tank runs hotter than it was built for. Overheated steel means stressed glass lining, and stressed lining is where
-    corrosion begins. Caught early, this is a flush, not a replacement.
+    Sediment may interfere with heat transfer, but noise does not establish whether a flush
+    will resolve the issue. A technician can assess the condition and appropriate maintenance.
   </p>
 
   <h2>3. Lukewarm Water, or Hot Water That Runs Out Fast</h2>
@@ -87,20 +103,19 @@ const faqs = [
 
   <h2>4. Water Pooling Under the Tank</h2>
   <p>
-    This is the one symptom we treat as urgent. Before you panic, check the three innocent
-    explanations:
+    Unexplained pooling water calls for urgent assessment. Do not wait to see whether the
+    leak worsens. Possible sources include:
   </p>
   <ol class="steps">
-    <li><strong>Condensation</strong> On a humid day, or on a newly refilled tank, cold lines and the tank base can sweat. It dries up and does not return.</li>
-    <li><strong>The relief valve discharge</strong> Follow the pipe from the T&amp;P valve. If the water is coming out of the end of that line, the valve is discharging &mdash; a real issue, but not a dead tank.</li>
-    <li><strong>Fittings and the drain valve</strong> Dry everything, then look again in an hour. A drip from a union, a nipple or the drain valve is a repair.</li>
+    <li><strong>Condensation:</strong> Moisture may form on cold surfaces, but the source needs to be established rather than assumed.</li>
+    <li><strong>Relief-valve discharge:</strong> Discharge can indicate a pressure or temperature problem. Stay clear of the pipe and hot water; do not operate or plug the valve.</li>
+    <li><strong>Fittings or tank:</strong> The source could be a connection, drain valve or the tank itself. A qualified plumber can distinguish these.</li>
   </ol>
   <p>
-    If none of those explain it and water is appearing at the base of the tank itself, the inner
-    tank has corroded through. There is no repair for that. Shut the cold inlet valve on top of
-    the heater. Turn the gas control off, or switch off the breaker. Then arrange a
-    <a href="/water-heater-replacement-rocklin">replacement</a> instead of waiting to see what
-    happens.
+    Stop using a leaking heater and keep away from wet electrical equipment and hot water.
+    Arrange urgent <a href="/water-heater-leak-repair-rocklin">water heater leak assessment</a>.
+    If a technician confirms that the pressure vessel itself is leaking, replacement is generally
+    required. Do not attempt gas or electrical repairs.
   </p>
 
   <h2>5. Age</h2>
@@ -111,8 +126,8 @@ const faqs = [
     jacket in marker. Then the next time something odd happens you are not guessing.
   </p>
   <p>
-    At eight years, a strange noise is a maintenance job. At fourteen, the same noise is a
-    budgeting conversation.
+    Age helps in planning a repair or replacement budget, but the same noise can have
+    different causes in both newer and older equipment.
   </p>
 
   <h2>6. A Gas or Power Bill That Keeps Creeping Up</h2>
@@ -133,21 +148,22 @@ const faqs = [
     over-temperature condition. Both need attention; neither should be plugged, capped or ignored.
   </p>
   <p>
-    Common causes are a thermostat set too high, a failed thermal expansion tank, high incoming
-    water pressure, or simply an old valve that no longer seats. Testing the valve, checking static
-    pressure at a hose bib and confirming the expansion tank still holds a charge sorts out which
-    one you have.
+    Possible causes include pressure or temperature problems, expansion-control issues or a
+    faulty valve. A qualified technician should investigate the system and its safety devices.
+    See <a href="https://www.hotwater.com/info-center/technical-bulletins/bulletin-52.html">manufacturer guidance on relief-valve leakage</a>.
   </p>
 
   <h2>What to Do With All of This</h2>
   <p>
-    Group the signs into two piles. Noise, slow recovery, mild discoloration and a creeping bill
-    are maintenance-and-diagnosis territory &mdash; they often come back from a flush, an anode
-    rod and a <a href="/">repair</a>. Pooling water at the base of the tank, rust bleeding through
-    the jacket, or any of the above on a unit well past twelve years old belong in the
-    <a href="/water-heater-replacement-rocklin">replacement</a> pile.
+    Noise, slow recovery, discoloration and changing bills warrant diagnosis. Active leaks,
+    overheating and relief discharge need urgent assessment. A confirmed leaking tank generally
+    needs replacement rather than repair. For other issues, consider the
+    <a href="/blog/repair-or-replace-water-heater">repair-versus-replacement factors</a>
+    and the technician's findings rather than the age alone.
   </p>
   <p>
-    The genuinely useful habit is to look at your heater once a year. Two minutes with a flashlight catches almost everything on this list while it is still cheap. Look for moisture, rust streaks, scorching near the burner, and the state of the relief discharge line.
+    Regular professional maintenance helps identify issues before they worsen. From a safe
+    distance, you can note visible moisture, corrosion or unusual changes and report them.
+    Do not open panels or enter a potentially unsafe area to inspect a fault.
   </p>
 </Post>
