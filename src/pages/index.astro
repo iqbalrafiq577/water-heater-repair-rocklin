@@ -43,7 +43,7 @@ const problems = [
   { title: 'Inconsistent Water Temperature', text: 'Faulty heating controls can cause uneven temperatures. On tankless units, restricted water flow or a flow sensor fault can interrupt heating while a tap is running.' },
   { title: 'Rusty or Smelly Hot Water', text: 'Discoloration or odor can come from corrosion, the anode rod, or water quality. If the cold water is affected too, mention that when scheduling so the water supply can be considered.' },
   { title: 'Pilot Light Keeps Going Out', text: 'A worn thermocouple, ignition fault, gas control problem, or combustion issue can cause the pilot to go out repeatedly. A recurring outage warrants an inspection.' },
-  { title: 'Tankless Water Heater Error Codes', text: 'Codes can point to ignition failure, scale, restricted water flow, or a sensor fault. Note the exact code and model number so the technician can consult the manufacturer’s troubleshooting guidance.' },
+  { title: 'Tankless Unit Showing an Error?', text: 'Record the displayed code and model number before scheduling a diagnostic visit.' },
 ];
 
 const serviceDetails: Record<string, { short: string; alt: string }> = {
@@ -131,7 +131,7 @@ const schema = [
 ---
 <Base
   title="Water Heater Repair Rocklin, CA | Rocklin Water Heater Pros"
-  description="Need water heater repair in Rocklin, CA? Get help with no hot water, leaks, gas and electric heater faults, and tankless error codes. Call for service."
+  description="Need water heater repair in Rocklin, CA? Get help with no hot water, leaking tanks, and gas or electric heater faults. Call to check service availability."
   path="/"
   schema={schema}
   noindex={recoveryPreview}
@@ -140,7 +140,7 @@ const schema = [
   <Hero
     eyebrow="Rocklin, CA · 95677 & 95765"
     h1="Water Heater Repair in Rocklin, CA"
-    lede="Rocklin Water Heater Pros provides professional water heater repair in Rocklin, CA, for homeowners, landlords, and small businesses. We diagnose problems with gas, electric, and tankless water heaters, including no hot water, leaking tanks, ignition failures, faulty heating elements, and tankless error codes."
+    lede="Rocklin Water Heater Pros provides water heater repair in Rocklin, CA, for homeowners, landlords, and small businesses. We diagnose no hot water, leaking tanks, ignition failures, and faulty heating components. We also cover tankless systems."
     ledeFollowup="Our water heater specialists focus on accurate diagnostics, repair-first recommendations, and written estimates before work begins. Contact us to schedule a diagnostic visit and check appointment availability in Whitney Ranch, Stanford Ranch, and surrounding Rocklin neighborhoods."
     points={[
       ...(claims.sameDay ? ['Same-day appointments across Rocklin'] : []),
@@ -159,9 +159,9 @@ const schema = [
     alt="Technician inspecting valves and connections on a water heater"
   >
     <p>Rocklin Water Heater Pros provides residential water heater repair, replacement, installation, and maintenance throughout Rocklin in Placer County, California. We help homeowners, landlords, and property managers maintain reliable hot water in single-family homes, rental properties, and small businesses.</p>
-    <p>Our repair services address common problems including faulty heating elements, damaged thermostats, ignition failures, leaking pressure relief valves, sediment buildup, gas control valve problems, and tankless water heater error codes.</p>
+    <p>Common storage water heater faults include damaged thermostats, faulty heating elements, ignition failures, leaking valves, sediment buildup, and gas control problems.</p>
     <p>We assess the equipment and identify the underlying problem before recommending repair or replacement. Customers receive a written estimate outlining the recommended work before approving the service.</p>
-    <p>Whether you have a traditional gas or electric storage tank or a tankless system, contact us to discuss your repair options and appointment availability.</p>
+    <p>If you already have a tankless unit that displays an error code or shuts off during use, see our <a href="/tankless-water-heater-repair-rocklin">tankless water heater repair</a> service for model-specific diagnosis and repair options. For general repair scheduling, call or visit our contact page.</p>
     {claims.heatPumpRepair && <p>Heat pump water heater repair is also available.</p>}
   </QuickAnswers>
 

@@ -66,7 +66,7 @@ const faqs = [
 const schema = [
   serviceSchema({
     name: 'Tankless Water Heater Repair in Rocklin, CA',
-    description: 'Diagnostics, component repair, and descaling for existing tankless water heaters in Rocklin, California.',
+    description: 'Diagnosis and repair of existing tankless water heaters with error codes, loss of hot water, repeated shutdowns or uneven temperatures in Rocklin, California.',
     path: '/tankless-water-heater-repair-rocklin',
     serviceType: 'Tankless water heater repair',
     includeNearbyCities: ownerPreview,
@@ -86,7 +86,7 @@ const schema = [
 ---
 <Base
   title="Tankless Water Heater Repair in Rocklin, CA"
-  description="Need tankless water heater repair in Rocklin, CA? Get help with error codes, ignition failures, no hot water, and descaling. Request a written estimate."
+  description="Tankless water heater repair in Rocklin, CA for existing units with error codes, no hot water or repeated shutdowns. Call to check diagnostic availability."
   path="/tankless-water-heater-repair-rocklin"
   schema={schema}
   noindex={ownerPreview}
@@ -95,7 +95,7 @@ const schema = [
     class="tankless-repair-hero"
     eyebrow={ownerPreview ? 'Rocklin, CA · 95677 & 95765 · Open 24/7' : 'Rocklin, CA · 95677 & 95765'}
     h1="Tankless Water Heater Repair in Rocklin, CA"
-    lede="Rocklin Water Heater Pros provides professional tankless water heater repair in Rocklin, CA, for units experiencing error codes, no hot water, ignition failures, and inconsistent temperatures."
+    lede="Does your existing tankless water heater show an error code, stop heating mid-shower, or shut down repeatedly? Our tankless water heater repair service in Rocklin, CA focuses on diagnosing the fault before recommending a repair."
     ledeFollowup={ownerPreview
       ? `We diagnose and service major tankless brands, including ${brandNames}. Get a written repair estimate before work begins and call to check same-day availability.`
       : 'Get a written repair estimate before work begins. Call with your model number and error code to discuss repair options and check same-day diagnostic availability.'}
@@ -111,6 +111,12 @@ const schema = [
   />
 
   <Breadcrumbs items={crumbs} />
+
+  <section class="section"><div class="wrap prose">
+    <h2>Is Your Existing Tankless Water Heater Malfunctioning?</h2>
+    <p>This page is for an installed tankless unit that has developed a fault. Record the manufacturer, model, displayed code and when the problem occurs; that information helps a technician plan diagnosis. If the unit works and you only need a scheduled flush or descale, see <a href="/water-heater-maintenance-rocklin">water heater maintenance</a>. A first installation or tank-to-tankless conversion belongs under <a href="/tankless-water-heater-installation-rocklin">tankless installation</a>. If a failed tankless unit is beyond economical repair, compare <a href="/tankless-water-heater-replacement-rocklin">tankless replacement</a> options.</p>
+    <p class="note"><strong>Safety first:</strong> If you smell gas or suspect carbon monoxide, leave immediately and call 911 from a safe location. If you suspect a gas leak, also notify your gas utility. Do not attempt to troubleshoot the appliance until responders confirm it is safe.</p>
+  </div></section>
 
   <SvcAbout
     heading="Professional Tankless Water Heater Repair Services in Rocklin, CA"
@@ -128,7 +134,7 @@ const schema = [
     <p>Rocklin Water Heater Pros provides residential tankless water heater repair throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, and property managers diagnose performance problems and component failures in existing tankless systems.</p>
     <p>Ignition failures, flame loss, faulty flow sensors, restricted water flow, scale, overheating, and venting problems can cause similar symptoms. Model-specific troubleshooting helps identify the fault before recommending descaling, repair, or replacement.</p>
     <p>Share the manufacturer, model, displayed error code, and symptoms when you call. A diagnostic visit can identify what the equipment needs so you can review a written estimate before approving work.</p>
-    <p>For a conversion from a storage tank, see <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation services</a>. For an existing tankless unit beyond economical repair, see <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement services</a>.</p>
+    <p>Repair recommendations depend on the actual fault, model compatibility, condition and parts availability, rather than the displayed error code alone.</p>
   </SvcAbout>
 
   <ProblemsBand
@@ -223,10 +229,10 @@ const schema = [
         ? `We service supported indoor and outdoor tankless water heaters, including condensing and non-condensing models powered by natural gas or propane. Our independent repair services cover ${brandNames} systems, subject to model and parts availability.`
         : 'Confirm coverage for your model, including whether it is condensing or non-condensing, indoor or outdoor, and uses natural gas or propane.'}</p>
 
-      <h2>Tankless Water Heater Descaling and Hard Water in Rocklin</h2>
+      <h2>When Mineral Scale Causes a Tankless Performance Fault</h2>
       <p>Minerals in water can deposit as scale inside the heat exchanger. The rate depends on water hardness at the property, household use, exchanger design and materials, and maintenance history. Scale can narrow passages, restrict flow, and reduce heat transfer. A unit may struggle under higher demand or reach its high-temperature limit even when another component is still working.</p>
       <p>A descaling service addresses deposits using a procedure and solution compatible with the model. Service can include cleaning the inlet filter, inspecting the combustion air intake, and testing performance afterward. If your tankless water heater does not have suitable isolation valves, we can assess the installation and add compatible valves where appropriate to simplify future descaling and maintenance.</p>
-      <p>Annual service may be a starting point. Follow the manufacturer’s maintenance and warranty guidance, and adjust for water quality, usage, and equipment condition. See our <a href="/water-heater-maintenance-rocklin">water heater maintenance services</a>.</p>
+      <p>If the heater is operating normally and you only need periodic descaling, use our <a href="/water-heater-maintenance-rocklin">water heater maintenance service</a>. If it repeatedly shuts down or loses hot water, identify the cause first. Follow the manufacturer's maintenance and warranty guidance for your unit and water conditions.</p>
 
       <h2>Why Does My Tankless Water Heater Go Cold During a Shower?</h2>
       <p>When someone stops and restarts hot water demand, water already heated in the line can reach the fixture first. Cooler water behind it can arrive before newly heated water catches up. This brief interruption is often called the cold-water sandwich. Pipe length, flow, plumbing layout, and the unit’s start-up response affect how noticeable it is.</p>
@@ -242,14 +248,8 @@ const schema = [
       <p><strong>If you smell gas or suspect carbon monoxide, leave immediately.</strong> Avoid electrical switches and open flames. Call 911 from a safe location. If you suspect a gas leak, also notify your gas utility. Contact us after responders say it is safe.</p>
       <p><a class="btn btn--navy" href={site.phoneHref}>Call {site.phone}</a></p>
 
-      <h2>Should You Descale, Repair or Replace Your Tankless Water Heater?</h2>
-      <div class="grid grid--3">
-        <article class="card"><h3>Tankless Water Heater Descaling</h3><p>Descaling may help when deposits reduce water flow or heat transfer and testing has found no failed component.</p></article>
-        <article class="card"><h3>Tankless Water Heater Repair</h3><p>Repair can make sense when a specific part has failed and the rest of the unit is sound. Compare part availability, cost, and warranty coverage.</p></article>
-        <article class="card"><h3>Tankless Water Heater Replacement</h3><p>A damaged exchanger, several failing parts, or unavailable components can make <a href="/tankless-water-heater-replacement-rocklin">tankless water heater replacement</a> more economical.</p></article>
-      </div>
-
-      <h2>When Should You Replace Instead of Repairing a Tankless Water Heater?</h2>
+      <h2>When Repair Makes Sense and When to Compare Replacement</h2>
+      <p>A repair can make sense when testing identifies a failed component or restricted flow and the equipment is otherwise in good condition. Routine descaling for a working unit belongs on the <a href="/water-heater-maintenance-rocklin">maintenance page</a>. For a failed heat exchanger, repeated breakdowns or unavailable parts, compare a repair with the cost of replacing the existing unit.</p>
       <p>Start with the condition of the unit and the scope of the repair. Comparing a repair around half the installed cost of replacement can help frame the decision. Equipment age is one consideration alongside warranty, maintenance history, and likely remaining service life.</p>
       <ul>
         <li><strong>Damaged or leaking heat exchanger.</strong> Identify the leak source and compare exchanger cost and labor with an installed replacement. Check whether the exchanger is still under warranty.</li>
