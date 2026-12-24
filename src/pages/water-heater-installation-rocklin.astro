@@ -19,6 +19,7 @@ import ContactSection from '../components/ContactSection.astro';
 import { site } from '../data/site';
 import { faqSchema, serviceSchema, breadcrumbSchema } from '../data/schema';
 
+// Installation page owns new locations, added units, conversions and relocations.
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Water Heater Installation', href: '/water-heater-installation-rocklin' },
@@ -35,8 +36,8 @@ const faqs = [
       : 'Cost depends on the type and capacity of the heater, its location, and the work needed for plumbing, electrical service, gas supply, venting, and drainage. Request an itemized estimate for your property.' },
   { q: 'What size water heater do I need for my home?',
     a: 'Consider how many people live in the home, which fixtures run at the same time, and how much hot water you need in your busiest hour. Compare that demand with the first-hour rating and recovery rate for a storage tank or the rated flow for a tankless model.' },
-  { q: 'How long does a water heater installation take?',
-    a: 'An installation in a prepared location may take several hours. A new location, conversion, or relocation can take longer if it needs a new circuit, gas line, vent, drain, or inspection.' },
+  { q: 'How long does installation in a new location take?',
+    a: 'The schedule depends on whether the location already has suitable connections. New circuits, gas supply, vent routing, drainage and applicable inspections can extend a new installation or relocation. A same-location storage tank swap is a separate replacement project.' },
   { q: 'Do I need a permit to install a water heater in Rocklin?',
     a: 'Rocklin requires permits for covered plumbing, electrical, and mechanical work. The permits and inspections for a new water heater depend on the scope of work. Confirm the requirements and who handles the filings with the <a href="https://www.rocklin.ca.gov/m/faq?cat=16">Rocklin Building Division</a> before work starts.' },
   { q: 'What is an expansion tank and do I need one?',
@@ -81,7 +82,7 @@ const schema = [
 ---
 <Base
   title="Water Heater Installation in Rocklin, CA"
-  description="Professional water heater installation in Rocklin, CA. Gas, electric and heat pump systems, new installs, conversions and relocations. Request an estimate."
+  description="Water heater installation in Rocklin, CA for a new home, ADU, added unit, relocation or fuel conversion. Plan gas, electric or heat pump equipment."
   path="/water-heater-installation-rocklin"
   schema={schema}
   noindex={ownerPreview}
@@ -90,7 +91,7 @@ const schema = [
     class="installation-hero"
     eyebrow="Rocklin, CA · 95677 & 95765 · New installs, conversions & relocations"
     h1="Water Heater Installation in Rocklin, CA"
-    lede="Rocklin Water Heater Pros provides professional water heater installation in Rocklin, CA, for new homes, additional units, fuel conversions, and equipment relocations. We help homeowners select gas, electric, and heat pump systems suited to their hot water needs."
+    lede="Planning hot water for a new home or ADU, adding a second heater, moving an existing system or changing fuel type? Our water heater installation service in Rocklin, CA focuses on new connections and equipment planning for gas, electric and heat pump systems."
     ledeFollowup="From equipment sizing and utility connections to venting, drainage, and permit coordination, we plan your installation around your property. Request a written estimate before work begins."
     points={ownerPreview
       ? ['Gas, electric & heat pump', 'Permit & inspection handled', 'Gas line & vent sizing done properly', 'Commissioned and explained']
@@ -108,7 +109,7 @@ const schema = [
   <Breadcrumbs items={crumbs} />
 
   <SvcAbout
-    heading="Professional Water Heater Installation Services in Rocklin, CA"
+    heading="Plan a New Water Heater Installation in Rocklin, CA"
     img="/images/water-heater-installation-rocklin-utility-room.webp"
     alt="Water heater beside laundry appliances in a utility room"
     ticks={[
@@ -123,7 +124,7 @@ const schema = [
     <p>Rocklin Water Heater Pros provides residential water heater installation services throughout Rocklin, California, including ZIP codes 95677 and 95765. We help homeowners, landlords, property managers, and builders plan systems for new homes, added units, equipment conversions, and relocations.</p>
     <p>Planning begins with household demand, available utilities, the proposed location, plumbing connections, venting, and drainage. We consider those conditions when recommending equipment and capacity.</p>
     <p>Options include gas, electric, heat pump, direct-vent, and point-of-use systems. Request a written installation estimate that explains equipment selection, required connections, and the scope before approving work.</p>
-    <p>For an existing failed or aging unit in the same location, explore <a href="/water-heater-replacement-rocklin">water heater replacement services</a>. For a heater with a repairable fault, see <a href="/">water heater repair</a>.</p>
+    <p>If you have a failed or aging storage tank and simply need a compatible unit in the same location, see <a href="/water-heater-replacement-rocklin">water heater replacement</a>. For your first tankless system or a storage-tank-to-tankless conversion, see <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation</a>. If the existing heater has a repairable fault, see <a href="/">water heater repair</a>.</p>
   </SvcAbout>
 
   <ProblemsBand
@@ -169,8 +170,8 @@ const schema = [
           <p>A compact unit can serve an individual fixture, detached office, guest suite, or workshop. Choose capacity based on local demand and available utilities.</p>
         </article>
         <article class="card">
-          <h3>Tankless Water Heater Installation</h3>
-          <p>Demand models heat water up to their rated flow. Equipment selection depends on simultaneous use, incoming water temperature, utility capacity, and any venting or drainage requirements. See <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation</a>.</p>
+          <h3>Considering a Tankless System?</h3>
+          <p>For first-time tankless fitting or switching from a storage tank, see our dedicated <a href="/tankless-water-heater-installation-rocklin">tankless water heater installation</a> page for sizing, venting and utility requirements.</p>
         </article>
       </div>
       <div class="callout">
@@ -188,7 +189,7 @@ const schema = [
       { title: 'Access and location', text: 'An accessible garage is the straightforward case. Attic, crawlspace and second-floor locations, long vent or gas runs and concrete drain routing sit at the top of the range.' },
     ]}
   >
-      <p slot="intro">A point-of-use system usually costs less than a complete gas, electric, or heat pump installation. New locations, fuel conversions, and relocations can require additional plumbing, electrical, gas, venting, or drainage work.</p>
+      <p slot="intro">For a new location, added unit, fuel conversion or relocation, the estimate accounts for equipment plus the connections needed at that property. A point-of-use installation may have a smaller scope than a whole-home system. Same-location storage tank swaps have different pricing factors; see <a href="/water-heater-replacement-rocklin">replacement estimates</a>.</p>
       <h3 id="cost">Water Heater Installation Costs in Rocklin, CA</h3>
       <div class="table-wrap">
         <table>
