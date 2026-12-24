@@ -94,7 +94,7 @@ const pageSchema = [
         <time datetime={published}>Published {fmt(published)}</time>
         {modified && <> &middot; <time datetime={modified}>Updated {fmt(modified)}</time></>}
       </p>
-      <p><strong>{excerpt}</strong></p>
+      <slot name="safety" /><p><strong>{excerpt}</strong></p>
       {image && (
         <Figure src={image} alt={imageAlt} width={imageW} height={imageH} caption={imageCaption} eager />
       )}
